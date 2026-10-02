@@ -104,14 +104,14 @@
         ],
         "worksFor": {
             "@type": "RealEstateAgent",
-            "name": "REeBroker Group",
-            "url": "https://reebroker.com",
+            "name": "MOSO Real Estate",
+            "url": "https://www.loanfactory.com",
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "950 Boardwalk Suite 203",
-                "addressLocality": "San Marcos",
+                "streetAddress": "2195 Tully Road",
+                "addressLocality": "San Jose",
                 "addressRegion": "CA",
-                "postalCode": "92078"
+                "postalCode": "95122"
             }
         }
     }
@@ -805,6 +805,7 @@
                     </div>
                 </div>
                 <p id="rate-attribution" style="text-align:right; font-size:.8rem; color:var(--gray-400); margin-top:12px;"></p>
+                <p style="font-size:.8rem; color:var(--gray-400); margin-top:8px;">National averages from the Freddie Mac survey, for information only; not an offer of credit or a rate quote. For your options, contact Manish Manoharlal Anand, Loan Officer, NMLS #2873088, LoanFactory, NMLS #320841. Equal Housing Opportunity.</p>
             </div>
         </section>
 
@@ -1352,7 +1353,7 @@
             </div>
 
             <div class="footer-bottom">
-                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | REeBroker Group, CA DRE #01522411</div>
+                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Manoharlal Anand, Realtor, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122<br>Loan Officer, NMLS #2873088 | LoanFactory, NMLS #320841 | Equal Housing Opportunity</div>
                 <div class="footer-legal">
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="terms.html">Terms of Service</a>
@@ -1822,6 +1823,18 @@
           new FormData(form).forEach(function(val, key) { data[key] = val; });
           data.source = source;
 
+          // Also queue the lead in the RealEstateAI CRM (same domain via the Cloudflare router); the
+          // Google Sheets flow above keeps sending guides and newsletters.
+          var name = data.fullName || [data.firstName, data.lastName].filter(Boolean).join(' ');
+          var note = [data.interest && ('Goal: ' + data.interest), data.subject && ('Subject: ' + data.subject),
+                      data.message].filter(Boolean).join('\n') || 'Website form (' + source + ')';
+          fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ full_name: name, email: data.email, phone: data.phone || undefined,
+                                   city: data.city || undefined, message: note, source: 'homeswithmanish-' + source })
+          }).catch(function() {});
+
           fetch(SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
@@ -1977,5 +1990,6 @@
 
     })();
     </script>
+    <script src="/chat-widget.js" defer></script>
 </body>
 </html>
