@@ -642,6 +642,25 @@ A: Tracy. Zillow's typical single-family home value was about $675,203 in Tracy 
 Q: What is the loan limit in these cities in 2026?
 A: Per FHFA's 2026 limits, the high-balance conforming loan limit is $1,249,125 in Alameda and Contra Costa counties and $832,750 in San Joaquin County. Loans above the limit are generally jumbo loans, which can have different rates and requirements.
 
+## Blog: Tri-Valley Home Prices: October 2026 Market Update (https://homeswithmanish.com/blog/tri-valley-market-update-october-2026)
+October 2026 Zillow home values: Danville $1.88M, San Ramon $1.57M, Pleasanton $1.56M, Dublin $1.30M, Livermore $1.09M, with monthly and yearly change.
+
+FAQ:
+Q: Are Tri-Valley home prices going up or down in October 2026?
+A: Zillow's typical single-family home value changed from September 2026 to October 2026 by 0.0% in San Ramon, +0.4% in Danville, -0.3% in Dublin, 0.0% in Pleasanton and +0.1% in Livermore. Over the year since October 2025 the change was -2.4% in San Ramon, +0.7% in Danville, -4.9% in Dublin, -2.5% in Pleasanton and -1.5% in Livermore. Past changes do not predict future prices.
+Q: What is the cheapest city in the Tri-Valley?
+A: Of the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton and Livermore), Livermore has the lowest typical single-family home value, about $1,093,343 in October 2026 (Zillow). Tracy ($665,966) and Mountain House ($844,506) are lower but are in San Joaquin County, outside the Tri-Valley.
+Q: What is the most expensive city in the Tri-Valley?
+A: Danville, at a typical single-family home value of about $1,880,813 in October 2026, up 0.7% from October 2025.
+Q: How much is a house in San Ramon, CA right now?
+A: Zillow's typical single-family home value for San Ramon was about $1,574,647 in October 2026, flat from September 2026 and down 2.4% from October 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: How much is a house in Pleasanton, CA right now?
+A: Zillow's typical single-family home value for Pleasanton was about $1,563,078 in October 2026, flat from September 2026 and down 2.5% from October 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: How much is a house in Dublin, CA right now?
+A: Zillow's typical single-family home value for Dublin was about $1,299,235 in October 2026, down 0.3% from September 2026 and down 4.9% from October 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: What are mortgage rates right now?
+A: Freddie Mac's weekly survey put the average 30-year fixed rate at 7.21% for the week of December 3, 2026 and the 15-year at 6.50%, compared with 6.19% a year earlier. Individual quotes depend on credit, down payment and loan type.
+
 ## Calculators
 - Home Affordability Calculator (East Bay Edition) (https://homeswithmanish.com/calculators/affordability/): Conservative scenario caps housing costs at 28% of gross monthly income and total debts at 36%; the stretch scenario allows up to 43% back-end DTI (common for strong files). Payment estimates include principal, interest, ~1.1% property tax, and ~0.35% insurance. Actual qualification depends on credit, reserves, loan program, and lender overlays — get pre-approved for a real number.
 - Buy vs Rent Calculator for the East Bay (https://homeswithmanish.com/calculators/buy-vs-rent/): Owning costs include down payment, principal & interest (30-yr), ~1.1% property tax + ~0.35% insurance, and 1%/yr maintenance; the projected sale nets out remaining loan balance and 6% selling costs at your appreciation assumption. Renting compounds your rent at the growth rate you set. Tax savings value your deductible mortgage interest (on the first $750k of loan balance) plus property tax (conservatively capped at $10k; the 2026 federal SALT cap is $40,400 for most filers, phases down toward $10,000 at higher incomes and is shared with your California income tax) at the marginal rate you enter — this assumes you itemize and exceed the standard deduction, so treat it as an upper bound. Investment opportunity cost on the down payment and PMI are excluded. A framing tool, not a forecast — and not tax advice.

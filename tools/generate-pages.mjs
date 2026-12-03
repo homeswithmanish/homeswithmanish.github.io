@@ -10,6 +10,9 @@ import { CITIES } from "./cities-data.mjs";
 import { CALCULATORS } from "./calculators-data.mjs";
 import { NEIGHBORHOODS } from "./neighborhoods-data.mjs";
 import { triValleyPage } from "./tri-valley-page.mjs";
+import { MARKET_UPDATES } from "./market-update.mjs";
+
+const LATEST_UPDATE = MARKET_UPDATES.at(-1);
 
 const guidesFor = (citySlug) => NEIGHBORHOODS.filter((n) => n.city === citySlug);
 
@@ -299,6 +302,9 @@ const faqHtml = (faq) => `
 const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const updatedNote = (d) => `<p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="${d}">${fmtDate(d)}</time></p>`;
 
+// Every city page leads its related reading with the newest monthly market update.
+const cityRelated = (city) => [...(LATEST_UPDATE ? [{ href: LATEST_UPDATE.path, label: `Latest: ${LATEST_UPDATE.label}` }] : []), ...city.related];
+
 // ---------------------------------------------------------------------------
 // City pages
 // ---------------------------------------------------------------------------
@@ -394,7 +400,7 @@ function cityPage(city) {
                 <h2>${city.name} for Investors</h2>
                 <p class="lead">${esc(city.investor)}</p>
                 <p class="lead">Run the numbers yourself: <a href="/calculators/affordability/">affordability</a>, <a href="/calculators/buy-vs-rent/">buy vs rent</a>, and <a href="/calculators/property-tax/">property tax</a> calculators — or ask me for a full analysis on any property.</p>
-                ${city.related.length ? `<p class="lead"><strong>Related reading:</strong> ${city.related.map((r) => `<a href="${r.href}">${esc(r.label)}</a>`).join(" · ")}</p>` : ""}
+                ${cityRelated(city).length ? `<p class="lead"><strong>Related reading:</strong> ${cityRelated(city).map((r) => `<a href="${r.href}">${esc(r.label)}</a>`).join(" · ")}</p>` : ""}
             </div>
         </section>
 ${faqHtml(city.faq)}
@@ -568,6 +574,8 @@ function citiesIndex() {
                         <span class="hub-band">${esc(n.cityName)}</span>
                     </a>`).join("\n                    ")}
                 </div>
+                ${MARKET_UPDATES.length ? `<h2 style="margin-top:56px;">Monthly Market Updates</h2>
+                <p class="lead">Zillow home values and mortgage rates for every city above, updated each month: ${[...MARKET_UPDATES].reverse().map((u) => `<a href="${u.path}">${esc(u.label)}</a>`).join(" · ")}</p>` : ""}
             </div>
         </section>`;
   return layout({
@@ -859,7 +867,7 @@ function write(relPath, html) {
 
 for (const city of CITIES) write(`cities/${city.slug}/index.html`, cityPage(city));
 write("cities/index.html", citiesIndex());
-write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote }));
+write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote, latestUpdate: LATEST_UPDATE }));
 for (const n of NEIGHBORHOODS) write(`cities/${n.city}/${n.slug}/index.html`, neighborhoodPage(n));
 for (const calc of CALCULATORS) write(`calculators/${calc.slug}/index.html`, calculatorPage(calc));
 write("calculators/index.html", calculatorsIndex());

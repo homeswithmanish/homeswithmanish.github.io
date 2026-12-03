@@ -483,6 +483,22 @@ const dateProblems = datedPages.filter((f) => {
 });
 test('Visible "Updated" date matches schema dateModified, is not in the future, and sitemap lastmod is not older', dateProblems.length === 0, dateProblems.join(', '));
 
+console.log('\n\x1b[36mMonthly market updates:\x1b[0m');
+let marketCheck;
+try {
+  marketCheck = JSON.parse(require('child_process').execFileSync('node', [path.join(ROOT, 'tools/market-update.mjs'), 'check'], { encoding: 'utf8' }));
+} catch (e) {
+  marketCheck = JSON.parse(e.stdout || '{"updates":[],"problems":["market-update check crashed"]}');
+}
+test('Market update posts match their data snapshots, with sane numbers, in the blog index and sitemap', marketCheck.problems.length === 0, marketCheck.problems.join('; '));
+test('At least one monthly market update is published', marketCheck.updates.length > 0);
+const latestUpdate = marketCheck.updates[marketCheck.updates.length - 1];
+const cityPagesMissingUpdate = ['san-ramon', 'pleasanton', 'danville', 'dublin', 'livermore', 'fremont', 'tracy', 'mountain-house'].filter((c) => !readFile(`cities/${c}/index.html`).includes(`href="${latestUpdate}"`));
+test('Every city page links the latest market update', !!latestUpdate && cityPagesMissingUpdate.length === 0, cityPagesMissingUpdate.join(', '));
+test('Cities index links every market update', marketCheck.updates.every((u) => readFile('cities/index.html').includes(`href="${u}"`)));
+test('Tri-Valley hub links the latest market update', !!latestUpdate && readFile('tri-valley-realtor/index.html').includes(`href="${latestUpdate}"`));
+test('Market update posts carry no loan-officer content', marketCheck.updates.every((u) => !/NMLS|loan officer/i.test(readFile(`blog/${u.replace('/blog/', '')}.html`))));
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
