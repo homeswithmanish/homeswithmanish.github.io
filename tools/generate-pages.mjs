@@ -293,6 +293,12 @@ const faqHtml = (faq) => `
             </div>
         </section>`;
 
+// Byline with the date the page's content was last reviewed. The date is set
+// by hand in the data (never the build time), so it only moves when the
+// content really changes. The same date goes in the WebPage dateModified.
+const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const updatedNote = (d) => `<p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="${d}">${fmtDate(d)}</time></p>`;
+
 // ---------------------------------------------------------------------------
 // City pages
 // ---------------------------------------------------------------------------
@@ -310,6 +316,7 @@ function cityPage(city) {
       url: `${SITE}${path}`,
       name: seoTitle,
       description: city.metaDescription,
+      dateModified: city.updated,
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@type": "City", name: city.name, containedInPlace: { "@type": "State", name: "California" } },
       author: { "@id": `${SITE}/#manish-anand` },
@@ -335,6 +342,7 @@ function cityPage(city) {
                 <p class="tagline">${esc(city.tagline)}</p>
                 <div class="price-band">Median SFH: ${esc(city.priceBand)} <span id="live-median"></span></div>
                 <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                ${updatedNote(city.updated)}
             </div>
         </section>
 
@@ -461,7 +469,7 @@ function neighborhoodPage(n) {
                 <div class="section-label" style="color:var(--gold);">NEIGHBORHOOD GUIDE · ${esc(n.cityName.toUpperCase())}</div>
                 <h1>${esc(n.name)}, ${esc(n.cityName)}: Neighborhood Guide</h1>
                 <p class="tagline">${esc(n.tagline)}</p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="${n.updated}">${new Date(n.updated + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></p>
+                ${updatedNote(n.updated)}
             </div>
         </section>
 
@@ -826,6 +834,7 @@ function citiesJson() {
         slug: c.slug,
         name: c.name,
         url: `${SITE}/cities/${c.slug}/`,
+        updated: c.updated,
         tagline: c.tagline,
         medianPriceBand: c.priceBand,
         schools: c.schools,
@@ -850,7 +859,7 @@ function write(relPath, html) {
 
 for (const city of CITIES) write(`cities/${city.slug}/index.html`, cityPage(city));
 write("cities/index.html", citiesIndex());
-write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml }));
+write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote }));
 for (const n of NEIGHBORHOODS) write(`cities/${n.city}/${n.slug}/index.html`, neighborhoodPage(n));
 for (const calc of CALCULATORS) write(`calculators/${calc.slug}/index.html`, calculatorPage(calc));
 write("calculators/index.html", calculatorsIndex());

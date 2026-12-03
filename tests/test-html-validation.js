@@ -469,6 +469,20 @@ test('Tri-Valley hub linked from homepage and generated footers', indexHtml.incl
 test('llms.txt lists the Tri-Valley hub with an absolute URL', llms.includes('(https://homeswithmanish.com/tri-valley-realtor/)'));
 test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(readFile('about-manish-anand/index.html')));
 
+console.log('\n\x1b[36mLast-updated dates:\x1b[0m');
+const lastmodOf = new Map([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const datedPages = ['tri-valley-realtor/index.html', ...allPages.map((f) => path.relative(ROOT, f).split(path.sep).join('/')).filter((f) => /^cities\/[a-z-]+\/([a-z-]+\/)?index\.html$/.test(f))];
+test('Dated pages: every city guide, neighborhood guide and the Tri-Valley hub', datedPages.length === 1 + 8 + 8, String(datedPages.length));
+const today = new Date().toISOString().slice(0, 10);
+const dateProblems = datedPages.filter((f) => {
+  const html = readFile(f);
+  const schema = (html.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/) || [])[1];
+  const shown = (html.match(/Updated <time datetime="(\d{4}-\d{2}-\d{2})">[A-Z][a-z]+ \d{1,2}, \d{4}<\/time>/) || [])[1];
+  const lastmod = lastmodOf.get(`https://homeswithmanish.com/${f.replace(/index\.html$/, '')}`);
+  return !schema || schema !== shown || schema > today || !lastmod || lastmod < schema;
+});
+test('Visible "Updated" date matches schema dateModified, is not in the future, and sitemap lastmod is not older', dateProblems.length === 0, dateProblems.join(', '));
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
