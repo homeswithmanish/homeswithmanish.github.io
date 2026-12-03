@@ -5,6 +5,7 @@
 export const CITIES = [
   {
     slug: "san-ramon",
+    updated: "2026-10-07",
     name: "San Ramon",
     emoji: "🌉",
     tagline: "Top schools, master-planned living, and Bishop Ranch careers",
@@ -57,6 +58,7 @@ export const CITIES = [
   },
   {
     slug: "pleasanton",
+    updated: "2026-10-07",
     name: "Pleasanton",
     emoji: "🍇",
     tagline: "Historic downtown charm with top-rated schools",
@@ -108,6 +110,7 @@ export const CITIES = [
   },
   {
     slug: "danville",
+    updated: "2026-10-07",
     name: "Danville",
     emoji: "🏡",
     tagline: "The Tri-Valley's premier luxury market",
@@ -158,6 +161,7 @@ export const CITIES = [
   },
   {
     slug: "dublin",
+    updated: "2026-10-07",
     name: "Dublin",
     emoji: "☘️",
     tagline: "New construction, BART access, and rising schools",
@@ -209,6 +213,7 @@ export const CITIES = [
   },
   {
     slug: "livermore",
+    updated: "2026-10-07",
     name: "Livermore",
     emoji: "🍷",
     tagline: "Wine country value on the Tri-Valley's east edge",
@@ -259,6 +264,7 @@ export const CITIES = [
   },
   {
     slug: "fremont",
+    updated: "2026-10-07",
     name: "Fremont",
     emoji: "🌁",
     tagline: "Silicon Valley access with legendary Mission schools",
@@ -309,6 +315,7 @@ export const CITIES = [
   },
   {
     slug: "tracy",
+    updated: "2026-10-07",
     name: "Tracy",
     emoji: "🌾",
     tagline: "The East Bay corridor's most attainable homes",
@@ -361,6 +368,7 @@ export const CITIES = [
   },
   {
     slug: "mountain-house",
+    updated: "2026-10-07",
     name: "Mountain House",
     emoji: "🏔️",
     tagline: "A brand-new city built for Bay Area families",

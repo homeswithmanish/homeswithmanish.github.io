@@ -12,7 +12,10 @@ const COUNTY = {
   livermore: "Alameda",
 };
 
-export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml }) {
+// Date this page's content was last reviewed. Change it only when the copy changes.
+const UPDATED = "2026-12-03";
+
+export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote }) {
   const cities = TRI_VALLEY.map((slug) => CITIES.find((c) => c.slug === slug));
   const nearby = CITIES.filter((c) => !TRI_VALLEY.includes(c.slug));
   const guides = NEIGHBORHOODS.filter((n) => TRI_VALLEY.includes(n.city));
@@ -59,6 +62,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                 <div class="section-label" style="color:var(--gold);">TRI-VALLEY REAL ESTATE</div>
                 <h1>Tri-Valley Realtor Manish Anand</h1>
                 <p class="tagline">A San Ramon-based REALTOR&reg; for buyers, sellers and investors in San Ramon, Danville, Dublin, Pleasanton and Livermore, with clear numbers on every home.</p>
+                ${updatedNote(UPDATED)}
                 <span class="price-band">CA DRE #02247006 &middot; MOSO Real Estate</span>
             </div>
         </section>
@@ -135,6 +139,7 @@ ${faqHtml(faq)}`;
         "@id": `${SITE}/tri-valley-realtor/#page`,
         url: `${SITE}/tri-valley-realtor/`,
         name: "Tri-Valley Realtor Manish Anand",
+        dateModified: UPDATED,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#business` },
         mainEntity: { "@id": `${SITE}/#manish-anand` },
