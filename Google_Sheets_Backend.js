@@ -85,10 +85,14 @@ function doPost(e) {
     try {
       requestData = JSON.parse(e.postData.contents);
     } catch (error) {
-      return HtmlService.createHtmlOutput(JSON.stringify({
+      return ContentService.createTextOutput(JSON.stringify({
         success: false,
         message: 'Invalid JSON format'
-      })).setHeader('Content-Type', 'application/json').setHeaders(headers);
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (requestData.action === 'marketdom') {
+      return handleMarketDomPost(requestData);
     }
 
     // Sanitize inputs
@@ -104,27 +108,27 @@ function doPost(e) {
 
     // Validate required fields
     if (!firstName || !email) {
-      return HtmlService.createHtmlOutput(JSON.stringify({
+      return ContentService.createTextOutput(JSON.stringify({
         success: false,
         message: 'First name and email are required'
-      })).setHeader('Content-Type', 'application/json').setHeaders(headers);
+      })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // Validate email format
     if (!validateEmail(email)) {
-      return HtmlService.createHtmlOutput(JSON.stringify({
+      return ContentService.createTextOutput(JSON.stringify({
         success: false,
         message: 'Invalid email format'
-      })).setHeader('Content-Type', 'application/json').setHeaders(headers);
+      })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // Check rate limit
     const rateLimitStatus = rateLimitCheck(email);
     if (rateLimitStatus.limited) {
-      return HtmlService.createHtmlOutput(JSON.stringify({
+      return ContentService.createTextOutput(JSON.stringify({
         success: false,
         message: 'Too many submissions from this email. Please try again later.'
-      })).setHeader('Content-Type', 'application/json').setHeaders(headers);
+      })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // Add lead to Google Sheet
@@ -159,17 +163,17 @@ function doPost(e) {
     }
 
     // Return success response
-    return HtmlService.createHtmlOutput(JSON.stringify({
+    return ContentService.createTextOutput(JSON.stringify({
       success: true,
       message: 'Thank you! Your information has been received. We will contact you shortly.'
-    })).setHeader('Content-Type', 'application/json').setHeaders(headers);
+    })).setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
     Logger.log('Error in doPost: ' + error.toString());
-    return HtmlService.createHtmlOutput(JSON.stringify({
+    return ContentService.createTextOutput(JSON.stringify({
       success: false,
       message: 'An error occurred processing your request'
-    })).setHeader('Content-Type', 'application/json');
+    })).setMimeType(ContentService.MimeType.JSON);
   }
 }
 
@@ -224,6 +228,12 @@ function doGet(e) {
     if (action === 'transactions') {
       const txnResponse = handleTransactionsRequest();
       return ContentService.createTextOutput(JSON.stringify(txnResponse))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === 'cashflow') {
+      const cfResponse = handleCashFlowRequest();
+      return ContentService.createTextOutput(JSON.stringify(cfResponse))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -1082,7 +1092,7 @@ function sendGuideEmail(firstName, email, guideName) {
             <div style="background-color: #f5f5f5; padding: 20px 40px; text-align: center;">
               <p style="font-size: 11px; color: #999; margin: 0;">
                 MOSO Real Estate | DRE #01771313<br>
-                Serving San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy & Mountain House
+                Serving San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, Mountain House, Manteca, Lathrop, San Jose, Milpitas, Cupertino & Newark
               </p>
             </div>
 
@@ -1342,4 +1352,94 @@ function setupNewsletterSheet() {
   }
 
   Logger.log('Newsletter sheet setup complete');
+}
+
+/* ==================== CASH FLOW FINDER ====================
+ * Powers the /cash-flow-finder/ page. Manish maintains a sheet tab named
+ * "CashFlowDeals" with one row per screened listing (input columns only);
+ * this code computes PITI + rent/PITI server-side and serves Active rows
+ * ranked by ratio, highest first.
+ */
+var CASHFLOW_SHEET_NAME = 'CashFlowDeals';
+var CASHFLOW_HEADERS = ['Address','City','Price','Beds','Baths','SqFt','EstRent',
+  'DownPmtPct','RatePct','TaxPctYr','InsPctYr','MelloRoosYr','HOAmo',
+  'Status','ListingURL','Notes','Updated'];
+
+function setupCashFlowSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(CASHFLOW_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(CASHFLOW_SHEET_NAME);
+    sheet.getRange(1, 1, 1, CASHFLOW_HEADERS.length).setValues([CASHFLOW_HEADERS]);
+    sheet.getRange(1, 1, 1, CASHFLOW_HEADERS.length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Example row (Status != Active, so it never appears on the site)
+    sheet.appendRow(['123 Example Way','Tracy',675000,3,2,1600,2900,
+      0.20,0.0728,0.011,0.0035,0,0,'Example','','Replace with a real listing','']);
+  }
+  return sheet;
+}
+
+function cashFlowMonthlyPI(loan, annualRate) {
+  var r = annualRate / 12, n = 360;
+  if (!loan || loan <= 0) return 0;
+  if (!r) return loan / n;
+  var f = Math.pow(1 + r, n);
+  return loan * r * f / (f - 1);
+}
+
+function handleCashFlowRequest() {
+  try {
+    var sheet = setupCashFlowSheet();
+    var values = sheet.getDataRange().getValues();
+    var deals = [];
+    for (var i = 1; i < values.length; i++) {
+      var row = values[i];
+      var status = String(row[13] || '').trim().toLowerCase();
+      if (status !== 'active') continue;
+      var price = Number(row[2]) || 0;
+      var estRent = Number(row[6]) || 0;
+      if (!price || !estRent) continue;
+      var downPct = Number(row[7]) || 0.20;
+      var ratePct = Number(row[8]) || 0.0728;
+      var loan = price * (1 - downPct);
+      var pi = cashFlowMonthlyPI(loan, ratePct);
+      var taxMo = price * (Number(row[9]) || 0.011) / 12;
+      var insMo = price * (Number(row[10]) || 0.0035) / 12;
+      var mrMo = (Number(row[11]) || 0) / 12;
+      var hoaMo = Number(row[12]) || 0;
+      var total = pi + taxMo + insMo + mrMo + hoaMo;
+      if (total <= 0) continue;
+      var ratio = estRent / total;
+      deals.push({
+        address: String(row[0] || ''),
+        city: String(row[1] || ''),
+        price: Math.round(price),
+        beds: row[3] === '' ? null : Number(row[3]),
+        baths: row[4] === '' ? null : Number(row[4]),
+        sqft: row[5] === '' ? null : Number(row[5]),
+        estRent: Math.round(estRent),
+        downPmtPct: downPct,
+        ratePct: ratePct,
+        monthlyPI: Math.round(pi),
+        monthlyTax: Math.round(taxMo),
+        monthlyIns: Math.round(insMo),
+        monthlyMR: Math.round(mrMo),
+        monthlyHOA: Math.round(hoaMo),
+        totalPITI: Math.round(total),
+        ratio: Math.round(ratio * 100) / 100,
+        cashFlow: Math.round(estRent - total),
+        verdict: ratio >= 1 ? 'CASH FLOW' : (ratio >= 0.9 ? 'CLOSE' : 'NEGATIVE'),
+        listingURL: String(row[14] || ''),
+        notes: String(row[15] || ''),
+        updated: String(row[16] || '')
+      });
+    }
+    deals.sort(function(a, b) { return b.ratio - a.ratio; });
+    return { success: true, count: deals.length, deals: deals,
+             fetchedAt: new Date().toISOString() };
+  } catch (err) {
+    Logger.log('Error in handleCashFlowRequest: ' + err.toString());
+    return { success: false, message: 'Unable to load cash flow deals', count: 0, deals: [] };
+  }
 }

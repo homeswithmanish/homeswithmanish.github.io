@@ -70,7 +70,7 @@ it off the public record, you can change it to the business address through DRE 
 | 10 | Experience.com | Not found; its unclaimed agent pages rank for "realtor San Ramon" | Create a profile; a good place to collect reviews later | experience.com |
 | 11 | Nextdoor Business | Not confirmed | Business page with San Ramon / Danville neighborhoods | business.nextdoor.com |
 | 12 | SCCAOR member directory | **Live**: https://go.sccaor.com/realtordirectory/Details/manish-anand-4887209 (in site `sameAs` and About page) | Remove the residential address (5575 Wells Ln) so only 2195 Tully Rd shows; add homeswithmanish.com as the website; align service areas with the 8 cities | sccaor.com member portal |
-| 13 | Facebook | Exists (profile.php?id=…) | Set a vanity username (facebook.com/homeswithmanish), then tell me so the site links update | Page settings |
+| 13 | Facebook | Done: facebook.com/homeswithmanish | Vanity username set; site links updated | Page settings |
 | 14 | Brokerage site | No agent roster found on loanfactory.com | Ask the broker for an agent page linking to homeswithmanish.com | Broker |
 
 Skip: Wikidata (notability bar not met), RealTrends (profiles come from ranking data), Redfin

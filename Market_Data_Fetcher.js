@@ -3,7 +3,7 @@
  * ================================================================
  *
  * Fetches real housing market data from Zillow's official public CSV
- * for 8 East Bay cities and stores it in the "MarketData" sheet.
+ * for 14 East Bay and South Bay cities and stores it in the "MarketData" sheet.
  *
  * DATA SOURCE: Zillow Home Value Index (ZHVI) - Single Family Homes
  * https://www.zillow.com/research/data/
@@ -32,7 +32,7 @@ const ZILLOW_ZHVI_URLS = [
   'https://files.zillowstatic.com/research/public_v2/zhvi/City_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv'
 ];
 
-// Our 8 East Bay target cities
+// Our 14 East Bay and South Bay target cities
 const TARGET_CITIES_LIST = [
   { city: 'San Ramon', state: 'CA', county: 'Contra Costa County' },
   { city: 'Pleasanton', state: 'CA', county: 'Alameda County' },
@@ -40,7 +40,14 @@ const TARGET_CITIES_LIST = [
   { city: 'Dublin', state: 'CA', county: 'Alameda County' },
   { city: 'Livermore', state: 'CA', county: 'Alameda County' },
   { city: 'Fremont', state: 'CA', county: 'Alameda County' },
-  { city: 'Tracy', state: 'CA', county: 'San Joaquin County' }
+  { city: 'Tracy', state: 'CA', county: 'San Joaquin County' },
+  { city: 'Mountain House', state: 'CA', county: 'San Joaquin County' },
+  { city: 'Manteca', state: 'CA', county: 'San Joaquin County' },
+  { city: 'Lathrop', state: 'CA', county: 'San Joaquin County' },
+  { city: 'San Jose', state: 'CA', county: 'Santa Clara County' },
+  { city: 'Milpitas', state: 'CA', county: 'Santa Clara County' },
+  { city: 'Cupertino', state: 'CA', county: 'Santa Clara County' },
+  { city: 'Newark', state: 'CA', county: 'Alameda County' }
 ];
 
 const MARKET_DATA_SHEET = 'MarketData';
@@ -95,18 +102,14 @@ function fetchMarketData() {
     }
 
     if (!csvText) {
-      Logger.log('All Zillow URLs failed. Using fallback data.');
-      writeFallbackData(sheet);
-      return;
+      throw new Error('All Zillow URLs failed. Keeping previous sheet data.');
     }
 
     // Parse the CSV
     const results = parseZillowCSV(csvText);
 
     if (results.length === 0) {
-      Logger.log('No matching cities found in CSV. Using fallback data.');
-      writeFallbackData(sheet);
-      return;
+      throw new Error('No matching cities found in CSV. Keeping previous sheet data.');
     }
 
     // Write results to sheet
@@ -115,8 +118,7 @@ function fetchMarketData() {
 
   } catch (error) {
     Logger.log('Error fetching market data: ' + error.toString());
-    Logger.log('Using fallback data.');
-    writeFallbackData(sheet);
+    throw error;
   }
 }
 
@@ -212,7 +214,7 @@ function parseZillowCSV(csvText) {
         medianPrice: currentPrice ? Math.round(currentPrice) : null,
         pricePerSqft: null, // Not available in ZHVI data
         homesSold: null,     // Not available in ZHVI data
-        daysOnMarket: getDaysOnMarketEstimate(cityName),
+        daysOnMarket: null,  // Not available in ZHVI data
         inventory: null,     // Not available in ZHVI data
         priceChange: yoyChange !== null ? Math.round(yoyChange * 10) / 10 : null,
         // Stamp the actual FETCH date so the staleness monitor tracks refresh
@@ -230,11 +232,20 @@ function parseZillowCSV(csvText) {
     }
   }
 
-  // Add fallback for any cities not found in Zillow data
   for (const key in targetSet) {
     const t = targetSet[key];
-    Logger.log(t.city + ' not found in Zillow CSV, using fallback');
-    results.push(getFallbackData(t.city));
+    Logger.log(t.city + ' not found in Zillow CSV');
+    results.push({
+      city: t.city,
+      medianPrice: null,
+      pricePerSqft: null,
+      homesSold: null,
+      daysOnMarket: null,
+      inventory: null,
+      priceChange: null,
+      lastUpdated: new Date().toISOString().split('T')[0],
+      source: 'Zillow ZHVI (city not covered)'
+    });
   }
 
   // Sort by our preferred order
@@ -272,53 +283,6 @@ function parseCSVLine(line) {
   }
   result.push(current.trim());
   return result;
-}
-
-/**
- * Estimated days on market for each city.
- * These are approximations based on recent market conditions.
- * Updated periodically with the fallback data.
- */
-function getDaysOnMarketEstimate(cityName) {
-  const estimates = {
-    'San Ramon': 18,
-    'Pleasanton': 16,
-    'Danville': 22,
-    'Dublin': 14,
-    'Livermore': 15,
-    'Fremont': 12,
-    'Tracy': 20
-  };
-  return estimates[cityName] || null;
-}
-
-/**
- * Fallback data if Zillow fetch fails entirely.
- */
-function getFallbackData(cityName) {
-  const fallback = {
-    'San Ramon': { medianPrice: 1650000, priceChange: 5.2 },
-    'Pleasanton': { medianPrice: 1750000, priceChange: 4.8 },
-    'Danville': { medianPrice: 2100000, priceChange: 3.5 },
-    'Dublin': { medianPrice: 1350000, priceChange: 6.1 },
-    'Livermore': { medianPrice: 1050000, priceChange: 5.5 },
-    'Fremont': { medianPrice: 1500000, priceChange: 4.2 },
-    'Tracy': { medianPrice: 650000, priceChange: 7.3 }
-  };
-
-  const fb = fallback[cityName] || { medianPrice: 0, priceChange: 0 };
-
-  return {
-    city: cityName,
-    medianPrice: fb.medianPrice,
-    pricePerSqft: null,
-    homesSold: null,
-    daysOnMarket: getDaysOnMarketEstimate(cityName),
-    inventory: null,
-    priceChange: fb.priceChange,
-    lastUpdated: new Date().toISOString().split('T')[0],
-    source: 'Estimate (Zillow fetch pending)'
-  };
 }
 
 // ============================================================================
@@ -370,7 +334,12 @@ function setupMarketDataSheet() {
  */
 function writeMarketDataToSheet(sheet, data) {
   const lastRow = sheet.getLastRow();
+  // Days on market comes from Redfin via handleMarketDomPost, not Zillow, so keep it across rewrites.
+  const keptDom = {};
   if (lastRow > 1) {
+    sheet.getRange(2, 1, lastRow - 1, 5).getValues().forEach(function(row) {
+      keptDom[row[0]] = row[4];
+    });
     sheet.getRange(2, 1, lastRow - 1, 9).clear();
   }
 
@@ -380,7 +349,7 @@ function writeMarketDataToSheet(sheet, data) {
       d.medianPrice || '',
       d.pricePerSqft || '',
       d.homesSold || '',
-      d.daysOnMarket || '',
+      d.daysOnMarket || keptDom[d.city] || '',
       d.inventory || '',
       d.priceChange !== null && d.priceChange !== undefined ? d.priceChange / 100 : '',
       d.lastUpdated,
@@ -395,16 +364,6 @@ function writeMarketDataToSheet(sheet, data) {
   }
 
   Logger.log('Wrote ' + rows.length + ' rows to MarketData sheet');
-}
-
-/**
- * Writes fallback data when fetch fails
- */
-function writeFallbackData(sheet) {
-  const results = TARGET_CITIES_LIST.map(function(t) {
-    return getFallbackData(t.city);
-  });
-  writeMarketDataToSheet(sheet, results);
 }
 
 // ============================================================================
@@ -439,12 +398,55 @@ function handleMarketDataRequest() {
     return obj;
   });
 
+  let attribution = 'Home values: Zillow Home Value Index (zillow.com/research)';
+  const domPeriod = PropertiesService.getScriptProperties().getProperty('MARKET_DOM_PERIOD');
+  if (domPeriod) {
+    attribution += ' \u00B7 Days on market: Redfin (redfin.com), median for the 3 months ending ' + domPeriod;
+  }
+
   return {
     success: true,
     data: results,
     lastUpdated: results.length > 0 ? results[0].lastUpdated : null,
-    attribution: 'Data from Zillow Home Value Index (zillow.com/research)'
+    attribution: attribution
   };
+}
+
+/**
+ * Receives Redfin median days on market per city, pushed by the workbench on the home server.
+ * Body: { action: 'marketdom', token, periodEnd: 'YYYY-MM-DD', cities: [{ city, daysOnMarket }] }
+ */
+function handleMarketDomPost(data) {
+  const expected = PropertiesService.getScriptProperties().getProperty('MARKET_DOM_TOKEN');
+  if (!expected || data.token !== expected) {
+    return jsonOutput({ success: false, error: 'unauthorized' });
+  }
+
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(MARKET_DATA_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) {
+    return jsonOutput({ success: false, error: 'MarketData sheet is empty' });
+  }
+
+  const dom = {};
+  (data.cities || []).forEach(function(c) {
+    if (typeof c.daysOnMarket === 'number' && c.daysOnMarket >= 0) dom[c.city] = Math.round(c.daysOnMarket);
+  });
+
+  const range = sheet.getRange(2, 1, sheet.getLastRow() - 1, 5);
+  const values = range.getValues();
+  const updated = [];
+  values.forEach(function(row) {
+    row[4] = dom[row[0]] !== undefined ? dom[row[0]] : '';
+    if (row[4] !== '') updated.push(row[0]);
+  });
+  range.setValues(values);
+
+  PropertiesService.getScriptProperties().setProperty('MARKET_DOM_PERIOD', String(data.periodEnd || ''));
+  return jsonOutput({ success: true, updated: updated });
+}
+
+function jsonOutput(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 // ============================================================================

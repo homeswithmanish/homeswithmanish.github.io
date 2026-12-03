@@ -43,7 +43,7 @@ const BRAND = {
   email: 'homeswithmanish@gmail.com',
   website: 'https://homeswithmanish.com',
   instagram: 'https://www.instagram.com/homeswithmanish/',
-  facebook: 'https://www.facebook.com/profile.php?id=61572276856121',
+  facebook: 'https://www.facebook.com/homeswithmanish',
   youtube: 'https://www.youtube.com/@HomesWithManish'
 };
 
