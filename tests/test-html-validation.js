@@ -467,7 +467,7 @@ test('Tri-Valley hub has FAQPage schema', /"@type": "FAQPage"/.test(tvHtml));
 test('Tri-Valley hub sends loan questions to loanswithmanish.com, with no NMLS content', tvHtml.includes('https://www.loanswithmanish.com/') && !/NMLS/.test(tvHtml));
 test('Tri-Valley hub linked from homepage and generated footers', indexHtml.includes('href="tri-valley-realtor/"') && readFile('cities/dublin/index.html').includes('href="/tri-valley-realtor/"'));
 test('llms.txt lists the Tri-Valley hub with an absolute URL', llms.includes('(https://homeswithmanish.com/tri-valley-realtor/)'));
-test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/m4manish\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/m4manish\/"/.test(readFile('about-manish-anand/index.html')));
+test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(readFile('about-manish-anand/index.html')));
 
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
