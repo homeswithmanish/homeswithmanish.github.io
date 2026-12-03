@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri-Valley Realtor &amp; Real Estate Agent | Manish Anand</title>
+    <meta name="description" content="Manish Anand is a Tri-Valley realtor (CA DRE #02247006) based in San Ramon, serving buyers, sellers and investors in Danville, Dublin, Pleasanton and Livermore.">
+    <meta name="author" content="Manish Anand">
+    <link rel="canonical" href="https://homeswithmanish.com/tri-valley-realtor/">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="Homes With Manish"><meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://homeswithmanish.com/tri-valley-realtor/">
+    <meta property="og:title" content="Tri-Valley Realtor &amp; Real Estate Agent | Manish Anand">
+    <meta property="og:description" content="Manish Anand is a Tri-Valley realtor (CA DRE #02247006) based in San Ramon, serving buyers, sellers and investors in Danville, Dublin, Pleasanton and Livermore.">
+    <meta property="og:image" content="https://homeswithmanish.com/og-image.jpg">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manish Anand, East Bay real estate agent, Homes With Manish">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230F1B2D' width='32' height='32'/><path fill='%23C9A96E' d='M16 4l8 8v12H8V12l8-8z'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+      .page-hero { background: var(--navy); color: var(--white); padding: 140px 0 64px; }
+      .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; color: var(--white); }
+      .page-hero p.tagline { color: var(--gray-400); font-size: 1.15rem; max-width: 640px; }
+      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(201,169,110,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+      .content-section { padding: 56px 0; }
+      .content-section.alt { background: var(--off-white); }
+      .content-section h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.7rem; margin-bottom: 18px; }
+      .content-section p.lead { color: var(--gray-600); line-height: 1.75; margin-bottom: 16px; max-width: 780px; }
+      .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+      .info-card { background: var(--white); border: 1px solid #eee; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+      .info-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+      .info-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.65; }
+      .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
+      .check-list li { padding: 8px 0 8px 30px; position: relative; color: var(--gray-600); line-height: 1.6; }
+      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+      .cta-band { background: var(--navy); border-radius: 18px; padding: 44px 32px; text-align: center; color: var(--white); }
+      .cta-band h2 { color: var(--white); font-family: var(--font-display); margin-bottom: 10px; }
+      .cta-band p { color: var(--gray-400); margin-bottom: 22px; }
+      .calc-card { max-width: 720px; margin: 32px auto 0; background: var(--white); border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 36px; }
+      .calc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+      .calc-results { margin-top: 28px; background: var(--navy); border-radius: 12px; padding: 22px 26px; display: none; }
+      .calc-result-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--gray-400); font-size: .95rem; }
+      .calc-result-row strong { color: var(--white); text-align: right; }
+      .calc-result-row.calc-result-total { border-bottom: 0; padding-top: 14px; }
+      .calc-result-row.calc-result-total strong { color: var(--gold); font-size: 1.15rem; }
+      .live-stat-note { font-size: .85rem; color: var(--gray-400); margin-top: 10px; }
+      .breadcrumb-bar { padding: 96px 0 0; }
+      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-400); }
+      .breadcrumb-bar a { color: var(--gray-600); text-decoration: none; }
+      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-400); }
+      .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
+      .hub-card { display: block; background: var(--white); border: 1px solid #eee; border-radius: 16px; padding: 28px; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
+      .hub-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+      .hub-card h3 { color: var(--navy); font-family: var(--font-display); font-size: 1.25rem; margin: 8px 0; }
+      .hub-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.6; }
+      .hub-card .hub-emoji { font-size: 1.8rem; }
+      .hub-card .hub-band { color: var(--gold); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CK983XLXCC');
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://homeswithmanish.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tri-Valley Realtor",
+          "item": "https://homeswithmanish.com/tri-valley-realtor/"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://homeswithmanish.com/tri-valley-realtor/#page",
+      "url": "https://homeswithmanish.com/tri-valley-realtor/",
+      "name": "Tri-Valley Realtor Manish Anand",
+      "isPartOf": {
+        "@id": "https://homeswithmanish.com/#website"
+      },
+      "about": {
+        "@id": "https://homeswithmanish.com/#business"
+      },
+      "mainEntity": {
+        "@id": "https://homeswithmanish.com/#manish-anand"
+      },
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Tri-Valley, California",
+        "containsPlace": [
+          {
+            "@type": "City",
+            "name": "San Ramon",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "City",
+            "name": "Danville",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "City",
+            "name": "Dublin",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "City",
+            "name": "Pleasanton",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "City",
+            "name": "Livermore",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          }
+        ]
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which cities are in the Tri-Valley?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Tri-Valley is five East Bay cities: San Ramon and Danville in Contra Costa County, and Dublin, Pleasanton and Livermore in Alameda County. The name comes from the Amador, Livermore and San Ramon valleys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a house cost in the Tri-Valley?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typical single-family home values run from $1.1M–$1.3M in Livermore and $1.3M–$1.5M in Dublin to $1.5M–$1.8M in San Ramon and Pleasanton and $1.8M–$2M in Danville. Current monthly figures from Zillow are on the homepage market table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which school districts serve the Tri-Valley?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "San Ramon and Danville are served by San Ramon Valley Unified (SRVUSD), Pleasanton by Pleasanton Unified (PUSD), Dublin by Dublin Unified (DUSD), and Livermore by Livermore Valley Joint Unified (LVJUSD). Boundaries can change street by street, so verify the address of any specific home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is a Tri-Valley realtor I can talk to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Manish Anand is a licensed California REALTOR® (CA DRE #02247006) with MOSO Real Estate, based in San Ramon. He works with buyers, sellers and investors across all five Tri-Valley cities, plus Fremont, Tracy and Mountain House. Call (408) 707-5324 or book a free consultation on homeswithmanish.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you help with mortgages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on this site, which is for real estate. For loan and mortgage questions, see loanswithmanish.com, Manish's separate mortgage site. Buyers may use any lender they choose."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
+                    <img src="/images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="/about-manish-anand/">About</a>
+                <a href="/cities/">Cities</a>
+                <a href="/#market">Market Data</a>
+                <a href="/calculators/">Calculators</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="mobile-close" id="mobileClose">✕</span>
+        <a href="/about-manish-anand/">About</a>
+        <a href="/cities/">Cities</a>
+        <a href="/#market">Market Data</a>
+        <a href="/calculators/">Calculators</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Get Free Consultation</a>
+    </div>
+    <main>
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav aria-label="Breadcrumb"><ol>
+                    <li><a href="/">Home</a></li>
+                    <li><span aria-current="page">Tri-Valley Realtor</span></li>
+                </ol></nav>
+            </div>
+        </div>
+
+        <section class="page-hero" style="padding-top:24px;">
+            <div class="container">
+                <div class="section-label" style="color:var(--gold);">TRI-VALLEY REAL ESTATE</div>
+                <h1>Tri-Valley Realtor Manish Anand</h1>
+                <p class="tagline">A San Ramon-based REALTOR&reg; for buyers, sellers and investors in San Ramon, Danville, Dublin, Pleasanton and Livermore, with clear numbers on every home.</p>
+                <span class="price-band">CA DRE #02247006 &middot; MOSO Real Estate</span>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="container">
+                <h2>The Tri-Valley at a glance</h2>
+                <p class="lead">The Tri-Valley is five cities along the I-680 and I-580 corridors: San Ramon and Danville in Contra Costa County, and Dublin, Pleasanton and Livermore in Alameda County. They share a job base (Bishop Ranch, Hacienda, the Livermore labs), BART at Dublin/Pleasanton, and some of California's most sought-after public schools, but they differ a great deal in price, housing age and pace.</p>
+                <div style="overflow-x:auto;margin-top:24px;">
+                    <table class="tv-table">
+                        <thead><tr><th>City</th><th>County</th><th>Typical single-family value</th><th>School district</th><th>Known for</th></tr></thead>
+                        <tbody>
+                        <tr>
+                            <td><a href="/cities/san-ramon/">San Ramon</a></td>
+                            <td>Contra Costa</td>
+                            <td>$1.5M–$1.8M</td>
+                            <td>San Ramon Valley Unified School District</td>
+                            <td>Top schools, master-planned living, and Bishop Ranch careers</td>
+                        </tr>
+                        <tr>
+                            <td><a href="/cities/danville/">Danville</a></td>
+                            <td>Contra Costa</td>
+                            <td>$1.8M–$2M</td>
+                            <td>San Ramon Valley Unified School District</td>
+                            <td>The Tri-Valley's premier luxury market</td>
+                        </tr>
+                        <tr>
+                            <td><a href="/cities/dublin/">Dublin</a></td>
+                            <td>Alameda</td>
+                            <td>$1.3M–$1.5M</td>
+                            <td>Dublin Unified School District</td>
+                            <td>New construction, BART access, and rising schools</td>
+                        </tr>
+                        <tr>
+                            <td><a href="/cities/pleasanton/">Pleasanton</a></td>
+                            <td>Alameda</td>
+                            <td>$1.5M–$1.8M</td>
+                            <td>Pleasanton Unified School District</td>
+                            <td>Historic downtown charm with top-rated schools</td>
+                        </tr>
+                        <tr>
+                            <td><a href="/cities/livermore/">Livermore</a></td>
+                            <td>Alameda</td>
+                            <td>$1.1M–$1.3M</td>
+                            <td>Livermore Valley Joint Unified School District</td>
+                            <td>Wine country value on the Tri-Valley's east edge</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="live-stat-note">Ranges match the city guides. Live monthly Zillow values are in the <a href="/#market">market table</a>.</p>
+            </div>
+        </section>
+        <section class="content-section alt">
+            <div class="container">
+                <h2>How I work across the Tri-Valley</h2>
+                <p class="lead">I live in San Ramon and work this region every day. Before real estate I spent more than 18 years as a software engineer at Netflix and Microsoft, so I start with data: what a home really costs once property tax, Mello-Roos or HOA dues and the commute are priced in, how a list price maps to a seller's net, and what a rental actually yields on a specific street.</p>
+                <div class="card-grid">
+                    <div class="info-card"><h3>Buyers</h3><p>Compare cities and school boundaries side by side, then write offers priced from recent comparable sales. <a href="/services/home-buyers/">Buyer services</a></p></div>
+                    <div class="info-card"><h3>Sellers</h3><p>Pricing from the comps, a net-proceeds estimate before listing, and preparation that fits the neighborhood. <a href="/services/home-sellers/">Seller services</a></p></div>
+                    <div class="info-card"><h3>Investors</h3><p>Single-family rental analysis with real yields, Mello-Roos and long-term appreciation in view. <a href="/services/real-estate-investors/">Investor services</a></p></div>
+                    <div class="info-card"><h3>Relocating</h3><p>Moving for Bishop Ranch, Hacienda or Silicon Valley work? Commute and school trade-offs, city by city. <a href="/services/relocation/">Relocation help</a></p></div>
+                </div>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="container">
+                <h2>Tri-Valley city and neighborhood guides</h2>
+                <div class="hub-grid">
+                    <a class="hub-card" href="/cities/san-ramon/">
+                        <span class="hub-emoji">🌉</span>
+                        <h3>San Ramon Real Estate</h3>
+                        <p>Top schools, master-planned living, and Bishop Ranch careers</p>
+                        <span class="hub-band">Median SFH: $1.5M–$1.8M</span>
+                    </a>
+                    <a class="hub-card" href="/cities/danville/">
+                        <span class="hub-emoji">🏡</span>
+                        <h3>Danville Real Estate</h3>
+                        <p>The Tri-Valley's premier luxury market</p>
+                        <span class="hub-band">Median SFH: $1.8M–$2M</span>
+                    </a>
+                    <a class="hub-card" href="/cities/dublin/">
+                        <span class="hub-emoji">☘️</span>
+                        <h3>Dublin Real Estate</h3>
+                        <p>New construction, BART access, and rising schools</p>
+                        <span class="hub-band">Median SFH: $1.3M–$1.5M</span>
+                    </a>
+                    <a class="hub-card" href="/cities/pleasanton/">
+                        <span class="hub-emoji">🍇</span>
+                        <h3>Pleasanton Real Estate</h3>
+                        <p>Historic downtown charm with top-rated schools</p>
+                        <span class="hub-band">Median SFH: $1.5M–$1.8M</span>
+                    </a>
+                    <a class="hub-card" href="/cities/livermore/">
+                        <span class="hub-emoji">🍷</span>
+                        <h3>Livermore Real Estate</h3>
+                        <p>Wine country value on the Tri-Valley's east edge</p>
+                        <span class="hub-band">Median SFH: $1.1M–$1.3M</span>
+                    </a>
+                    <a class="hub-card" href="/cities/san-ramon/dougherty-valley/">
+                        <h3>Dougherty Valley</h3>
+                        <p>San Ramon's master-planned east side: newer homes, its own high school, and costs worth understanding before you offer.</p>
+                        <span class="hub-band">San Ramon</span>
+                    </a>
+                    <a class="hub-card" href="/cities/dublin/dublin-ranch/">
+                        <h3>Dublin Ranch</h3>
+                        <p>East Dublin's largest master-planned community, with newer homes, top-rated schools and a cost structure that differs from Dublin's newest tracts.</p>
+                        <span class="hub-band">Dublin</span>
+                    </a>
+                    <a class="hub-card" href="/cities/pleasanton/ruby-hill/">
+                        <h3>Ruby Hill</h3>
+                        <p>Pleasanton's guarded, golf-course community in the Livermore Valley wine country.</p>
+                        <span class="hub-band">Pleasanton</span>
+                    </a>
+                    <a class="hub-card" href="/cities/danville/blackhawk/">
+                        <h3>Blackhawk</h3>
+                        <p>The East Bay's best-known gated golf community, set against Mount Diablo.</p>
+                        <span class="hub-band">Danville</span>
+                    </a>
+                    <a class="hub-card" href="/cities/dublin/wallis-ranch/">
+                        <h3>Wallis Ranch</h3>
+                        <p>East Dublin's compact, newer-construction community, built in eight neighborhoods around a central amenity center.</p>
+                        <span class="hub-band">Dublin</span>
+                    </a>
+                    <a class="hub-card" href="/cities/pleasanton/vintage-hills/">
+                        <h3>Vintage Hills</h3>
+                        <p>An established Pleasanton neighborhood east of downtown, with its own elementary school and park.</p>
+                        <span class="hub-band">Pleasanton</span>
+                    </a>
+                </div>
+                <p class="lead" style="margin-top:32px;">Also nearby: <a href="/cities/fremont/">Fremont</a>, <a href="/cities/tracy/">Tracy</a>, <a href="/cities/mountain-house/">Mountain House</a>. Mortgage questions go to <a href="https://www.loanswithmanish.com/" target="_blank" rel="noopener">loanswithmanish.com</a>; buyers may use any lender they choose.</p>
+            </div>
+        </section>
+        <style>
+          .tv-table { width:100%; border-collapse:collapse; font-size:.95rem; min-width:680px; }
+          .tv-table th, .tv-table td { text-align:left; padding:12px 14px; border-bottom:1px solid #eee; color:var(--gray-600); vertical-align:top; }
+          .tv-table th { color:var(--navy); font-weight:700; background:var(--off-white); }
+          .tv-table td a { color:var(--navy); font-weight:600; }
+        </style>
+
+        <section class="content-section alt">
+            <div class="container">
+                <div class="section-label">FREQUENTLY ASKED</div>
+                <h2>Common Questions</h2>
+                <div class="faq-wrapper">
+                    <div class="faq-item">
+                        <button class="faq-toggle" aria-expanded="false"><span>Which cities are in the Tri-Valley?</span><span class="faq-icon">+</span></button>
+                        <div class="faq-content">The Tri-Valley is five East Bay cities: San Ramon and Danville in Contra Costa County, and Dublin, Pleasanton and Livermore in Alameda County. The name comes from the Amador, Livermore and San Ramon valleys.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" aria-expanded="false"><span>How much does a house cost in the Tri-Valley?</span><span class="faq-icon">+</span></button>
+                        <div class="faq-content">Typical single-family home values run from $1.1M–$1.3M in Livermore and $1.3M–$1.5M in Dublin to $1.5M–$1.8M in San Ramon and Pleasanton and $1.8M–$2M in Danville. Current monthly figures from Zillow are on the homepage market table.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" aria-expanded="false"><span>Which school districts serve the Tri-Valley?</span><span class="faq-icon">+</span></button>
+                        <div class="faq-content">San Ramon and Danville are served by San Ramon Valley Unified (SRVUSD), Pleasanton by Pleasanton Unified (PUSD), Dublin by Dublin Unified (DUSD), and Livermore by Livermore Valley Joint Unified (LVJUSD). Boundaries can change street by street, so verify the address of any specific home.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" aria-expanded="false"><span>Who is a Tri-Valley realtor I can talk to?</span><span class="faq-icon">+</span></button>
+                        <div class="faq-content">Manish Anand is a licensed California REALTOR® (CA DRE #02247006) with MOSO Real Estate, based in San Ramon. He works with buyers, sellers and investors across all five Tri-Valley cities, plus Fremont, Tracy and Mountain House. Call (408) 707-5324 or book a free consultation on homeswithmanish.com.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" aria-expanded="false"><span>Do you help with mortgages?</span><span class="faq-icon">+</span></button>
+                        <div class="faq-content">Not on this site, which is for real estate. For loan and mortgage questions, see loanswithmanish.com, Manish's separate mortgage site. Buyers may use any lender they choose.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="container">
+                <div class="cta-band">
+                    <h2>Let's Talk Strategy</h2>
+                    <p>Free consultation, zero pressure. Market analysis, financing guidance, and a plan built around your goals.</p>
+                    <a href="/#contact" class="btn btn-primary btn-lg">Get Your Free Consultation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="/images/logo.svg" alt="Homes With Manish" height="44" width="150" style="height:44px;width:auto;margin-bottom:12px;">
+                    <p>Data-driven real estate expertise for buyers, sellers, and investors across the East Bay. Your trusted partner in finding home.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <div class="footer-links">
+                        <a href="/about-manish-anand/">About</a>
+                        <a href="/tri-valley-realtor/">Tri-Valley Realtor</a>
+                        <a href="/cities/">City Guides</a><a href="/sold/">Sold Homes</a>
+                        <a href="/calculators/">Calculators</a>
+                        <a href="/blog/">Blog</a>
+                        <a href="/#contact">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Cities</h4>
+                    <div class="footer-links">
+                        <a href="/cities/san-ramon/">San Ramon</a>
+                        <a href="/cities/pleasanton/">Pleasanton</a>
+                        <a href="/cities/danville/">Danville</a>
+                        <a href="/cities/dublin/">Dublin</a>
+                        <a href="/cities/livermore/">Livermore</a>
+                        <a href="/cities/fremont/">Fremont</a>
+                        <a href="/cities/tracy/">Tracy</a>
+                        <a href="/cities/mountain-house/">Mountain House</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Calculators</h4>
+                    <div class="footer-links">
+                        <a href="/calculators/affordability/">How much house can I afford?</a>
+                        <a href="/calculators/buy-vs-rent/">Should I buy or keep renting?</a>
+                        <a href="/calculators/closing-costs/">What will I pay at closing?</a>
+                        <a href="/calculators/property-tax/">What will my property taxes be?</a>
+                        <a href="/calculators/down-payment/">How long until I can buy?</a>
+                        <a href="/calculators/sell-to-net/">What should I list to net my goal?</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
+                <div class="footer-legal">
+                    <a href="/privacy.html">Privacy Policy</a>
+                    <a href="/terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+      var navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function() {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+      var hamburger = document.getElementById('hamburger');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var mobileClose = document.getElementById('mobileClose');
+      hamburger.addEventListener('click', function() { mobileMenu.classList.add('active'); });
+      mobileClose.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
+      mobileMenu.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A' || e.target === mobileMenu) { mobileMenu.classList.remove('active'); }
+      });
+      var faqs = document.querySelectorAll('.faq-toggle');
+      faqs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var item = btn.parentElement;
+          var open = item.classList.contains('active');
+          item.classList.toggle('active', !open);
+          btn.setAttribute('aria-expanded', String(!open));
+          var icon = btn.querySelector('.faq-icon');
+          if (icon) icon.textContent = open ? '+' : '−';
+        });
+      });
+    })();
+    </script>
+</body>
+</html>

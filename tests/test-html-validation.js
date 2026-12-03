@@ -455,6 +455,20 @@ test('Zillow profile linked visibly on homepage', (indexHtml.match(/href="https:
 test('Never links the namesake Zillow profile mkanand', !allPages.some((f) => fs.readFileSync(f, 'utf8').includes('zillow.com/profile/mkanand')));
 test('Person sameAs includes MLSListings profile', indexHtml.includes('https://www.mlslistings.com/FindAnAgent/Profile/02247006'));
 
+console.log('\n\x1b[36mTri-Valley hub:\x1b[0m');
+const tvHtml = readFile('tri-valley-realtor/index.html');
+const tvTitle = (tvHtml.match(/<title>([^<]*)<\/title>/) || [, ''])[1];
+test('Tri-Valley hub exists and targets realtor intent', /Tri-Valley Realtor/.test(tvTitle) && /Manish Anand/.test(tvTitle));
+test('Tri-Valley hub H1 names Manish Anand', /<h1>Tri-Valley Realtor Manish Anand<\/h1>/.test(tvHtml));
+test('Tri-Valley hub is in the sitemap', sitemapLocs.has('https://homeswithmanish.com/tri-valley-realtor/'));
+test('Tri-Valley hub links all five Tri-Valley city pages', ['san-ramon', 'danville', 'dublin', 'pleasanton', 'livermore'].every((c) => tvHtml.includes(`href="/cities/${c}/"`)));
+test('Tri-Valley hub ties to the entity @ids', tvHtml.includes('"@id": "https://homeswithmanish.com/#manish-anand"') && tvHtml.includes('"@id": "https://homeswithmanish.com/#business"'));
+test('Tri-Valley hub has FAQPage schema', /"@type": "FAQPage"/.test(tvHtml));
+test('Tri-Valley hub sends loan questions to loanswithmanish.com, with no NMLS content', tvHtml.includes('https://www.loanswithmanish.com/') && !/NMLS/.test(tvHtml));
+test('Tri-Valley hub linked from homepage and generated footers', indexHtml.includes('href="tri-valley-realtor/"') && readFile('cities/dublin/index.html').includes('href="/tri-valley-realtor/"'));
+test('llms.txt lists the Tri-Valley hub with an absolute URL', llms.includes('(https://homeswithmanish.com/tri-valley-realtor/)'));
+test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/m4manish\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/m4manish\/"/.test(readFile('about-manish-anand/index.html')));
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);

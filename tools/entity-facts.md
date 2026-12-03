@@ -26,7 +26,8 @@
   https://www.youtube.com/@HomesWithManish ·
   https://www.mlslistings.com/FindAnAgent/Profile/02247006 (MLSListings agent profile) ·
   https://www.zillow.com/profile/homeswithmanish (Zillow agent profile) ·
-  https://www.realtor.com/realestateagents/678d0ba8952d380c787c3b0f (Realtor.com agent profile)
+  https://www.realtor.com/realestateagents/678d0ba8952d380c787c3b0f (Realtor.com agent profile) ·
+  https://www.linkedin.com/in/m4manish/ (LinkedIn)
 
 ### Disambiguation — other people named Manish Anand
 

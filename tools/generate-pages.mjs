@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { CITIES } from "./cities-data.mjs";
 import { CALCULATORS } from "./calculators-data.mjs";
 import { NEIGHBORHOODS } from "./neighborhoods-data.mjs";
+import { triValleyPage } from "./tri-valley-page.mjs";
 
 const guidesFor = (citySlug) => NEIGHBORHOODS.filter((n) => n.city === citySlug);
 
@@ -91,6 +92,7 @@ const FOOTER = `
                     <h4>Explore</h4>
                     <div class="footer-links">
                         <a href="/about-manish-anand/">About</a>
+                        <a href="/tri-valley-realtor/">Tri-Valley Realtor</a>
                         <a href="/cities/">City Guides</a><a href="/sold/">Sold Homes</a>
                         <a href="/calculators/">Calculators</a>
                         <a href="/blog/">Blog</a>
@@ -537,6 +539,7 @@ function citiesIndex() {
                 <div class="section-label" style="color:var(--gold);">CITY GUIDES</div>
                 <h1>East Bay City Guides</h1>
                 <p class="tagline">Deep local guides to the 8 cities I serve — prices, schools, neighborhoods, commutes, and honest trade-offs.</p>
+                <p class="tagline" style="margin-top:10px;"><a href="/tri-valley-realtor/" style="color:var(--gold);">Comparing the five Tri-Valley cities side by side &rarr;</a></p>
             </div>
         </section>
         <section class="content-section">
@@ -727,6 +730,9 @@ function llmsTxt() {
 
 ${ENTITY_FACTS}
 
+## Tri-Valley
+- [Tri-Valley Realtor Manish Anand](${SITE}/tri-valley-realtor/): the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton, Livermore) compared by price, county and school district.
+
 ## City Guides
 ${CITIES.map((c) => `- [Living in ${c.name}, CA](${SITE}/cities/${c.slug}/): ${c.tagline}. Median SFH ${c.priceBand}.`).join("\n")}
 
@@ -844,6 +850,7 @@ function write(relPath, html) {
 
 for (const city of CITIES) write(`cities/${city.slug}/index.html`, cityPage(city));
 write("cities/index.html", citiesIndex());
+write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml }));
 for (const n of NEIGHBORHOODS) write(`cities/${n.city}/${n.slug}/index.html`, neighborhoodPage(n));
 for (const calc of CALCULATORS) write(`calculators/${calc.slug}/index.html`, calculatorPage(calc));
 write("calculators/index.html", calculatorsIndex());
@@ -853,4 +860,4 @@ write("cities/data.json", citiesJson());
 
 console.log(`\nDone: ${CITIES.length} city pages + ${CALCULATORS.length} calculators + 2 hubs + llms.txt/llms-full.txt/data.json.`);
 console.log("Sitemap paths:");
-console.log(["/cities/", ...CITIES.map((c) => `/cities/${c.slug}/`), ...NEIGHBORHOODS.map((n) => `/cities/${n.city}/${n.slug}/`), "/calculators/", ...CALCULATORS.map((c) => `/calculators/${c.slug}/`)].join("\n"));
+console.log(["/tri-valley-realtor/", "/cities/", ...CITIES.map((c) => `/cities/${c.slug}/`), ...NEIGHBORHOODS.map((n) => `/cities/${n.city}/${n.slug}/`), "/calculators/", ...CALCULATORS.map((c) => `/calculators/${c.slug}/`)].join("\n"));
