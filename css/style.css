@@ -351,6 +351,18 @@ section {
   flex-wrap: wrap;
 }
 
+.hero-content p.hero-next {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 22px 0 0;
+}
+
+.hero-next a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero-stats {
   display: flex;
   gap: 40px;
@@ -2005,7 +2017,6 @@ section {
 /* --- Responsive --- */
 @media (max-width: 1024px) {
   .hero .container { grid-template-columns: 1fr; gap: 40px; }
-  .hero-visual { order: -1; }
   .hero-card { max-width: 100%; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-image { order: -1; }

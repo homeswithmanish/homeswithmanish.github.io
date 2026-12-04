@@ -496,6 +496,9 @@ const latestUpdate = marketCheck.updates[marketCheck.updates.length - 1];
 const cityPagesMissingUpdate = ['san-ramon', 'pleasanton', 'danville', 'dublin', 'livermore', 'fremont', 'tracy', 'mountain-house'].filter((c) => !readFile(`cities/${c}/index.html`).includes(`href="${latestUpdate}"`));
 test('Every city page links the latest market update', !!latestUpdate && cityPagesMissingUpdate.length === 0, cityPagesMissingUpdate.join(', '));
 test('Cities index links every market update', marketCheck.updates.every((u) => readFile('cities/index.html').includes(`href="${u}"`)));
+test('Home page "Just looking?" line links the latest market update', !!latestUpdate && readFile('index.html').includes(`<a href="${latestUpdate}">`) && readFile('index.html').includes('class="hero-next"'));
+test('Home page hero offers a call button', /<div class="hero-buttons">[\s\S]*?href="tel:\+14087075324"[\s\S]*?<\/div>/.test(readFile('index.html')));
+test('Small screens show the hero headline before the lead form', !/\.hero-visual\s*\{\s*order:\s*-1/.test(readFile('css/style.css')));
 test('Tri-Valley hub links the latest market update', !!latestUpdate && readFile('tri-valley-realtor/index.html').includes(`href="${latestUpdate}"`));
 test('Market update posts carry no loan-officer content', marketCheck.updates.every((u) => !/NMLS|loan officer/i.test(readFile(`blog/${u.replace('/blog/', '')}.html`))));
 
