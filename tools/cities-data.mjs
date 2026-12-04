@@ -103,6 +103,7 @@ export const CITIES = [
     ],
     related: [
       { href: "/blog/tri-valley-east-bay-home-prices-by-city-2026", label: "Home Prices by City (2026)" },
+      { href: "/blog/bart-commute-guide-dublin-pleasanton", label: "BART Commute Guide: Dublin & Pleasanton" },
       { href: "/blog/ace-train-commute-tracy-livermore-silicon-valley", label: "ACE Train Commute Guide to Silicon Valley" },
       { href: "/blog/best-neighborhoods-pleasanton", label: "Best Neighborhoods in Pleasanton" },
       { href: "/blog/how-to-buy-a-home-in-california", label: "How to Buy a Home in California" },
@@ -205,6 +206,7 @@ export const CITIES = [
       { q: "Do Dublin homes have Mello-Roos?", a: "Many newer East Dublin communities carry community facilities district (CFD) assessments that raise the effective tax rate. I review the exact tax bill on any home a client is considering — try my property tax calculator for estimates." },
     ],
     related: [
+      { href: "/blog/bart-commute-guide-dublin-pleasanton", label: "BART Commute Guide: Dublin & Pleasanton" },
       { href: "/blog/east-dublin-vs-west-dublin", label: "East Dublin vs West Dublin" },
       { href: "/blog/tri-valley-east-bay-home-prices-by-city-2026", label: "Home Prices by City (2026)" },
       { href: "/blog/best-schools-in-dublin", label: "Best Schools in Dublin" },
