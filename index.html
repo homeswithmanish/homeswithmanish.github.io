@@ -11,6 +11,7 @@
       gtag('js', new Date());
       gtag('config', 'G-CK983XLXCC');
     </script>
+<script src="/js/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Manish Anand is a San Ramon realtor (CA DRE #02247006) helping buyers, sellers and investors in Dublin, Pleasanton, Danville and the Tri-Valley.">
     <meta name="keywords" content="real estate agent, East Bay homes, San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, Mountain House, investment properties, first-time buyers">
@@ -1940,6 +1941,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
           }).then(function() {
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lead_capture', event_label: source });
             var success = form.querySelector('.form-success');
             if (success) {
               form.querySelectorAll('.form-group, .form-row, button[type="submit"]').forEach(function(el) { el.style.display = 'none'; });
@@ -1951,7 +1953,6 @@
               }, 5000);
             } else {
               showToast('Thank you! We\'ll be in touch soon.', 'success');
-              if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lead_capture', event_label: source });
               form.reset();
             }
           }).catch(function(err) {

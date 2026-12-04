@@ -1,0 +1,41 @@
+// Lead tracking for Google Analytics 4. Loaded on every page right after the gtag snippet.
+// Sends:
+//   contact_tap    when someone taps a phone, text or email link (method: call | text | email)
+//   calculator_use the first time someone runs a calculator on a page (calculator: page slug)
+// Form leads (generate_lead) are sent by the forms themselves on the home and open house pages.
+(function () {
+  function send(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params);
+  }
+
+  function where(el) {
+    var host = el.closest('[id]');
+    if (host) return host.id;
+    var area = el.closest('footer, header, nav, main, article');
+    return area ? area.tagName.toLowerCase() : 'page';
+  }
+
+  var METHODS = { tel: 'call', sms: 'text', mailto: 'email' };
+  var calculatorSent = false;
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    var link = target.closest('a[href]');
+    if (link) {
+      var m = /^(tel|sms|mailto):/i.exec(link.getAttribute('href') || '');
+      // The open house page tracks its own [data-cta] contact links.
+      if (m && !link.hasAttribute('data-cta')) {
+        send('contact_tap', { method: METHODS[m[1].toLowerCase()], link_location: where(link) });
+      }
+      return;
+    }
+
+    if (!calculatorSent && target.closest('#calc-run')) {
+      calculatorSent = true;
+      var parts = location.pathname.split('/').filter(function (p) { return p && p !== 'index.html'; });
+      send('calculator_use', { calculator: parts[parts.length - 1] || 'calculators' });
+    }
+  }, true);
+})();

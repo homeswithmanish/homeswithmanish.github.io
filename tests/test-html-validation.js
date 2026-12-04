@@ -499,6 +499,19 @@ test('Cities index links every market update', marketCheck.updates.every((u) => 
 test('Tri-Valley hub links the latest market update', !!latestUpdate && readFile('tri-valley-realtor/index.html').includes(`href="${latestUpdate}"`));
 test('Market update posts carry no loan-officer content', marketCheck.updates.every((u) => !/NMLS|loan officer/i.test(readFile(`blog/${u.replace('/blog/', '')}.html`))));
 
+console.log('\n\x1b[36mLead tracking:\x1b[0m');
+const trackedPages = walkHtml(ROOT).filter((f) => !f.endsWith('DEPLOYMENT_GUIDE.html'));
+const noGa = trackedPages.filter((f) => !fs.readFileSync(f, 'utf8').includes("gtag('config'") && !fs.readFileSync(f, 'utf8').includes('gtag(\'config\''));
+const noLeadJs = trackedPages.filter((f) => !fs.readFileSync(f, 'utf8').includes('<script src="/js/analytics.js" defer></script>'));
+test('Every public page loads Google Analytics', noGa.length === 0, noGa.map((f) => path.relative(ROOT, f)).join(', '));
+test('Every public page loads the lead tracking script', noLeadJs.length === 0, noLeadJs.map((f) => path.relative(ROOT, f)).join(', '));
+const leadJs = readFile('js/analytics.js');
+test('Lead tracking sends contact_tap for phone, text and email links', /contact_tap/.test(leadJs) && /tel\|sms\|mailto/.test(leadJs));
+test('Lead tracking sends calculator_use', /calculator_use/.test(leadJs));
+const homeJs = readFile('index.html');
+const thenAt = homeJs.indexOf("}).then(function() {\n            if (typeof gtag === 'function') gtag('event', 'generate_lead'");
+test('Home page lead forms send generate_lead on every successful submit', thenAt > 0);
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
