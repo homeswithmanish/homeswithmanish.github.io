@@ -580,6 +580,25 @@ A: Canyon Lakes and other established areas with condos and townhomes are usuall
 Q: How long does it take to buy a home in San Ramon?
 A: From starting your search to closing, plan for 2-4 months. Once your offer is accepted, escrow typically takes 30-45 days. The standard California purchase agreement sets default contingency periods (commonly 17 days for inspections), and they can be shortened or extended by agreement. In competitive situations, these timelines can tighten.
 
+## Blog: Home Insurance and Wildfire Hazard Zones When Buying in San Ramon, Danville, Pleasanton and Livermore (https://homeswithmanish.com/blog/home-insurance-wildfire-zones-tri-valley)
+How CAL FIRE hazard zones, the Natural Hazard Disclosure, the FAIR Plan and earthquake coverage work for Tri-Valley buyers, and how to check a specific home.
+
+FAQ:
+Q: What is a Fire Hazard Severity Zone?
+A: It is a Moderate, High or Very High classification from CAL FIRE and the Office of the State Fire Marshal. It measures wildfire hazard, not risk, over a 30 to 50-year period without counting home hardening or defensible space. A map class for an address comes only from the official map.
+Q: When were the Local Responsibility Area maps released?
+A: The City of Livermore states the State Fire Marshal released the updated LRA maps on February 24, 2025. Local agencies must designate zones by ordinance within 120 days and cannot lower a recommended level. Check your city or fire district for the adopted map.
+Q: Does the zone decide whether I can get home insurance?
+A: The California Department of Insurance says CAL FIRE hazard maps are not used for insurance rates or underwriting decisions. Insurers use their own wildfire models and review each home. A written quote for the specific address is the only way to know.
+Q: What does the California FAIR Plan cover?
+A: The FAIR Plan dwelling policy is a named-peril policy covering fire and lightning, internal explosion and smoke, with optional coverages at extra cost. It does not sell Difference in Conditions policies, which cover items such as water damage, theft and liability and can be paired with it.
+Q: Is earthquake damage covered by homeowners insurance?
+A: No. The California Department of Insurance says homeowners policies do not cover earthquake damage other than fire that follows one. Earthquake coverage is a separate policy, commonly through the California Earthquake Authority, with deductibles from 5% to 25%.
+Q: What defensible space is required in a Very High zone?
+A: Government Code 51182 requires 100 feet of defensible space, with more intense reduction at 5 to 30 feet and an ember-resistant zone within 5 feet. Local rules can require more. Check with your fire agency.
+Q: When should I request insurance quotes?
+A: A common approach is to request quotes at the start of the inspection or contingency period so the result is known before removing contingencies. Timing depends on your contract. This is general information, not insurance advice, so talk with a licensed broker.
+
 ## Blog: How to Buy a Home in California: A Step-by-Step Guide for 2026 (https://homeswithmanish.com/blog/how-to-buy-a-home-in-california)
 Learn how to buy a California home, from mortgage preapproval and down payments to making an offer and closing.
 
@@ -609,6 +628,44 @@ Q: Is Mello-Roos tax deductible?
 A: Often not, at least not fully. Special taxes that fund specific local improvements are generally treated differently from value-based property tax, and the answer depends on how the district's tax is structured. Ask a tax professional and the district for a breakdown before claiming anything.
 Q: How do I find the Mello-Roos on a specific home?
 A: Look at the county secured tax bill for the parcel (line items labeled CFD or Community Facilities District), request the seller's Mello-Roos disclosure and the Notice of Special Tax, and review the preliminary title report. For Mountain House school CFDs, Lammersville Unified lists a consultant contact for CFD questions.
+
+## Blog: Mountain House Schools: What Home Buyers Should Know and How to Check an Address (https://homeswithmanish.com/blog/mountain-house-schools-guide)
+Official facts on Lammersville Unified schools serving Mountain House: school list, enrollment, state test data, assignment rules and how to verify an address.
+
+FAQ:
+Q: Which school district serves Mountain House, CA?
+A: Lammersville Joint Unified School District, also called Lammersville Unified (LUSD), serves Mountain House. The California Department of Education lists its office at 111 S. De Anza Blvd., Mountain House. Confirm the district for a specific address with the district office.
+Q: How many students does Lammersville Unified enroll?
+A: The California Department of Education profile reports 8,086 students for the 2025-26 school year, the newest year published. School-level counts are available in CDE DataQuest.
+Q: What schools are in Lammersville Unified?
+A: The CDE directory lists Wicklund, Bethany, Sebastian Questa, Altamont, Hansen, Julius Cordes, Evelyn Costa, Pombo and Lammersville elementary schools (grades K-8 offered) and Mountain House High School (grades 9-12). Pombo's directory open date is August 6, 2026.
+Q: How do I find which school a Mountain House address is assigned to?
+A: The district does not publish an online address lookup. Ask the district office at (209) 836-7400 for a written assignment, and review Board Policy 5116 on the district's enrollment page. The district may place students outside their attendance area because of overcrowding, and placement depends on space.
+Q: How did Lammersville Unified students score on state tests?
+A: For 2024-25 CAASPP results, all students and grades, 75.71% met or exceeded the English language arts standard and 71.74% met or exceeded the math standard. The California figures were 48.82% and 37.30%. These are district averages only.
+Q: Does Mello-Roos relate to Mountain House schools?
+A: Yes. New Mountain House homes are generally inside one of the district's school facilities Community Facilities Districts, which add an annual special tax to the property tax bill. The amount depends on the parcel, so check the tax bill for the actual address.
+Q: Is there a published school bus policy?
+A: The district does not publish a bus eligibility policy or fee schedule online. Ask the district office at (209) 836-7400 about transportation for a specific school and address.
+
+## Blog: Property Taxes When You Buy a Home in the Tri-Valley: What to Expect in 2026 (https://homeswithmanish.com/blog/property-taxes-buying-tri-valley)
+How property tax works when you buy in San Ramon, Danville, Dublin, Pleasanton or Livermore: Prop 13, bonds, supplemental bills, exemptions and due dates.
+
+FAQ:
+Q: Does my property tax reset when I buy a home in the Tri-Valley?
+A: Generally yes. Under Article XIII A of the California Constitution, full cash value is the appraised value when a property is purchased or changes ownership, and the 1% maximum applies to it. After that, annual increases in the base value are limited to the inflation rate, not to exceed 2% a year.
+Q: Is the property tax rate in Dublin, Pleasanton or Livermore exactly 1%?
+A: No. The 1% is the base, and voter-approved bonds add to it. Alameda County's 2026-27 representative tax rate areas total 1.1691% for Pleasanton (TRA 19-000), 1.2331% for Dublin (TRA 26-001) and 1.1384% for Livermore (TRA 16-000). Your parcel's rate can differ, so use the county tax rate search.
+Q: What is the supplemental tax bill?
+A: It is a separate bill, in addition to the annual bill, that taxes the difference between the new value after a purchase and the prior assessed value. It is prorated by the months left in the July 1 to June 30 fiscal year. Lenders do not receive it, so check how it will be paid.
+Q: How much is the homeowners' exemption and how do I file?
+A: It reduces taxable value by $7,000 for a home you own and occupy as your principal residence on January 1, which the Alameda County Assessor describes as saving about $70 to $80 a year. File once with the county assessor on form BOE-266. A claim by February 15 gets the full exemption for that year.
+Q: When are secured property taxes due in Alameda and Contra Costa counties?
+A: The first installment is due November 1 and delinquent after 5:00 p.m. December 10. The second is due February 1 and delinquent after 5:00 p.m. April 10. A 10% penalty applies after each delinquency date, plus a cost on the second installment.
+Q: Are parcel taxes and Mello-Roos taxes based on my purchase price?
+A: No. They are flat charges per parcel that appear on the tax bill and are unrelated to assessed value. They vary by parcel and district, so check the specific parcel's tax bill and any special tax notice.
+Q: Can I take my old tax base to a new home?
+A: Some owners can. Under Prop 19, owners who are 55 or older, severely disabled or disaster victims may transfer a base year value to a replacement primary residence anywhere in California, with up to three transfers allowed. Ask the county assessor and a tax professional about eligibility and deadlines.
 
 ## Blog: Rent vs Buy in San Ramon: The 2026 Math (https://homeswithmanish.com/blog/rent-vs-buy-san-ramon-2026)
 Renting vs buying in San Ramon in 2026: typical home value $1.45M vs typical rent $3,246. Worked monthly cost at 7.28%, price-to-rent ratio, and what it omits.
