@@ -242,6 +242,7 @@ ${PAGE_CSS}
       gtag('js', new Date());
       gtag('config', 'G-CK983XLXCC');
     </script>
+      <script src="/js/analytics.js" defer></script>
 ${allSchemas}
 </head>
 <body>
