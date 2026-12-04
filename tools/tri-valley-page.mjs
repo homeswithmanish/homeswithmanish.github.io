@@ -15,7 +15,7 @@ const COUNTY = {
 // Date this page's content was last reviewed. Change it only when the copy changes.
 const UPDATED = "2026-12-03";
 
-export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote }) {
+export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote, latestUpdate }) {
   const cities = TRI_VALLEY.map((slug) => CITIES.find((c) => c.slug === slug));
   const nearby = CITIES.filter((c) => !TRI_VALLEY.includes(c.slug));
   const guides = NEIGHBORHOODS.filter((n) => TRI_VALLEY.includes(n.city));
@@ -109,7 +109,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                         <span class="hub-band">${esc(n.cityName)}</span>
                     </a>`).join("\n                    ")}
                 </div>
-                <p class="lead" style="margin-top:32px;">Also nearby: ${nearby.map((c) => `<a href="/cities/${c.slug}/">${esc(c.name)}</a>`).join(", ")}. Mortgage questions go to <a href="https://www.loanswithmanish.com/" target="_blank" rel="noopener">loanswithmanish.com</a>; buyers may use any lender they choose.</p>
+                <p class="lead" style="margin-top:32px;">${latestUpdate ? `Latest numbers: <a href="${latestUpdate.path}">${esc(latestUpdate.label)}</a>. ` : ""}Also nearby: ${nearby.map((c) => `<a href="/cities/${c.slug}/">${esc(c.name)}</a>`).join(", ")}. Mortgage questions go to <a href="https://www.loanswithmanish.com/" target="_blank" rel="noopener">loanswithmanish.com</a>; buyers may use any lender they choose.</p>
             </div>
         </section>
         <style>

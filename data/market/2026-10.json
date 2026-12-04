@@ -1,0 +1,125 @@
+{
+  "month": "2026-10",
+  "published": "2026-12-03",
+  "fetched": "2026-12-03",
+  "sources": {
+    "zhviCity": "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv",
+    "zhviZip": "https://files.zillowstatic.com/research/public_csvs/zhvi/Zip_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv",
+    "zoriCity": "https://files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv",
+    "zoriZip": "https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv",
+    "pmms": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
+  },
+  "places": [
+    {
+      "slug": "san-ramon",
+      "name": "San Ramon",
+      "county": "Contra Costa",
+      "triValley": true,
+      "geography": "city",
+      "value": 1574647,
+      "valuePrevMonth": 1574499,
+      "valueYearAgo": 1614152,
+      "rentMonth": "2026-10",
+      "rent": 3074,
+      "rentYearAgo": 2874
+    },
+    {
+      "slug": "danville",
+      "name": "Danville",
+      "county": "Contra Costa",
+      "triValley": true,
+      "geography": "city",
+      "value": 1880813,
+      "valuePrevMonth": 1873540,
+      "valueYearAgo": 1868089,
+      "rentMonth": "2026-10",
+      "rent": 4341,
+      "rentYearAgo": 4166
+    },
+    {
+      "slug": "dublin",
+      "name": "Dublin",
+      "county": "Alameda",
+      "triValley": true,
+      "geography": "city",
+      "value": 1299235,
+      "valuePrevMonth": 1303054,
+      "valueYearAgo": 1366874,
+      "rentMonth": "2026-10",
+      "rent": 3314,
+      "rentYearAgo": 3076
+    },
+    {
+      "slug": "pleasanton",
+      "name": "Pleasanton",
+      "county": "Alameda",
+      "triValley": true,
+      "geography": "city",
+      "value": 1563078,
+      "valuePrevMonth": 1562602,
+      "valueYearAgo": 1602964,
+      "rentMonth": "2026-10",
+      "rent": 3067,
+      "rentYearAgo": 2863
+    },
+    {
+      "slug": "livermore",
+      "name": "Livermore",
+      "county": "Alameda",
+      "triValley": true,
+      "geography": "city",
+      "value": 1093343,
+      "valuePrevMonth": 1092660,
+      "valueYearAgo": 1109462,
+      "rentMonth": "2026-10",
+      "rent": 3095,
+      "rentYearAgo": 2946
+    },
+    {
+      "slug": "fremont",
+      "name": "Fremont",
+      "county": "Alameda",
+      "triValley": false,
+      "geography": "city",
+      "value": 1537085,
+      "valuePrevMonth": 1535882,
+      "valueYearAgo": 1557442,
+      "rentMonth": "2026-10",
+      "rent": 3309,
+      "rentYearAgo": 3099
+    },
+    {
+      "slug": "tracy",
+      "name": "Tracy",
+      "county": "San Joaquin",
+      "triValley": false,
+      "geography": "city",
+      "value": 665966,
+      "valuePrevMonth": 667718,
+      "valueYearAgo": 692978,
+      "rentMonth": "2026-10",
+      "rent": 2675,
+      "rentYearAgo": 2691
+    },
+    {
+      "slug": "mountain-house",
+      "name": "Mountain House",
+      "county": "San Joaquin",
+      "triValley": false,
+      "geography": "ZIP 95391",
+      "value": 844506,
+      "valuePrevMonth": 854305,
+      "valueYearAgo": 921449,
+      "rentMonth": "2026-10",
+      "rent": 3041,
+      "rentYearAgo": 2973
+    }
+  ],
+  "rates": {
+    "week": "2026-12-03",
+    "rate30": 7.21,
+    "rate15": 6.5,
+    "yearAgoWeek": "2025-12-04",
+    "yearAgoRate30": 6.19
+  }
+}
