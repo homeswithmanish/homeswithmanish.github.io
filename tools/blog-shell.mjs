@@ -5,19 +5,19 @@ export const BLOG_NAV = `    <!-- Navigation -->
     <header class="navbar" id="navbar">
         <div class="container">
             <div class="nav-brand">
-                <a href="/index.html" class="nav-logo" aria-label="Homes With Manish - Home">
+                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
                     <img src="../images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
                 </a>
             </div>
             <nav class="nav-links">
-                <a href="/index.html#about">About</a>
-                <a href="/index.html#services">Services</a>
-                <a href="/index.html#why-east-bay">East Bay</a>
-                <a href="/index.html#market">Market Data</a>
+                <a href="/#about">About</a>
+                <a href="/#services">Services</a>
+                <a href="/#why-east-bay">East Bay</a>
+                <a href="/#market">Market Data</a>
                 <a href="/blog/">Blog</a>
-                <a href="/index.html#faq">FAQ</a>
-                <a href="/index.html#contact">Contact</a>
-                <a href="/index.html#contact" class="nav-cta">Get Free Consultation</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact">Contact</a>
+                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
             </nav>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu">
                 <span></span>
@@ -30,14 +30,14 @@ export const BLOG_NAV = `    <!-- Navigation -->
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <span class="mobile-close" id="mobileClose">✕</span>
-        <a href="/index.html#about">About</a>
-        <a href="/index.html#services">Services</a>
-        <a href="/index.html#why-east-bay">Why East Bay</a>
-        <a href="/index.html#market">Market Data</a>
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#why-east-bay">Why East Bay</a>
+        <a href="/#market">Market Data</a>
         <a href="/blog/">Blog</a>
-        <a href="/index.html#faq">FAQ</a>
-        <a href="/index.html#contact">Contact</a>
-        <a href="/index.html#contact">Get Free Consultation</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#contact">Get Free Consultation</a>
     </div>
 `;
 
@@ -77,35 +77,35 @@ export const BLOG_TAIL = `    <!-- Disclaimer -->
                 <div>
                     <h4>Quick Links</h4>
                     <div class="footer-links">
-                        <a href="/index.html#about">About</a>
-                        <a href="/index.html#services">Services</a>
-                        <a href="/index.html#why-east-bay">Why East Bay</a>
-                        <a href="/index.html#market">Market Data</a>
+                        <a href="/#about">About</a>
+                        <a href="/#services">Services</a>
+                        <a href="/#why-east-bay">Why East Bay</a>
+                        <a href="/#market">Market Data</a>
                         <a href="/blog/">Blog</a>
                         <a href="/sold/">Sold Homes</a>
-                        <a href="/index.html#faq">FAQ</a>
-                        <a href="/index.html#contact">Contact</a>
+                        <a href="/#faq">FAQ</a>
+                        <a href="/#contact">Contact</a>
                     </div>
                 </div>
 
                 <div>
                     <h4>Services</h4>
                     <div class="footer-links">
-                        <a href="/index.html#services">Buyer Guidance</a>
-                        <a href="/index.html#services">Investment Analysis</a>
-                        <a href="/index.html#services">Seller Representation</a>
-                        <a href="/index.html#services">Market Intelligence</a>
+                        <a href="/#services">Buyer Guidance</a>
+                        <a href="/#services">Investment Analysis</a>
+                        <a href="/#services">Seller Representation</a>
+                        <a href="/#services">Market Intelligence</a>
                     </div>
                 </div>
 
                 <div>
                     <h4>Markets</h4>
                     <div class="footer-links">
-                        <a href="/index.html#areas">San Ramon</a>
-                        <a href="/index.html#areas">Pleasanton</a>
-                        <a href="/index.html#areas">Danville & Dublin</a>
-                        <a href="/index.html#areas">Livermore & Fremont</a>
-                        <a href="/index.html#areas">Tracy</a>
+                        <a href="/#areas">San Ramon</a>
+                        <a href="/#areas">Pleasanton</a>
+                        <a href="/#areas">Danville & Dublin</a>
+                        <a href="/#areas">Livermore & Fremont</a>
+                        <a href="/#areas">Tracy</a>
                     </div>
                 </div>
             </div>

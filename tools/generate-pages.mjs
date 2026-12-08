@@ -44,6 +44,8 @@ const BLOG_POSTS = readdirSync(join(ROOT, "blog"))
       faq,
     };
   });
+// Inlined because Google does not resolve @id references across pages.
+const PUBLISHER = { "@id": `${SITE}/#business`, "@type": "RealEstateAgent", name: "Homes With Manish", logo: { "@type": "ImageObject", url: `${SITE}/images/logo-square.svg` } };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------------------------------------------------------------------------
@@ -230,9 +232,8 @@ function layout({ title, seoTitle: seoTitleIn, description, canonicalPath, bread
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="${SITE}/og-image.jpg">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230F1B2D' width='32' height='32'/><path fill='%23C9A96E' d='M16 4l8 8v12H8V12l8-8z'/></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
 ${PAGE_CSS}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
@@ -327,7 +328,7 @@ function cityPage(city) {
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@type": "City", name: city.name, containedInPlace: { "@type": "State", name: "California" } },
       author: { "@id": `${SITE}/#manish-anand` },
-      publisher: { "@id": `${SITE}/#business` },
+      publisher: PUBLISHER,
     },
     {
       "@context": "https://schema.org",
@@ -350,6 +351,7 @@ function cityPage(city) {
                 <div class="price-band">Median SFH: ${esc(city.priceBand)} <span id="live-median"></span></div>
                 <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
                 ${updatedNote(city.updated)}
+                <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
             </div>
         </section>
 
@@ -457,7 +459,7 @@ function neighborhoodPage(n) {
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": `${url}#place` },
       author: { "@id": `${SITE}/#manish-anand` },
-      publisher: { "@id": `${SITE}/#business` },
+      publisher: PUBLISHER,
       citation: n.sources.map((src) => src.url),
     },
     {

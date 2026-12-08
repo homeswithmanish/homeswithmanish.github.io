@@ -302,7 +302,7 @@ export function renderPost(s, { prev, next } = {}) {
       datePublished: s.published,
       dateModified: s.published,
       author: { "@type": "Person", "@id": `${SITE}/#manish-anand`, name: "Manish Anand", url: `${SITE}/about-manish-anand/` },
-      publisher: { "@id": `${SITE}/#business` },
+      publisher: "__PUBLISHER__",
       mainEntityOfPage: url,
       temporalCoverage: `${s.month}`,
       about: rows.map((x) => ({ "@type": "Place", name: `${x.name}, CA` })),
@@ -319,7 +319,8 @@ export function renderPost(s, { prev, next } = {}) {
     },
   ];
   // Publisher must serialize on one line to match the site-wide convention the tests check.
-  const ld = (o) => `    <script type="application/ld+json">\n${JSON.stringify(o, null, 4).replace(/"publisher": \{\n\s+"@id": "([^"]+)"\n\s+\}/, '"publisher": {"@id": "$1"}')}\n    </script>`;
+  const PUBLISHER_JSON = `{"@id": "${SITE}/#business", "@type": "RealEstateAgent", "name": "Homes With Manish", "logo": {"@type": "ImageObject", "url": "${SITE}/images/logo-square.svg"}}`;
+  const ld = (o) => `    <script type="application/ld+json">\n${JSON.stringify(o, null, 4).replace('"__PUBLISHER__"', PUBLISHER_JSON)}\n    </script>`;
 
   const cityLines = sorted
     .map((x) => {
@@ -360,11 +361,10 @@ export function renderPost(s, { prev, next } = {}) {
     <link rel="canonical" href="${url}">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/blog.css">
     <style>
@@ -399,7 +399,7 @@ ${BLOG_NAV}
             <div class="container">
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
-                        <li><a href="/index.html">Home</a></li>
+                        <li><a href="/">Home</a></li>
                         <li><a href="/blog/">Blog</a></li>
                         <li><span aria-current="page">${esc(M)} Market Update</span></li>
                     </ol>
@@ -414,7 +414,7 @@ ${BLOG_NAV}
 
                 <div class="post-meta">
                     <div class="post-author">
-                        <img src="../images/Manish.png" alt="Manish Anand" class="author-avatar">
+                        <img src="../images/manish-anand-avatar.webp" alt="Manish Anand" class="author-avatar" width="44" height="44">
                         <div class="author-info">
                             <div class="author-name"><a href="/about-manish-anand/" rel="author">Manish Anand</a>, REALTOR® · CA DRE #02247006</div>
                             <div class="author-details">
@@ -492,7 +492,7 @@ ${faq.map((f) => `                    <div class="post-faq-item">
                     <p>City-wide numbers are a starting point. If you are buying or selling in the Tri-Valley, I can pull recent sales for the streets you care about and walk through what they mean for your price.</p>
 
                     <div class="cta-actions">
-                        <a href="/index.html#contact" class="btn-gold">Get in Touch</a>
+                        <a href="/#contact" class="btn-gold">Get in Touch</a>
                         <p class="cta-contact-info">
                             <strong>Manish Anand</strong> | Tri-Valley, East Bay &amp; Tracy Area Real Estate<br>
                             <a href="https://homeswithmanish.com">homeswithmanish.com</a>
@@ -577,7 +577,7 @@ function updateSitemap(updates, snapshots) {
   for (const u of updates) {
     const loc = `${SITE}${u.path}`;
     const lastmod = snapshots.find((s) => s.month === u.month).published;
-    const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+    const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
     if (xml.includes(`<loc>${loc}</loc>`)) continue;
     xml = xml.replace("</urlset>", entry + "</urlset>");
   }

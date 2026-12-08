@@ -10,6 +10,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CK983XLXCC');</script>
 <script src="/js/analytics.js" defer></script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <style>
   .page-hero{background:var(--navy);color:#fff;padding:150px 0 70px}
@@ -44,7 +46,7 @@
   @keyframes ohsh{0%{background-position:100% 0}100%{background-position:-100% 0}}
   .sold-fine{color:#8a919c;font-size:.8rem;line-height:1.7;max-width:900px;margin-top:34px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Manish Anand","url":"https://homeswithmanish.com/sold/","areaServed":"East Bay & South Bay, California"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://homeswithmanish.com/sold/#page", "name": "Sold Homes & Past Transactions", "url": "https://homeswithmanish.com/sold/", "description": "Closed transactions represented by Manish Anand, CA DRE #02247006.", "about": {"@type": "RealEstateAgent", "@id": "https://homeswithmanish.com/#business", "name": "Homes With Manish — Manish Anand", "url": "https://homeswithmanish.com/", "telephone": "+1-408-707-5324"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://homeswithmanish.com/"}, {"@type": "ListItem", "position": 2, "name": "Sold Homes", "item": "https://homeswithmanish.com/sold/"}]}]}</script>
 </head><body>
 <header class="navbar" id="navbar"><div class="container"><div class="nav-brand"><a href="/" class="nav-logo" aria-label="Homes With Manish home"><img src="/images/logo.svg" alt="Homes With Manish by Manish Anand" width="160" height="48"></a></div><nav class="nav-links"><a href="/about-manish-anand/">About</a><a href="/services/home-buyers/">Buyers</a><a href="/services/home-sellers/">Sellers</a><a href="/sold/">Sold</a><a href="/cities/">Cities</a><a href="/#contact" class="nav-cta">Free Consultation</a></nav><button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button></div></header>
 <div class="mobile-menu" id="mobileMenu"><span class="mobile-close" id="mobileClose">✕</span><a href="/about-manish-anand/">About</a><a href="/services/home-buyers/">Buyers</a><a href="/services/home-sellers/">Sellers</a><a href="/sold/">Sold</a><a href="/cities/">Cities</a><a href="/#contact">Free Consultation</a></div>
@@ -54,21 +56,15 @@
     <div class="section-label">RESULTS &amp; TRACK RECORD</div>
     <h1>Sold Homes &amp; Past Transactions</h1>
     <p class="tagline">A record of homes Manish Anand has helped clients buy and sell across the East Bay and South Bay — real outcomes, not estimates.</p>
-    <div class="sold-stats" id="soldStats" hidden>
-      <div class="sold-stat"><div class="num" id="statCount">—</div><div class="lbl">Transactions</div></div>
-      <div class="sold-stat"><div class="num" id="statVolume">—</div><div class="lbl">Total Volume</div></div>
-      <div class="sold-stat"><div class="num" id="statCities">—</div><div class="lbl">Communities</div></div>
-    </div>
+    <!-- sold-stats:start --><div class="sold-stats" id="soldStats"><div class="sold-stat"><div class="num" id="statCount">2</div><div class="lbl">Transactions</div></div><div class="sold-stat"><div class="num" id="statVolume">$3.1M</div><div class="lbl">Total Volume</div></div><div class="sold-stat"><div class="num" id="statCities">2</div><div class="lbl">Communities</div></div></div><!-- sold-stats:end -->
   </div></section>
 
   <section class="sold-section"><div class="container">
-    <div class="sold-grid" id="soldGrid">
-      <div class="sold-skel"></div><div class="sold-skel"></div><div class="sold-skel"></div>
-    </div>
+    <div class="sold-grid" id="soldGrid"><!-- sold-grid:start --><article class="sold-card"><div class="sold-cover"><span class="sold-tag">Sold</span><span class="sold-side">Represented Buyer</span><div class="noimg" style="display:flex">4316 Sunset View Dr</div></div><div class="sold-body"><div class="sold-price">$1,735,000</div><div class="sold-listprice">Listed $1,850,000</div><div class="sold-address">4316 Sunset View Dr</div><div class="sold-city">Dublin, CA 94568</div><div class="sold-facts"><b>4</b> bd &nbsp;•&nbsp; <b>3</b> ba &nbsp;•&nbsp; <b>2440</b> sqft</div><div class="sold-close">Sold Jul 2026</div><div class="sold-linkrow"><a class="sold-link" href="https://www.redfin.com/CA/Dublin/4316-Sunset-View-Dr-94568/home/57021928" target="_blank" rel="noopener nofollow">View on Redfin →</a></div></div></article><article class="sold-card"><div class="sold-cover"><span class="sold-tag">Sold</span><span class="sold-side">Represented Buyer</span><div class="noimg" style="display:flex">6102 Urlin Ct</div></div><div class="sold-body"><div class="sold-price">$1,331,150</div><div class="sold-listprice">Listed $1,398,000</div><div class="sold-address">6102 Urlin Ct</div><div class="sold-city">San Jose, CA 95123</div><div class="sold-facts"><b>4</b> bd &nbsp;•&nbsp; <b>2</b> ba &nbsp;•&nbsp; <b>1556</b> sqft</div><div class="sold-close">Sold Jul 2026</div><div class="sold-linkrow"><a class="sold-link" href="https://www.redfin.com/CA/San-Jose/6102-Urlin-Ct-95123/home/990846" target="_blank" rel="noopener nofollow">View on Redfin →</a></div></div></article><!-- sold-grid:end --></div>
   </div></section>
 
   <section class="sold-section" style="padding-top:0"><div class="container">
-    <p class="sold-fine" id="soldFine"></p>
+    <p class="sold-fine" id="soldFine"><!-- sold-fine:start -->Transactions shown were represented by Manish Anand (buyer and/or seller side as noted). Photos are published with permission or rights held by the agent. Sold prices reflect closed transactions; individual results vary and are not a guarantee of future outcomes. Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | Equal Housing Opportunity.<!-- sold-fine:end --></p>
     <p style="margin-top:26px"><a class="btn btn-primary btn-lg" href="/#contact">Thinking of buying or selling? Let’s talk →</a></p>
   </div></section>
 </main>
@@ -166,7 +162,7 @@
       $('soldFine').textContent=FINE;
       if(typeof gtag==='function') gtag('event','view_sold_portfolio',{event_category:'sold',event_label:'count_'+list.length});
     })
-    .catch(function(){ renderEmpty(); });
+    .catch(function(){ if(!document.querySelector('#soldGrid .sold-card')) renderEmpty(); });
 })();
 </script>
 </body></html>
