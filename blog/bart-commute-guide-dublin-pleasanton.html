@@ -26,11 +26,10 @@
     <link rel="canonical" href="https://homeswithmanish.com/blog/bart-commute-guide-dublin-pleasanton">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/blog.css">
     <style>
@@ -68,7 +67,7 @@
         "name": "Manish Anand",
         "url": "https://homeswithmanish.com/about-manish-anand/"
     },
-    "publisher": {"@id": "https://homeswithmanish.com/#business"},
+    "publisher": {"@id": "https://homeswithmanish.com/#business", "@type": "RealEstateAgent", "name": "Homes With Manish", "logo": {"@type": "ImageObject", "url": "https://homeswithmanish.com/images/logo-square.svg"}},
     "mainEntityOfPage": "https://homeswithmanish.com/blog/bart-commute-guide-dublin-pleasanton",
     "about": [
         {
@@ -174,19 +173,19 @@
     <header class="navbar" id="navbar">
         <div class="container">
             <div class="nav-brand">
-                <a href="/index.html" class="nav-logo" aria-label="Homes With Manish - Home">
+                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
                     <img src="../images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
                 </a>
             </div>
             <nav class="nav-links">
-                <a href="/index.html#about">About</a>
-                <a href="/index.html#services">Services</a>
-                <a href="/index.html#why-east-bay">East Bay</a>
-                <a href="/index.html#market">Market Data</a>
+                <a href="/#about">About</a>
+                <a href="/#services">Services</a>
+                <a href="/#why-east-bay">East Bay</a>
+                <a href="/#market">Market Data</a>
                 <a href="/blog/">Blog</a>
-                <a href="/index.html#faq">FAQ</a>
-                <a href="/index.html#contact">Contact</a>
-                <a href="/index.html#contact" class="nav-cta">Get Free Consultation</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact">Contact</a>
+                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
             </nav>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu">
                 <span></span>
@@ -199,14 +198,14 @@
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <span class="mobile-close" id="mobileClose">✕</span>
-        <a href="/index.html#about">About</a>
-        <a href="/index.html#services">Services</a>
-        <a href="/index.html#why-east-bay">Why East Bay</a>
-        <a href="/index.html#market">Market Data</a>
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#why-east-bay">Why East Bay</a>
+        <a href="/#market">Market Data</a>
         <a href="/blog/">Blog</a>
-        <a href="/index.html#faq">FAQ</a>
-        <a href="/index.html#contact">Contact</a>
-        <a href="/index.html#contact">Get Free Consultation</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#contact">Get Free Consultation</a>
     </div>
 
     <!-- Main Content -->
@@ -215,7 +214,7 @@
             <div class="container">
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
-                        <li><a href="/index.html">Home</a></li>
+                        <li><a href="/">Home</a></li>
                         <li><a href="/blog/">Blog</a></li>
                         <li><span aria-current="page">BART Commute Guide: Dublin &amp; Pleasanton</span></li>
                     </ol>
@@ -230,7 +229,7 @@
 
                 <div class="post-meta">
                     <div class="post-author">
-                        <img src="../images/Manish.png" alt="Manish Anand" class="author-avatar">
+                        <img src="../images/manish-anand-avatar.webp" alt="Manish Anand" class="author-avatar" width="44" height="44">
                         <div class="author-info">
                             <div class="author-name"><a href="/about-manish-anand/" rel="author">Manish Anand</a>, REALTOR® · CA DRE #02247006</div>
                             <div class="author-details">
@@ -389,7 +388,7 @@
                     <h2>Want Help Finding a Home That Fits Your Commute?</h2>
                     <p>Tell me where you work and how often you go in, and I'll show you which parts of Dublin, Pleasanton and the rest of the Tri-Valley make the trip easiest, and what homes there cost.</p>
                     <div class="cta-actions">
-                        <a href="/index.html#contact" class="btn-gold">Get in Touch</a>
+                        <a href="/#contact" class="btn-gold">Get in Touch</a>
                         <p class="cta-contact-info">
                             <strong>Manish Anand</strong> | Tri-Valley &amp; East Bay Real Estate<br>
                             <a href="tel:+14087075324">(408) 707-5324</a> · <a href="https://homeswithmanish.com">homeswithmanish.com</a>
@@ -490,35 +489,35 @@
                 <div>
                     <h4>Quick Links</h4>
                     <div class="footer-links">
-                        <a href="/index.html#about">About</a>
-                        <a href="/index.html#services">Services</a>
-                        <a href="/index.html#why-east-bay">Why East Bay</a>
-                        <a href="/index.html#market">Market Data</a>
+                        <a href="/#about">About</a>
+                        <a href="/#services">Services</a>
+                        <a href="/#why-east-bay">Why East Bay</a>
+                        <a href="/#market">Market Data</a>
                         <a href="/blog/">Blog</a>
                         <a href="/sold/">Sold Homes</a>
-                        <a href="/index.html#faq">FAQ</a>
-                        <a href="/index.html#contact">Contact</a>
+                        <a href="/#faq">FAQ</a>
+                        <a href="/#contact">Contact</a>
                     </div>
                 </div>
 
                 <div>
                     <h4>Services</h4>
                     <div class="footer-links">
-                        <a href="/index.html#services">Buyer Guidance</a>
-                        <a href="/index.html#services">Investment Analysis</a>
-                        <a href="/index.html#services">Seller Representation</a>
-                        <a href="/index.html#services">Market Intelligence</a>
+                        <a href="/#services">Buyer Guidance</a>
+                        <a href="/#services">Investment Analysis</a>
+                        <a href="/#services">Seller Representation</a>
+                        <a href="/#services">Market Intelligence</a>
                     </div>
                 </div>
 
                 <div>
                     <h4>Markets</h4>
                     <div class="footer-links">
-                        <a href="/index.html#areas">San Ramon</a>
-                        <a href="/index.html#areas">Pleasanton</a>
-                        <a href="/index.html#areas">Danville & Dublin</a>
-                        <a href="/index.html#areas">Livermore & Fremont</a>
-                        <a href="/index.html#areas">Tracy</a>
+                        <a href="/#areas">San Ramon</a>
+                        <a href="/#areas">Pleasanton</a>
+                        <a href="/#areas">Danville & Dublin</a>
+                        <a href="/#areas">Livermore & Fremont</a>
+                        <a href="/#areas">Tracy</a>
                     </div>
                 </div>
             </div>

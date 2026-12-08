@@ -16,9 +16,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230F1B2D' width='32' height='32'/><path fill='%23C9A96E' d='M16 4l8 8v12H8V12l8-8z'/></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
 
     <style>
@@ -160,7 +159,13 @@
         "@id": "https://homeswithmanish.com/#manish-anand"
       },
       "publisher": {
-        "@id": "https://homeswithmanish.com/#business"
+        "@id": "https://homeswithmanish.com/#business",
+        "@type": "RealEstateAgent",
+        "name": "Homes With Manish",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://homeswithmanish.com/images/logo-square.svg"
+        }
       },
       "citation": [
         "https://www.pleasantonweekly.com/real-estate/2007/08/24/ruby-hill/",

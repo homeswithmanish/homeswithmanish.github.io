@@ -141,7 +141,8 @@ test('Has stats banner section', /id=["']stats-banner["']/.test(indexHtml));
 test('Has Why East Bay section', /id=["']why-east-bay["']/.test(indexHtml));
 test('Has insights/blog teaser section', /id=["']insights["']/.test(indexHtml));
 test('Has scroll progress bar', /scroll-progress/.test(indexHtml));
-test('Has BreadcrumbList schema', /BreadcrumbList/.test(indexHtml));
+// Homepage BreadcrumbList removed 2026-12-07: its items were #fragment anchors, not pages
+test('No breadcrumb items pointing at #fragments', !/"item":\s*"https:\/\/homeswithmanish\.com\/#/.test(indexHtml));
 // AggregateRating schema removed 2026-07-03 (D-006) — no on-page review source; re-add with real reviews
 test('No AggregateRating schema without real reviews', !/AggregateRating/.test(indexHtml));
 test('Has expanded FAQ (11+ questions)', (indexHtml.match(/faq-item/g) || []).length >= 11);
@@ -416,7 +417,7 @@ for (const f of blogPosts) {
   test(`blog/${f} canonical is extensionless`, html.includes(`rel="canonical" href="${url}"`));
   test(`blog/${f} in sitemap under canonical URL`, sitemapLocs.has(url));
   test(`blog/${f} author tied to entity @id`, html.includes('"@id": "https://homeswithmanish.com/#manish-anand"'));
-  test(`blog/${f} publisher tied to business @id`, html.includes('"publisher": {"@id": "https://homeswithmanish.com/#business"}'));
+  test(`blog/${f} publisher tied to business @id with inline name`, html.includes('"publisher": {"@id": "https://homeswithmanish.com/#business", "@type": "RealEstateAgent", "name": "Homes With Manish"'));
   test(`blog/${f} has BreadcrumbList schema`, /"@type": "BreadcrumbList"/.test(html));
   test(`blog/${f} byline links to about page`, html.includes('href="/about-manish-anand/" rel="author"'));
 }
@@ -514,6 +515,28 @@ test('Lead tracking sends calculator_use', /calculator_use/.test(leadJs));
 const homeJs = readFile('index.html');
 const thenAt = homeJs.indexOf("}).then(function() {\n            if (typeof gtag === 'function') gtag('event', 'generate_lead'");
 test('Home page lead forms send generate_lead on every successful submit', thenAt > 0);
+
+console.log('\n\x1b[36mSEO audit fixes (2026-12-07):\x1b[0m');
+const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const ldNodes = (html) => ldBlocks(html).flatMap((d) => d['@graph'] || [d]);
+for (const s of ['home-buyers', 'home-sellers', 'real-estate-investors', 'relocation']) {
+  const html = readFile(`services/${s}/index.html`);
+  const svc = ldNodes(html).find((n) => n['@type'] === 'Service');
+  test(`services/${s} H1 is white on the navy hero`, /\.page-hero h1\{[^}]*color:var\(--white\)/.test(html));
+  test(`services/${s} Service schema links provider @id and lists 8 served cities`, !!svc && svc.provider['@id'] === 'https://homeswithmanish.com/#business' && svc.areaServed.length === 8);
+  test(`services/${s} has BreadcrumbList`, ldNodes(html).some((n) => n['@type'] === 'BreadcrumbList'));
+}
+const soldHtml = readFile('sold/index.html');
+test('Sold page ships closed deals in static HTML', /<!-- sold-grid:start --><article class="sold-card">/.test(soldHtml));
+test('Sold page uses CollectionPage, not a bare RealEstateAgent', ldNodes(soldHtml).some((n) => n['@type'] === 'CollectionPage') && !ldNodes(soldHtml).some((n) => n['@type'] === 'RealEstateAgent' && !n['@id']));
+const sitePages = walkHtml(ROOT).filter((f) => !f.endsWith('DEPLOYMENT_GUIDE.html'));
+const googleFonts = sitePages.filter((f) => /fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, 'utf8')));
+test('No page loads Google Fonts (fonts are self-hosted)', googleFonts.length === 0, googleFonts.map((f) => path.relative(ROOT, f)).join(', '));
+test('Self-hosted font files exist', fs.existsSync(path.join(ROOT, 'fonts/inter-latin.woff2')) && fs.existsSync(path.join(ROOT, 'fonts/playfair-display-latin.woff2')));
+const indexLinks = sitePages.filter((f) => /href="\/index\.html/.test(fs.readFileSync(f, 'utf8')));
+test('No internal links to /index.html (duplicate of /)', indexLinks.length === 0, indexLinks.map((f) => path.relative(ROOT, f)).join(', '));
+test('Homepage canonical matches the sitemap root URL', readFile('index.html').includes('<link rel="canonical" href="https://homeswithmanish.com/">'));
+test('Sitemap has no priority or changefreq (ignored by Google)', !/<priority>|<changefreq>/.test(readFile('sitemap.xml')));
 
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
