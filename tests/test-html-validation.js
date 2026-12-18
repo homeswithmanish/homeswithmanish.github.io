@@ -582,6 +582,25 @@ for (const service of ['home-buyers', 'home-sellers', 'real-estate-investors', '
   test('About links to ' + service, aboutAgent.includes('href="/services/' + service + '/"'));
 }
 
+const cityReport = JSON.parse(readFile('cities/data.json'));
+const marketData = JSON.parse(readFile('data/market/' + cityReport.zhviMonth + '.json'));
+for (const place of marketData.places) {
+  const html = readFile('cities/' + place.slug + '/index.html');
+  test(place.name + ' has direct buyer and seller links', ['home-buyers','home-sellers'].every(
+    (service) => html.includes('href="/services/' + service + '/"')));
+  test(place.name + ' shows the published typical home value and geography', html.includes(
+    'Typical single-family value: $' + Math.round(place.value).toLocaleString('en-US')) &&
+    (place.geography === 'city' || html.includes(place.geography)) && !html.includes('Median SFH:'));
+}
+test('First-time buyer article links to representation', readFile('blog/first-time-home-buyer-san-ramon.html').includes('href="/services/home-buyers/"'));
+test('San Ramon price guide links to a seller pricing review', readFile('blog/san-ramon-home-prices-2026.html').includes('href="/services/home-sellers/"'));
+
+for (const page of ['index.html', 'about-manish-anand/index.html']) {
+  const contactHtml = readFile(page);
+  test(page + ' separates home and mortgage inquiries', contactHtml.includes('mailto:manish@homeswithmanish.com') &&
+    contactHtml.includes('mailto:manish.anand@loanfactory.com'));
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);

@@ -5,7 +5,7 @@
 export const CITIES = [
   {
     slug: "san-ramon",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "San Ramon",
     emoji: "🌉",
     tagline: "Top schools, master-planned living, and Bishop Ranch careers",
@@ -13,7 +13,7 @@ export const CITIES = [
     metaDescription:
       "San Ramon realtor Manish Anand's local guide: home prices, SRVUSD schools, Dougherty Valley and Gale Ranch neighborhoods, and commutes.",
     intro: [
-      "San Ramon is the East Bay's flagship family market: a master-planned city anchored by the San Ramon Valley Unified School District, the Bishop Ranch business park, and City Center Bishop Ranch. Median single-family prices typically run in the $1.5M–$1.8M range, with newer Dougherty Valley homes commanding a premium.",
+      "San Ramon is the East Bay's flagship family market: a master-planned city anchored by the San Ramon Valley Unified School District, the Bishop Ranch business park, and City Center Bishop Ranch. Single-family prices typically run in the $1.5M–$1.8M range, with newer Dougherty Valley homes commanding a premium.",
       "Buyers here are usually competing for two things — school boundaries and floor plans. Homes zoned for the most sought-after schools routinely draw multiple offers, so preparation and pricing strategy matter more in San Ramon than almost anywhere else in the Tri-Valley.",
     ],
     highlights: [
@@ -43,7 +43,7 @@ export const CITIES = [
     ],
     investor: "San Ramon is an appreciation play, not a cash-flow play: gross yields are modest, but school-driven demand has kept long-term value growth among the strongest in the East Bay.",
     faq: [
-      { q: "How much does a house cost in San Ramon?", a: "Median single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly." },
+      { q: "How much does a house cost in San Ramon?", a: "Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly." },
       { q: "Are San Ramon schools really that good?", a: "San Ramon Valley Unified consistently ranks among California's top districts, and schools like Dougherty Valley High are a primary reason families relocate here. Boundaries vary by address, so verify zoning for any specific home." },
       { q: "Is San Ramon a good investment?", a: "For appreciation, yes — school demand supports long-term growth. For rental cash flow, gross yields are lower than Tracy or Livermore. The right choice depends on your strategy; I run the numbers on every deal." },
       { q: "How is the commute from San Ramon to San Francisco?", a: "Most commuters drive ~15 minutes to Dublin/Pleasanton BART and ride ~45 minutes to downtown SF, or take express buses. Door to door, plan on roughly an hour." },
@@ -60,7 +60,7 @@ export const CITIES = [
   },
   {
     slug: "pleasanton",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Pleasanton",
     emoji: "🍇",
     tagline: "Historic downtown charm with top-rated schools",
@@ -68,7 +68,7 @@ export const CITIES = [
     metaDescription:
       "Pleasanton realtor Manish Anand's local guide: home prices, PUSD schools, Ruby Hill, Vintage Hills and Birdland neighborhoods, and BART/ACE commutes.",
     intro: [
-      "Pleasanton blends a genuinely walkable historic downtown with one of California's strongest school districts. Median single-family values typically run $1.5M–$1.8M, reflecting sustained demand from families and relocating tech professionals.",
+      "Pleasanton blends a genuinely walkable historic downtown with one of California's strongest school districts. Single-family values typically run $1.5M–$1.8M, reflecting sustained demand from families and relocating tech professionals.",
       "Unlike newer master-planned neighbors, much of Pleasanton's housing stock is established — mature trees, larger lots, and neighborhoods with real character. Homes near downtown and in top school zones move fastest.",
     ],
     highlights: [
@@ -98,7 +98,7 @@ export const CITIES = [
     ],
     investor: "Pleasanton behaves like San Ramon for investors: modest gross yields but durable, school-driven appreciation and deep buyer demand on resale.",
     faq: [
-      { q: "How much does a house cost in Pleasanton?", a: "Median single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The live market table on my homepage shows the current Zillow ZHVI figure." },
+      { q: "How much does a house cost in Pleasanton?", a: "Single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The live market table on my homepage shows the current Zillow ZHVI figure." },
       { q: "Amador Valley or Foothill — does it matter for home values?", a: "Both are excellent high schools, and both zones command premiums. Specific boundaries matter more to individual buyers than to values overall — verify zoning per address." },
       { q: "Is Pleasanton walkable?", a: "Downtown Pleasanton is one of the most walkable town centers in the East Bay. Most residential neighborhoods are suburban in layout, but downtown-adjacent streets carry a premium for that walkability." },
       { q: "How does Pleasanton compare to San Ramon?", a: "Pleasanton offers a historic downtown and established neighborhoods; San Ramon offers newer master-planned housing stock. Schools are top-tier in both. Many buyers tour both before deciding." },
@@ -115,7 +115,7 @@ export const CITIES = [
   },
   {
     slug: "danville",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Danville",
     emoji: "🏡",
     tagline: "The Tri-Valley's premier luxury market",
@@ -123,7 +123,7 @@ export const CITIES = [
     metaDescription:
       "Danville realtor Manish Anand's local guide: luxury home prices, SRVUSD schools, Blackhawk and Westside neighborhoods, and downtown living.",
     intro: [
-      "Danville is the Tri-Valley's luxury anchor: median single-family values typically run $1.8M–$2M, and estates in Blackhawk and on the Westside range well beyond. The draw is a combination of top-ranked SRVUSD schools, a charming walkable downtown, and larger lots than almost any neighboring city.",
+      "Danville is the Tri-Valley's luxury anchor: single-family values typically run $1.8M–$2M, and estates in Blackhawk and on the Westside range well beyond. The draw is a combination of top-ranked SRVUSD schools, a charming walkable downtown, and larger lots than almost any neighboring city.",
       "Danville transactions often involve unique properties — view lots, custom builds, gated communities — where comps require real judgment. Pricing discipline matters on both sides of the deal here.",
     ],
     highlights: [
@@ -153,7 +153,7 @@ export const CITIES = [
     ],
     investor: "Danville is rarely a yield play. It suits buyers seeking long-term wealth preservation in a supply-constrained luxury market with enduring school-driven demand.",
     faq: [
-      { q: "How much does a house cost in Danville?", a: "Median single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. Live figures are on my homepage market table." },
+      { q: "How much does a house cost in Danville?", a: "Single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. Live figures are on my homepage market table." },
       { q: "Is Blackhawk a good buy?", a: "Blackhawk offers gated golf-course living at prices that, per square foot, can compare favorably to smaller homes elsewhere in Danville. HOA costs and property specifics matter — I analyze each case individually." },
       { q: "What schools serve Danville?", a: "San Ramon Valley Unified — Monte Vista High and San Ramon Valley High are the two main high schools, both highly ranked statewide." },
       { q: "How is Danville's commute?", a: "It's an I-680 drive commute; Walnut Creek BART is about 15–20 minutes away. Many Danville buyers work hybrid schedules or at Bishop Ranch nearby." },
@@ -168,7 +168,7 @@ export const CITIES = [
   },
   {
     slug: "dublin",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Dublin",
     emoji: "☘️",
     tagline: "New construction, BART access, and rising schools",
@@ -176,7 +176,7 @@ export const CITIES = [
     metaDescription:
       "Dublin, CA realtor Manish Anand's local guide: home prices, DUSD schools, East Dublin new construction, Mello-Roos costs and BART commutes.",
     intro: [
-      "Dublin is the Tri-Valley's growth story: two BART stations, the newest housing stock in the region, and a school district that has invested heavily alongside the city's expansion. Median single-family values typically run $1.3M–$1.5M, generally a step below San Ramon and Pleasanton.",
+      "Dublin is the Tri-Valley's growth story: two BART stations, the newest housing stock in the region, and a school district that has invested heavily alongside the city's expansion. Single-family values typically run $1.3M–$1.5M, generally a step below San Ramon and Pleasanton.",
       "East Dublin communities like Jordan Ranch, Wallis Ranch, and Boulevard offer 2010s-and-newer homes that are hard to find elsewhere in the East Bay — a major draw for buyers who want modern floor plans without a renovation project.",
     ],
     highlights: [
@@ -206,7 +206,7 @@ export const CITIES = [
     ],
     investor: "Dublin balances appreciation and rentability better than most Tri-Valley cities: newer stock rents easily to tech tenants, and BART access supports long-term demand.",
     faq: [
-      { q: "How much does a house cost in Dublin?", a: "Median single-family values typically range $1.3M–$1.5M; East Dublin new construction trends higher, West Dublin established homes lower. Live ZHVI figures are on my homepage." },
+      { q: "How much does a house cost in Dublin?", a: "Single-family values typically range $1.3M–$1.5M; East Dublin new construction trends higher, West Dublin established homes lower. Live ZHVI figures are on my homepage." },
       { q: "Dublin or San Ramon — which is better for families?", a: "San Ramon's SRVUSD has the longer track record; Dublin offers newer homes, BART, and strong (and improving) schools at a somewhat lower price point. I wrote a full comparison — see the related articles below." },
       { q: "Is East Dublin or West Dublin better?", a: "East Dublin: newer homes, new schools, HOA amenities. West Dublin: larger lots, no/low HOA, faster BART access. It depends on what you're optimizing for." },
       { q: "Do Dublin homes have Mello-Roos?", a: "Many newer East Dublin communities carry community facilities district (CFD) assessments that raise the effective tax rate. I review the exact tax bill on any home a client is considering — try my property tax calculator for estimates." },
@@ -222,7 +222,7 @@ export const CITIES = [
   },
   {
     slug: "livermore",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Livermore",
     emoji: "🍷",
     tagline: "Wine country value on the Tri-Valley's east edge",
@@ -230,7 +230,7 @@ export const CITIES = [
     metaDescription:
       "Livermore realtor Manish Anand's local guide: home prices, LVJUSD schools, neighborhoods, wine country living, ACE train commutes and rental yields.",
     intro: [
-      "Livermore delivers the Tri-Valley lifestyle at a meaningful discount: median single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.",
+      "Livermore delivers the Tri-Valley lifestyle at a meaningful discount: single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.",
       "It's also a two-sided market — families upgrading within the Tri-Valley on one side, and investors chasing the area's better rental yields on the other. South Livermore near the vineyards commands the premium.",
     ],
     highlights: [
@@ -260,7 +260,7 @@ export const CITIES = [
     ],
     investor: "Livermore pairs Tri-Valley appreciation with gross yields that often beat San Ramon and Pleasanton — a practical middle path between cash flow and growth.",
     faq: [
-      { q: "How much does a house cost in Livermore?", a: "Median single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure." },
+      { q: "How much does a house cost in Livermore?", a: "Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure." },
       { q: "Is Livermore a good place to invest?", a: "It offers some of the better gross yields in the Tri-Valley plus solid appreciation. Tracy yields more cash flow; San Ramon appreciates faster; Livermore sits usefully between." },
       { q: "How are Livermore schools?", a: "Livermore Valley Joint Unified performs solidly — not as high-ranked as SRVUSD or Pleasanton, but strong relative to the home-price discount, which is exactly the trade many families choose." },
       { q: "What's the Livermore commute like?", a: "ACE train to Silicon Valley, ~20 minutes to BART, and I-580 access. It's the longest Tri-Valley commute to SF, which is priced into homes here." },
@@ -275,7 +275,7 @@ export const CITIES = [
   },
   {
     slug: "fremont",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Fremont",
     emoji: "🌁",
     tagline: "Silicon Valley access with legendary Mission schools",
@@ -283,7 +283,7 @@ export const CITIES = [
     metaDescription:
       "Fremont realtor Manish Anand's local guide: home prices by neighborhood, Mission San Jose schools, BART and Silicon Valley commutes.",
     intro: [
-      "Fremont is the East Bay's direct line to Silicon Valley: Tesla's factory, Warm Springs BART, and bridges to the Peninsula make it the shortest big-tech commute on this side of the Bay. Median values vary more by neighborhood than any other city I serve — Mission San Jose commands a large premium over the citywide range.",
+      "Fremont is the East Bay's direct line to Silicon Valley: Tesla's factory, Warm Springs BART, and bridges to the Peninsula make it the shortest big-tech commute on this side of the Bay. Home values vary more by neighborhood than any other city I serve — Mission San Jose commands a large premium over the citywide range.",
       "For many buyers the decision is school-driven: Mission San Jose High's reputation pulls families from across the Bay Area, and homes in its boundary are priced accordingly.",
     ],
     highlights: [
@@ -307,14 +307,14 @@ export const CITIES = [
       ],
     },
     neighborhoods: [
-      { name: "Mission San Jose", blurb: "The school-premium district — median values here often exceed $2M." },
+      { name: "Mission San Jose", blurb: "The school-premium district — home values here often exceed $2M." },
       { name: "Ardenwood", blurb: "Northwest Fremont, popular with Peninsula commuters using the Dumbarton Bridge." },
       { name: "Warm Springs", blurb: "Newer development around the BART station and innovation district." },
       { name: "Niles & Irvington", blurb: "Historic districts with character homes and walkable pockets." },
     ],
     investor: "Fremont rents strongly to tech tenants and appreciates on Silicon Valley's coattails. Yields are moderate; school-zone properties hold value best in downturns.",
     faq: [
-      { q: "How much does a house cost in Fremont?", a: "Citywide medians typically run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. My homepage market table shows the live citywide ZHVI figure." },
+      { q: "How much does a house cost in Fremont?", a: "Typical single-family values run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. My homepage market table shows the live citywide ZHVI figure." },
       { q: "Why is Mission San Jose so expensive?", a: "The Mission San Jose school feeder pattern — anchored by one of California's top-performing high schools — draws sustained demand from families across the Bay Area." },
       { q: "Is Fremont better for Peninsula or South Bay commutes?", a: "Both work: Dumbarton Bridge serves Menlo Park/Palo Alto, I-880 serves San Jose, and BART covers the East Bay and SF. Ardenwood suits Peninsula commuters; Warm Springs suits South Bay." },
       { q: "Is Fremont in the Tri-Valley?", a: "No — Fremont is in southern Alameda County along I-880. I serve it alongside the Tri-Valley because many Tri-Valley buyers compare both when optimizing for schools and commutes." },
@@ -326,7 +326,7 @@ export const CITIES = [
   },
   {
     slug: "tracy",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Tracy",
     emoji: "🌾",
     tagline: "The East Bay corridor's most attainable homes",
@@ -334,7 +334,7 @@ export const CITIES = [
     metaDescription:
       "Tracy realtor Manish Anand's local guide: affordable home prices, Tracy Hills new construction, Mello-Roos, ACE train commutes and rental yields.",
     intro: [
-      "Tracy is where Bay Area homeownership math still works: median single-family values around $650K–$750K buy a house that would cost double or triple over the Altamont. That affordability makes Tracy the region's strongest first-time-buyer and cash-flow market.",
+      "Tracy is where Bay Area homeownership math still works: single-family values around $650K–$750K buy a house that would cost double or triple over the Altamont. That affordability makes Tracy the region's strongest first-time-buyer and cash-flow market.",
       "The trade is the commute — but the ACE train, growing local employment, and hybrid work have steadily shifted that equation in Tracy's favor.",
     ],
     highlights: [
@@ -364,7 +364,7 @@ export const CITIES = [
     ],
     investor: "Tracy is my highest-yield market: gross yields typically lead all 8 cities, tenant demand is steady, and entry prices allow diversification across multiple doors.",
     faq: [
-      { q: "How much does a house cost in Tracy?", a: "Median single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. Live figures are on my homepage market table." },
+      { q: "How much does a house cost in Tracy?", a: "Single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. Live figures are on my homepage market table." },
       { q: "Is Tracy a good place for first-time buyers?", a: "It's the strongest first-time-buyer market in the corridor: attainable prices, new construction options, and FHA/conventional loan limits that actually cover the median home." },
       { q: "What rental yield can I expect in Tracy?", a: "Tracy typically posts the highest gross yields of my 8 cities — see the live rental yield table on my homepage, and I'll model any specific property's cash flow." },
       { q: "How bad is the Tracy commute really?", a: "Driving the Altamont at peak is tough — that's the honest trade. The ACE train, hybrid schedules, and growing local jobs are why many buyers make it work." },
@@ -380,7 +380,7 @@ export const CITIES = [
   },
   {
     slug: "mountain-house",
-    updated: "2026-10-07",
+    updated: "2026-12-18",
     name: "Mountain House",
     emoji: "🏔️",
     tagline: "A brand-new city built for Bay Area families",

@@ -141,7 +141,7 @@
       "url": "https://homeswithmanish.com/cities/mountain-house/",
       "name": "Mountain House Real Estate Agent & Home Guide | Manish Anand",
       "description": "Mountain House realtor Manish Anand's local guide: home prices, Lammersville Unified schools, Mello-Roos and HOA costs, and Bay Area commutes.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-18",
       "isPartOf": {
         "@id": "https://homeswithmanish.com/#website"
       },
@@ -235,9 +235,9 @@
                 <div class="section-label" style="color:var(--gold);">🏔️ CITY GUIDE</div>
                 <h1>Living in Mountain House, California</h1>
                 <p class="tagline">A brand-new city built for Bay Area families</p>
-                <div class="price-band">Median SFH: $800K–$1M <span id="live-median"></span></div>
-                <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-10-07">October 7, 2026</time></p>
+                <div class="price-band">Typical single-family value: $844,506 · October 2026 · ZIP 95391</div>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
                 <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
             </div>
         </section>
@@ -296,6 +296,13 @@
 
         <section class="content-section">
             <div class="container">
+                <h2>Buying or selling in Mountain House?</h2>
+                <p class="lead">For a purchase, <a href="/services/home-buyers/">compare the monthly costs of two homes</a>, including HOA dues and special taxes. If you own a home here, <a href="/services/home-sellers/">request a pricing review and estimate your net proceeds</a> using recent sales near your property.</p>
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
                 <div class="section-label">INVESTOR LENS</div>
                 <h2>Mountain House for Investors</h2>
                 <p class="lead">Mountain House rents briskly to Bay Area commuter families, and CFD (Mello-Roos) assessments are the key underwriting detail — model the full tax load before committing.</p>
@@ -335,7 +342,11 @@
             if (!res.success || !res.data) return;
             var row = res.data.find(function(c){ return c.city === "Mountain House"; });
             if (row && row.medianPrice) {
-              document.getElementById('live-median').textContent = ' · live: $' + Number(row.medianPrice).toLocaleString();
+              const published = 844506;
+              const feedValue = Number(row.medianPrice);
+              if (Number.isFinite(feedValue) && feedValue > 0 && Math.round(feedValue) !== Math.round(published)) {
+                document.getElementById('latest-zhvi').textContent = 'Feed estimate $' + Math.round(feedValue).toLocaleString('en-US') + ' · ';
+              }
             }
           }).catch(function(){});
         })();

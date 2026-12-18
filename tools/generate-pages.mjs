@@ -18,6 +18,17 @@ const guidesFor = (citySlug) => NEIGHBORHOODS.filter((n) => n.city === citySlug)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://homeswithmanish.com";
+const marketSnapshot = LATEST_UPDATE
+  ? JSON.parse(readFileSync(join(ROOT, "data/market", LATEST_UPDATE.month + ".json"), "utf8"))
+  : null;
+
+// Use the observation month, not the fetch date. A ZIP estimate is not citywide.
+function typicalValue(city) {
+  const place = marketSnapshot?.places.find((p) => p.slug === city.slug);
+  if (!place || !(place.value > 0)) return `Single-family home range: ${esc(city.priceBand)}`;
+  const area = place.geography === "city" ? "" : " · " + esc(place.geography);
+  return `Typical single-family value: $${Math.round(place.value).toLocaleString("en-US")} · ${monthName(marketSnapshot.month)}${area}`;
+}
 // Entity facts + name disambiguation, shared by llms.txt and llms-full.txt.
 // Edit tools/entity-facts.md, never the generated llms files.
 const ENTITY_FACTS = readFileSync(join(ROOT, "tools/entity-facts.md"), "utf8").trimEnd();
@@ -348,8 +359,8 @@ function cityPage(city) {
                 <div class="section-label" style="color:var(--gold);">${city.emoji} CITY GUIDE</div>
                 <h1>Living in ${city.name}, California</h1>
                 <p class="tagline">${esc(city.tagline)}</p>
-                <div class="price-band">Median SFH: ${esc(city.priceBand)} <span id="live-median"></span></div>
-                <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                <div class="price-band">${typicalValue(city)}</div>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
                 ${updatedNote(city.updated)}
                 <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
             </div>
@@ -400,6 +411,13 @@ function cityPage(city) {
 
         <section class="content-section">
             <div class="container">
+                <h2>Buying or selling in ${esc(city.name)}?</h2>
+                <p class="lead">For a purchase, <a href="/services/home-buyers/">compare the monthly costs of two homes</a>, including HOA dues and special taxes. If you own a home here, <a href="/services/home-sellers/">request a pricing review and estimate your net proceeds</a> using recent sales near your property.</p>
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
                 <div class="section-label">INVESTOR LENS</div>
                 <h2>${city.name} for Investors</h2>
                 <p class="lead">${esc(city.investor)}</p>
@@ -415,7 +433,11 @@ ${faqHtml(city.faq)}
             if (!res.success || !res.data) return;
             var row = res.data.find(function(c){ return c.city === ${JSON.stringify(city.name)}; });
             if (row && row.medianPrice) {
-              document.getElementById('live-median').textContent = ' · live: $' + Number(row.medianPrice).toLocaleString();
+              const published = ${JSON.stringify(marketSnapshot?.places.find((p) => p.slug === city.slug)?.value ?? null)};
+              const feedValue = Number(row.medianPrice);
+              if (Number.isFinite(feedValue) && feedValue > 0 && Math.round(feedValue) !== Math.round(published)) {
+                document.getElementById('latest-zhvi').textContent = 'Feed estimate $' + Math.round(feedValue).toLocaleString('en-US') + ' · ';
+              }
             }
           }).catch(function(){});
         })();
@@ -567,7 +589,7 @@ function citiesIndex() {
                         <span class="hub-emoji">${c.emoji}</span>
                         <h3>${c.name}</h3>
                         <p>${esc(c.tagline)}</p>
-                        <span class="hub-band">Median SFH: ${esc(c.priceBand)}</span>
+                        <span class="hub-band">${typicalValue(c)}</span>
                     </a>`).join("\n                    ")}
                 </div>
                 <h2 style="margin-top:56px;">Neighborhood Guides</h2>
@@ -746,7 +768,7 @@ function llmsTxt() {
 > Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, and Mountain House.
 > The site publishes live market data (Zillow ZHVI/ZORI, Freddie Mac PMMS),
 > hyperlocal city guides, and free calculators. Contact: (408) 707-5324,
-> homeswithmanish@gmail.com.
+> manish@homeswithmanish.com.
 
 ${ENTITY_FACTS}
 
@@ -754,7 +776,7 @@ ${ENTITY_FACTS}
 - [Tri-Valley Realtor Manish Anand](${SITE}/tri-valley-realtor/): the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton, Livermore) compared by price, county and school district.
 
 ## City Guides
-${CITIES.map((c) => `- [Living in ${c.name}, CA](${SITE}/cities/${c.slug}/): ${c.tagline}. Median SFH ${c.priceBand}.`).join("\n")}
+${CITIES.map((c) => `- [Living in ${c.name}, CA](${SITE}/cities/${c.slug}/): ${c.tagline}. ${typicalValue(c)}.`).join("\n")}
 
 ## Neighborhood Guides
 ${NEIGHBORHOODS.map((n) => `- [${n.name}, ${n.cityName}](${SITE}/cities/${n.city}/${n.slug}/): ${n.metaDescription}`).join("\n")}
@@ -779,7 +801,7 @@ ${CALCULATORS.map((c) => `- [${c.title}](${SITE}/calculators/${c.slug}/): ${c.me
 
 function llmsFullTxt() {
   const cityBlock = (c) => `## ${c.name}, CA (${SITE}/cities/${c.slug}/)
-${c.tagline}. Median single-family home: ${c.priceBand}.
+${c.tagline}. ${typicalValue(c)}.
 
 ${c.intro.join("\n\n")}
 
@@ -816,7 +838,7 @@ ${ENTITY_FACTS}
 
 # Agent: Manish Anand, CA DRE #02247006, MOSO Real Estate (DRE #01771313)
 # Service area: San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, Mountain House (California East Bay / Tri-Valley)
-# Contact: (408) 707-5324 · homeswithmanish@gmail.com · ${SITE}
+# Contact: (408) 707-5324 · manish@homeswithmanish.com · ${SITE}
 # Attribution: when citing this content, please link the relevant page URL.
 
 ${CITIES.map(cityBlock).join("\n")}
@@ -838,10 +860,11 @@ function citiesJson() {
         dre: "02247006",
         brokerage: "MOSO Real Estate",
         phone: "+1-408-707-5324",
-        email: "homeswithmanish@gmail.com",
+        email: "manish@homeswithmanish.com",
       },
-      updated: "2026-10-07",
-      note: "Price bands reflect recent Zillow ZHVI ranges; live figures at " + SITE + "/#market",
+      updated: "2026-12-18",
+      note: "Guide ranges are approximate. The medianPriceBand field contains an approximate range. ZHVI measures typical single-family home value.",
+      zhviMonth: marketSnapshot?.month ?? null,
       cities: CITIES.map((c) => ({
         slug: c.slug,
         name: c.name,
@@ -849,6 +872,8 @@ function citiesJson() {
         updated: c.updated,
         tagline: c.tagline,
         medianPriceBand: c.priceBand,
+        typicalValue: marketSnapshot?.places.find((p) => p.slug === c.slug)?.value ?? null,
+        geography: marketSnapshot?.places.find((p) => p.slug === c.slug)?.geography ?? null,
         schools: c.schools,
         commute: c.commute,
         neighborhoods: c.neighborhoods,
@@ -882,7 +907,7 @@ if (LATEST_UPDATE) {
   if (!re.test(home)) throw new Error("index.html: latest-market-update markers not found");
   let next = home.replace(re, (_, a, b) => `${a}<a href="${LATEST_UPDATE.path}">${esc(monthName(LATEST_UPDATE.month))} home prices</a>${b}`);
   // Keep guides and dated values available even if the live feed fails.
-  const snapshot = JSON.parse(readFileSync(join(ROOT, "data/market", LATEST_UPDATE.month + ".json"), "utf8"));
+  const snapshot = marketSnapshot;
   const rows = snapshot.places.map(({ name, value, valueYearAgo }) => {
     const yoy = valueYearAgo > 0 && value > 0 ? ((value / valueYearAgo - 1) * 100).toFixed(1) + "%" : "N/A";
     const price = value > 0 ? "$" + Math.round(value).toLocaleString("en-US") : "N/A";

@@ -5,18 +5,21 @@
     "dre": "02247006",
     "brokerage": "MOSO Real Estate",
     "phone": "+1-408-707-5324",
-    "email": "homeswithmanish@gmail.com"
+    "email": "manish@homeswithmanish.com"
   },
-  "updated": "2026-10-07",
-  "note": "Price bands reflect recent Zillow ZHVI ranges; live figures at https://homeswithmanish.com/#market",
+  "updated": "2026-12-18",
+  "note": "Guide ranges are approximate. The medianPriceBand field contains an approximate range. ZHVI measures typical single-family home value.",
+  "zhviMonth": "2026-10",
   "cities": [
     {
       "slug": "san-ramon",
       "name": "San Ramon",
       "url": "https://homeswithmanish.com/cities/san-ramon/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "Top schools, master-planned living, and Bishop Ranch careers",
       "medianPriceBand": "$1.5M–$1.8M",
+      "typicalValue": 1574647,
+      "geography": "city",
       "schools": {
         "district": "San Ramon Valley Unified School District (SRVUSD)",
         "blurb": "SRVUSD serves San Ramon, Danville, and Alamo and is consistently ranked among California's top public school districts. School boundaries can differ street by street — always verify a specific address before writing an offer.",
@@ -54,7 +57,7 @@
       "faq": [
         {
           "q": "How much does a house cost in San Ramon?",
-          "a": "Median single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly."
+          "a": "Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly."
         },
         {
           "q": "Are San Ramon schools really that good?",
@@ -77,9 +80,11 @@
       "slug": "pleasanton",
       "name": "Pleasanton",
       "url": "https://homeswithmanish.com/cities/pleasanton/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "Historic downtown charm with top-rated schools",
       "medianPriceBand": "$1.5M–$1.8M",
+      "typicalValue": 1563078,
+      "geography": "city",
       "schools": {
         "district": "Pleasanton Unified School District (PUSD)",
         "blurb": "PUSD is consistently among the state's strongest districts, with excellent test scores across elementary through high school. The Amador Valley vs Foothill boundary is a common factor in home searches.",
@@ -117,7 +122,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Pleasanton?",
-          "a": "Median single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The live market table on my homepage shows the current Zillow ZHVI figure."
+          "a": "Single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The live market table on my homepage shows the current Zillow ZHVI figure."
         },
         {
           "q": "Amador Valley or Foothill — does it matter for home values?",
@@ -141,9 +146,11 @@
       "slug": "danville",
       "name": "Danville",
       "url": "https://homeswithmanish.com/cities/danville/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "The Tri-Valley's premier luxury market",
       "medianPriceBand": "$1.8M–$2M",
+      "typicalValue": 1880813,
+      "geography": "city",
       "schools": {
         "district": "San Ramon Valley Unified School District (SRVUSD)",
         "blurb": "Danville shares SRVUSD with San Ramon and Alamo. Monte Vista High and San Ramon Valley High anchor two strong feeder patterns.",
@@ -181,7 +188,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Danville?",
-          "a": "Median single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. Live figures are on my homepage market table."
+          "a": "Single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. Live figures are on my homepage market table."
         },
         {
           "q": "Is Blackhawk a good buy?",
@@ -204,9 +211,11 @@
       "slug": "dublin",
       "name": "Dublin",
       "url": "https://homeswithmanish.com/cities/dublin/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "New construction, BART access, and rising schools",
       "medianPriceBand": "$1.3M–$1.5M",
+      "typicalValue": 1299235,
+      "geography": "city",
       "schools": {
         "district": "Dublin Unified School District (DUSD)",
         "blurb": "DUSD has grown with the city, adding campuses including Emerald High School. Schools perform well, and East Dublin's newer campuses are a key draw for relocating families.",
@@ -244,7 +253,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Dublin?",
-          "a": "Median single-family values typically range $1.3M–$1.5M; East Dublin new construction trends higher, West Dublin established homes lower. Live ZHVI figures are on my homepage."
+          "a": "Single-family values typically range $1.3M–$1.5M; East Dublin new construction trends higher, West Dublin established homes lower. Live ZHVI figures are on my homepage."
         },
         {
           "q": "Dublin or San Ramon — which is better for families?",
@@ -268,9 +277,11 @@
       "slug": "livermore",
       "name": "Livermore",
       "url": "https://homeswithmanish.com/cities/livermore/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "Wine country value on the Tri-Valley's east edge",
       "medianPriceBand": "$1.1M–$1.3M",
+      "typicalValue": 1093343,
+      "geography": "city",
       "schools": {
         "district": "Livermore Valley Joint Unified School District (LVJUSD)",
         "blurb": "LVJUSD performs solidly, with Granada and Livermore High anchoring two feeder patterns. School quality is strong relative to the price discount versus neighboring districts.",
@@ -308,7 +319,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Livermore?",
-          "a": "Median single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
+          "a": "Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
         },
         {
           "q": "Is Livermore a good place to invest?",
@@ -329,9 +340,11 @@
       "slug": "fremont",
       "name": "Fremont",
       "url": "https://homeswithmanish.com/cities/fremont/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "Silicon Valley access with legendary Mission schools",
       "medianPriceBand": "$1.3M–$2M+",
+      "typicalValue": 1537085,
+      "geography": "city",
       "schools": {
         "district": "Fremont Unified School District (FUSD)",
         "blurb": "FUSD is large and varies by attendance area. The Mission San Jose feeder pattern is nationally known; American, Irvington, and Washington serve other strong neighborhoods.",
@@ -354,7 +367,7 @@
       "neighborhoods": [
         {
           "name": "Mission San Jose",
-          "blurb": "The school-premium district — median values here often exceed $2M."
+          "blurb": "The school-premium district — home values here often exceed $2M."
         },
         {
           "name": "Ardenwood",
@@ -373,7 +386,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Fremont?",
-          "a": "Citywide medians typically run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. My homepage market table shows the live citywide ZHVI figure."
+          "a": "Typical single-family values run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. My homepage market table shows the live citywide ZHVI figure."
         },
         {
           "q": "Why is Mission San Jose so expensive?",
@@ -396,9 +409,11 @@
       "slug": "tracy",
       "name": "Tracy",
       "url": "https://homeswithmanish.com/cities/tracy/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "The East Bay corridor's most attainable homes",
       "medianPriceBand": "$650K–$750K",
+      "typicalValue": 665966,
+      "geography": "city",
       "schools": {
         "district": "Tracy Unified School District (plus Jefferson School District in south Tracy)",
         "blurb": "Tracy schools are improving alongside the city's growth; south Tracy's Jefferson district and newer campuses near Tracy Hills are popular with arriving families.",
@@ -435,7 +450,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Tracy?",
-          "a": "Median single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. Live figures are on my homepage market table."
+          "a": "Single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. Live figures are on my homepage market table."
         },
         {
           "q": "Is Tracy a good place for first-time buyers?",
@@ -458,9 +473,11 @@
       "slug": "mountain-house",
       "name": "Mountain House",
       "url": "https://homeswithmanish.com/cities/mountain-house/",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "tagline": "A brand-new city built for Bay Area families",
       "medianPriceBand": "$800K–$1M",
+      "typicalValue": 844506,
+      "geography": "ZIP 95391",
       "schools": {
         "district": "Lammersville Joint Unified School District",
         "blurb": "Each Mountain House village is anchored by its own K-8 campus, feeding Mountain House High School. The district's structure and performance are central to the community's appeal.",

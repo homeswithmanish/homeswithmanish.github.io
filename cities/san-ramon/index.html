@@ -103,7 +103,7 @@
           "name": "How much does a house cost in San Ramon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Median single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly."
+            "text": "Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly."
           }
         },
         {
@@ -141,7 +141,7 @@
       "url": "https://homeswithmanish.com/cities/san-ramon/",
       "name": "San Ramon Real Estate Agent & Home Guide | Manish Anand",
       "description": "San Ramon realtor Manish Anand's local guide: home prices, SRVUSD schools, Dougherty Valley and Gale Ranch neighborhoods, and commutes.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-18",
       "isPartOf": {
         "@id": "https://homeswithmanish.com/#website"
       },
@@ -235,9 +235,9 @@
                 <div class="section-label" style="color:var(--gold);">🌉 CITY GUIDE</div>
                 <h1>Living in San Ramon, California</h1>
                 <p class="tagline">Top schools, master-planned living, and Bishop Ranch careers</p>
-                <div class="price-band">Median SFH: $1.5M–$1.8M <span id="live-median"></span></div>
-                <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-10-07">October 7, 2026</time></p>
+                <div class="price-band">Typical single-family value: $1,574,647 · October 2026</div>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
                 <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
             </div>
         </section>
@@ -245,7 +245,7 @@
         <section class="content-section">
             <div class="container">
                 <p class="lead"><a data-moso-area="san-ramon" href="https://moso.com/u/manish-manoharlal-anand/homes?areas=san-ramon" target="_blank" rel="noopener" style="text-decoration:underline">Search San Ramon homes for sale on MOSO</a>. Open a listing to ask me a question or request a tour. Some listings may be unavailable in this search.</p>
-                <p class="lead">San Ramon is the East Bay's flagship family market: a master-planned city anchored by the San Ramon Valley Unified School District, the Bishop Ranch business park, and City Center Bishop Ranch. Median single-family prices typically run in the $1.5M–$1.8M range, with newer Dougherty Valley homes commanding a premium.</p>
+                <p class="lead">San Ramon is the East Bay's flagship family market: a master-planned city anchored by the San Ramon Valley Unified School District, the Bishop Ranch business park, and City Center Bishop Ranch. Single-family prices typically run in the $1.5M–$1.8M range, with newer Dougherty Valley homes commanding a premium.</p>
                 <p class="lead">Buyers here are usually competing for two things — school boundaries and floor plans. Homes zoned for the most sought-after schools routinely draw multiple offers, so preparation and pricing strategy matter more in San Ramon than almost anywhere else in the Tri-Valley.</p>
                 <div class="card-grid">
                     <div class="info-card"><h3>Schools</h3><p>San Ramon Valley Unified consistently ranks among the top districts in California — the single biggest driver of demand.</p></div>
@@ -299,6 +299,13 @@
 
         <section class="content-section">
             <div class="container">
+                <h2>Buying or selling in San Ramon?</h2>
+                <p class="lead">For a purchase, <a href="/services/home-buyers/">compare the monthly costs of two homes</a>, including HOA dues and special taxes. If you own a home here, <a href="/services/home-sellers/">request a pricing review and estimate your net proceeds</a> using recent sales near your property.</p>
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
                 <div class="section-label">INVESTOR LENS</div>
                 <h2>San Ramon for Investors</h2>
                 <p class="lead">San Ramon is an appreciation play, not a cash-flow play: gross yields are modest, but school-driven demand has kept long-term value growth among the strongest in the East Bay.</p>
@@ -314,7 +321,7 @@
                 <div class="faq-wrapper">
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>How much does a house cost in San Ramon?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">Median single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly.</div>
+                        <div class="faq-content">Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>Are San Ramon schools really that good?</span><span class="faq-icon">+</span></button>
@@ -338,7 +345,11 @@
             if (!res.success || !res.data) return;
             var row = res.data.find(function(c){ return c.city === "San Ramon"; });
             if (row && row.medianPrice) {
-              document.getElementById('live-median').textContent = ' · live: $' + Number(row.medianPrice).toLocaleString();
+              const published = 1574647;
+              const feedValue = Number(row.medianPrice);
+              if (Number.isFinite(feedValue) && feedValue > 0 && Math.round(feedValue) !== Math.round(published)) {
+                document.getElementById('latest-zhvi').textContent = 'Feed estimate $' + Math.round(feedValue).toLocaleString('en-US') + ' · ';
+              }
             }
           }).catch(function(){});
         })();
