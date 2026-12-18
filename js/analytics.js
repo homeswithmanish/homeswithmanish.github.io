@@ -24,6 +24,13 @@
 
     var link = target.closest('a[href]');
     if (link) {
+      // An outbound visit is not a submitted inquiry.
+      if (link.hasAttribute('data-mortgage-options')) {
+        send('mortgage_options_click', { link_location: 'payment_calculator' });
+      }
+      if (link.hasAttribute('data-moso-area')) {
+        send('moso_search_click', { area: link.getAttribute('data-moso-area'), source_page: location.pathname });
+      }
       var m = /^(tel|sms|mailto):/i.exec(link.getAttribute('href') || '');
       // The open house page tracks its own [data-cta] contact links.
       if (m && !link.hasAttribute('data-cta')) {

@@ -357,6 +357,7 @@ function cityPage(city) {
 
         <section class="content-section">
             <div class="container">
+                <p class="lead"><a data-moso-area="${city.slug}" href="https://moso.com/u/manish-manoharlal-anand/homes?areas=${city.slug}" target="_blank" rel="noopener" style="text-decoration:underline">Search ${esc(city.name)} homes for sale on MOSO</a>. Open a listing to ask me a question or request a tour. Some listings may be unavailable in this search.</p>
                 ${city.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n                ")}
                 <div class="card-grid">
                     ${city.highlights.map((h) => `<div class="info-card"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("\n                    ")}
