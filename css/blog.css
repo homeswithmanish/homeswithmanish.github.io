@@ -378,6 +378,8 @@
 }
 
 .post-cta::before {
+  /* Keep the decorative gradient out of the contact link's hit area. */
+  pointer-events: none;
   content: '';
   position: absolute;
   inset: 0;
@@ -403,6 +405,29 @@
 
 .post-cta .btn {
   position: relative;
+}
+
+.post-cta a.btn-gold {
+  display: inline-block;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.post-cta a.btn-gold:hover,
+.post-cta a.btn-gold:focus-visible {
+  color: var(--navy);
+  background: var(--gold-light);
+}
+
+.post-cta a.btn-gold:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
 }
 
 /* --- Related Posts --- */
