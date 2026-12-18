@@ -558,6 +558,17 @@ for (const file of ['index.html', 'services/home-buyers/index.html', 'blog/first
   test(file + ' links to buyer closing costs', readFile(file).includes('href="/calculators/closing-costs/"'));
 }
 
+test('Payment calculator links to the mortgage site with individual and company disclosures',
+  /href="https:\/\/www\.loanswithmanish\.com\/"[^>]*data-mortgage-options/.test(marketHome) &&
+  marketHome.includes('NMLS #2873088') && marketHome.includes('NMLS #320841') && marketHome.includes('You may choose any lender.'));
+const mosoSearch = 'https://moso.com/u/manish-manoharlal-anand/homes';
+for (const file of ['index.html', 'services/home-buyers/index.html']) {
+  test(file + ' links to Manish’s MOSO search', readFile(file).includes('href="' + mosoSearch + '"'));
+}
+for (const slug of ['san-ramon','danville','pleasanton','dublin','fremont','mountain-house','tracy','livermore']) {
+  test(slug + ' links to the matching MOSO area', readFile('cities/' + slug + '/index.html').includes('href="' + mosoSearch + '?areas=' + slug + '"'));
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
