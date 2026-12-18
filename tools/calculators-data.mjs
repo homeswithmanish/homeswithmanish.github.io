@@ -144,31 +144,56 @@ export const CALCULATORS = [
   },
   {
     slug: "closing-costs",
+    related: [{ href: "/blog/property-taxes-buying-tri-valley", label: "Property taxes when buying in the Tri-Valley" }],
     title: "California Closing Cost Calculator (Buyer)",
     short: "What will I pay at closing?",
     metaDescription:
-      "Estimate buyer closing costs in Alameda, Contra Costa, and San Joaquin counties: escrow, title, lender fees, and prepaids for East Bay home purchases.",
+      "Estimate buyer closing costs in Alameda, Contra Costa and San Joaquin counties. Compare escrow, title, lender fees and prepaids for cash and financed purchases.",
     intro: [
-      "On top of your down payment, plan for closing costs of roughly 1.5%–2.5% of the purchase price for a financed East Bay purchase. This estimator itemizes the big categories — escrow, title insurance, lender fees, and prepaid taxes/insurance — using typical Northern California figures.",
-      "Good news for buyers: in Alameda, Contra Costa, and San Joaquin counties, the county transfer tax ($1.10 per $1,000) is customarily paid by the seller. City transfer taxes are rare in the cities I serve.",
+      "How much cash should you set aside beyond your down payment? Enter the purchase price and choose a mortgage or all cash. This California buyer calculator estimates escrow, title, lender charges, taxes and insurance. The total excludes your down payment.",
+      "For a purchase in Alameda, Contra Costa or San Joaquin County, check your contract for transfer taxes and credits. This estimate excludes those adjustments. Ask escrow for a property-specific breakdown before deciding how much to bring to closing.",
     ],
     formHtml: `
       ${field("cc-price", "Purchase Price", 'type="text" inputmode="numeric" placeholder="$1,200,000"')}
-      ${field("cc-down", "Down Payment (%)", 'type="number" value="20" min="0" max="100"')}
+      ${field("cc-down", "Down Payment (%)", 'type="number" value="20" min="0" max="100" step="any" required')}
       ${selectField("cc-financed", "Financing", '<option value="loan">Financed (mortgage)</option><option value="cash">All cash</option>')}`,
     resultsHtml: `
       <div class="calc-result-row"><span>Escrow & settlement fees</span><strong id="cc-escrow">—</strong></div>
-      <div class="calc-result-row"><span>Title insurance (owner's + lender's)</span><strong id="cc-title">—</strong></div>
+      <div class="calc-result-row"><span>Title insurance</span><strong id="cc-title">—</strong></div>
       <div class="calc-result-row"><span>Lender fees, appraisal & credit</span><strong id="cc-lender">—</strong></div>
       <div class="calc-result-row"><span>Prepaids (taxes, insurance, interest)</span><strong id="cc-prepaid">—</strong></div>
       <div class="calc-result-row"><span>Recording & misc</span><strong id="cc-misc">—</strong></div>
       <div class="calc-result-row calc-result-total"><span>Estimated total closing costs</span><strong id="cc-total">—</strong></div>`,
     js: `
+      var priceInput = document.getElementById('cc-price');
+      var downInput = document.getElementById('cc-down');
+      var financing = document.getElementById('cc-financed');
+      function resetEstimate() {
+        document.getElementById('calc-results').style.display = 'none';
+        priceInput.setCustomValidity('');
+        downInput.setCustomValidity('');
+        downInput.disabled = financing.value === 'cash';
+      }
+      [priceInput, downInput, financing].forEach(function(input) {
+        input.addEventListener('input', resetEstimate);
+        input.addEventListener('change', resetEstimate);
+      });
+      resetEstimate();
       function calc() {
-        var price = num('cc-price');
-        var downPct = (parseFloat(document.getElementById('cc-down').value) || 20) / 100;
-        var financed = document.getElementById('cc-financed').value === 'loan';
-        if (!price) return;
+        resetEstimate();
+        var raw = priceInput.value.trim();
+        var price = Number(raw.replace(/[$,]/g, ''));
+        if (!/^\\$?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d{1,2})?$/.test(raw) || !Number.isFinite(price) || price <= 0) {
+          priceInput.setCustomValidity('Enter a positive purchase price, such as 1,200,000.');
+          priceInput.reportValidity();
+          return;
+        }
+        var financed = financing.value === 'loan';
+        if (financed && downInput.valueAsNumber === 100) {
+          downInput.setCustomValidity('For a purchase without a loan, choose All cash.');
+        }
+        if (financed && !downInput.reportValidity()) return;
+        var downPct = financed ? downInput.valueAsNumber / 100 : 1;
         var loan = financed ? price * (1 - downPct) : 0;
         var escrow = 1500 + price * 0.001;
         var title = price * 0.0028 + (financed ? 450 : 0);
@@ -186,11 +211,11 @@ export const CALCULATORS = [
         show();
       }`,
     methodology:
-      "Estimates use typical Northern California pricing: escrow ≈ $1,500 base + $1/1,000; combined owner's + lender's title ≈ 0.28% of price; lender/appraisal/credit ≈ $2,950 on financed deals; prepaids assume ~6 months of property tax impounds, first-year insurance, and 15 days of interest. Actual fees vary by escrow/title company, lender, and closing date — your Loan Estimate and estimated settlement statement are the authoritative numbers.",
+      "The model uses $1,500 plus $1 per $1,000 of price for escrow and $350 for recording and miscellaneous fees. It estimates title insurance at 0.28% of the price plus $450 if financed. It budgets six months of property taxes and a year of insurance for either purchase type. With a mortgage it also includes $2,950 in lender, appraisal and credit costs and 15 days of estimated interest. Check actual prorations with escrow and compare with your Loan Estimate if financing.",
     faq: [
       { q: "Who pays transfer tax in Alameda and Contra Costa counties?", a: "By local custom the seller pays the $1.10/$1,000 county documentary transfer tax in Alameda, Contra Costa, and San Joaquin counties. It's negotiable in the contract, but seller-paid is the default expectation." },
       { q: "Can closing costs be rolled into my loan?", a: "On a purchase, generally no — but seller credits negotiated in the offer can cover some or all closing costs, and lender credits can trade a slightly higher rate for lower cash-to-close. Both are worth discussing with your lender and me before you write an offer." },
-      { q: "Why are prepaids so large?", a: "California semiannual property taxes plus a year of insurance get collected up front (especially with an impound account). It's not a fee — it's your own future expenses funded at closing." },
+      { q: "Why are prepaids so large?", a: "The estimate sets aside money for property taxes and insurance. Actual amounts depend on the closing date, coverage and any escrow account your lender requires." },
     ],
   },
   {
