@@ -569,6 +569,19 @@ for (const slug of ['san-ramon','danville','pleasanton','dublin','fremont','moun
   test(slug + ' links to the matching MOSO area', readFile('cities/' + slug + '/index.html').includes('href="' + mosoSearch + '?areas=' + slug + '"'));
 }
 
+const aboutAgent = readFile('about-manish-anand/index.html');
+const agentProfile = ldNodes(aboutAgent).find((node) => node['@type'] === 'Person');
+for (const profile of ['https://moso.com/u/manish-manoharlal-anand', 'https://www.loanfactory.com/mortgage-expert/manish-anand-2873088']) {
+  test('About links the visible and structured profile ' + profile,
+    aboutAgent.includes('href="' + profile + '"') && agentProfile?.sameAs?.includes(profile));
+}
+test('About identifies the individual NMLS and employer separately',
+  agentProfile?.identifier?.some((id) => id.propertyID === 'NMLS' && id.value === '2873088') &&
+  aboutAgent.includes('Loan Factory, Inc. (NMLS #320841)'));
+for (const service of ['home-buyers', 'home-sellers', 'real-estate-investors', 'relocation']) {
+  test('About links to ' + service, aboutAgent.includes('href="/services/' + service + '/"'));
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
