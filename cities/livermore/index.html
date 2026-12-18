@@ -103,7 +103,7 @@
           "name": "How much does a house cost in Livermore?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Median single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
+            "text": "Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
           }
         },
         {
@@ -141,7 +141,7 @@
       "url": "https://homeswithmanish.com/cities/livermore/",
       "name": "Livermore Real Estate Agent & Home Guide | Manish Anand",
       "description": "Livermore realtor Manish Anand's local guide: home prices, LVJUSD schools, neighborhoods, wine country living, ACE train commutes and rental yields.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-18",
       "isPartOf": {
         "@id": "https://homeswithmanish.com/#website"
       },
@@ -235,9 +235,9 @@
                 <div class="section-label" style="color:var(--gold);">🍷 CITY GUIDE</div>
                 <h1>Living in Livermore, California</h1>
                 <p class="tagline">Wine country value on the Tri-Valley's east edge</p>
-                <div class="price-band">Median SFH: $1.1M–$1.3M <span id="live-median"></span></div>
-                <p class="live-stat-note">Range reflects recent Zillow ZHVI data · live figure loads when available · see the <a href="/#market" style="color:var(--gold);">full market table</a></p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-10-07">October 7, 2026</time></p>
+                <div class="price-band">Typical single-family value: $1,093,343 · October 2026</div>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
                 <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
             </div>
         </section>
@@ -245,7 +245,7 @@
         <section class="content-section">
             <div class="container">
                 <p class="lead"><a data-moso-area="livermore" href="https://moso.com/u/manish-manoharlal-anand/homes?areas=livermore" target="_blank" rel="noopener" style="text-decoration:underline">Search Livermore homes for sale on MOSO</a>. Open a listing to ask me a question or request a tour. Some listings may be unavailable in this search.</p>
-                <p class="lead">Livermore delivers the Tri-Valley lifestyle at a meaningful discount: median single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.</p>
+                <p class="lead">Livermore delivers the Tri-Valley lifestyle at a meaningful discount: single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.</p>
                 <p class="lead">It's also a two-sided market — families upgrading within the Tri-Valley on one side, and investors chasing the area's better rental yields on the other. South Livermore near the vineyards commands the premium.</p>
                 <div class="card-grid">
                     <div class="info-card"><h3>Value</h3><p>Meaningfully more attainable than Pleasanton or San Ramon while staying inside the Tri-Valley.</p></div>
@@ -299,6 +299,13 @@
 
         <section class="content-section">
             <div class="container">
+                <h2>Buying or selling in Livermore?</h2>
+                <p class="lead">For a purchase, <a href="/services/home-buyers/">compare the monthly costs of two homes</a>, including HOA dues and special taxes. If you own a home here, <a href="/services/home-sellers/">request a pricing review and estimate your net proceeds</a> using recent sales near your property.</p>
+            </div>
+        </section>
+
+        <section class="content-section alt">
+            <div class="container">
                 <div class="section-label">INVESTOR LENS</div>
                 <h2>Livermore for Investors</h2>
                 <p class="lead">Livermore pairs Tri-Valley appreciation with gross yields that often beat San Ramon and Pleasanton — a practical middle path between cash flow and growth.</p>
@@ -314,7 +321,7 @@
                 <div class="faq-wrapper">
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>How much does a house cost in Livermore?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">Median single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure.</div>
+                        <div class="faq-content">Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>Is Livermore a good place to invest?</span><span class="faq-icon">+</span></button>
@@ -338,7 +345,11 @@
             if (!res.success || !res.data) return;
             var row = res.data.find(function(c){ return c.city === "Livermore"; });
             if (row && row.medianPrice) {
-              document.getElementById('live-median').textContent = ' · live: $' + Number(row.medianPrice).toLocaleString();
+              const published = 1093343;
+              const feedValue = Number(row.medianPrice);
+              if (Number.isFinite(feedValue) && feedValue > 0 && Math.round(feedValue) !== Math.round(published)) {
+                document.getElementById('latest-zhvi').textContent = 'Feed estimate $' + Math.round(feedValue).toLocaleString('en-US') + ' · ';
+              }
             }
           }).catch(function(){});
         })();

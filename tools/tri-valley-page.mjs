@@ -13,7 +13,7 @@ const COUNTY = {
 };
 
 // Date this page's content was last reviewed. Change it only when the copy changes.
-const UPDATED = "2026-12-03";
+const UPDATED = "2026-12-18";
 
 export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote, latestUpdate }) {
   const cities = TRI_VALLEY.map((slug) => CITIES.find((c) => c.slug === slug));
@@ -101,7 +101,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                         <span class="hub-emoji">${c.emoji}</span>
                         <h3>${esc(c.name)} Real Estate</h3>
                         <p>${esc(c.tagline)}</p>
-                        <span class="hub-band">Median SFH: ${esc(c.priceBand)}</span>
+                        <span class="hub-band">Single-family home range: ${esc(c.priceBand)}</span>
                     </a>`).join("\n                    ")}
                     ${guides.map((n) => `<a class="hub-card" href="/cities/${n.city}/${n.slug}/">
                         <h3>${esc(n.name)}</h3>
