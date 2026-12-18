@@ -538,6 +538,26 @@ test('No internal links to /index.html (duplicate of /)', indexLinks.length === 
 test('Homepage canonical matches the sitemap root URL', readFile('index.html').includes('<link rel="canonical" href="https://homeswithmanish.com/">'));
 test('Sitemap has no priority or changefreq (ignored by Google)', !/<priority>|<changefreq>/.test(readFile('sitemap.xml')));
 
+test('No noindex Terms URL in sitemap', !readFile('sitemap.xml').includes('/terms.html</loc>'));
+const marketHome = readFile('index.html');
+const marketRows = marketHome.split('<!-- snapshot rows:start -->')[1]?.split('<!-- snapshot rows:end -->')[0] || '';
+const guideCards = marketHome.split('<!-- snapshot guides:start -->')[1]?.split('<!-- snapshot guides:end -->')[0] || '';
+const cityPaths = Array.from(guideCards.matchAll(/href="(\/cities\/[^/]+\/)"/g), (m) => m[1]);
+test('Static city guides point to published pages', cityPaths.length >= 8 &&
+  cityPaths.every((href) => fs.existsSync(path.join(ROOT, href, 'index.html'))));
+test('Static home values include a dated Zillow source', (marketRows.match(/<tr>/g) || []).length >= 8 &&
+  /snapshot note:start -->Home values from Zillow ZHVI, <a [^>]+>\w+ \d{4} market report/.test(marketHome));
+test('Market table distinguishes typical value and median time', marketHome.includes('Typical SFH value (ZHVI)') &&
+  marketHome.includes('Median days on market'));
+for (const file of ['index.html', 'about-manish-anand/index.html']) {
+  const person = ldNodes(readFile(file)).find((n) => n['@type'] === 'Person');
+  test(file + ' identifies the brokerage and links Google Maps', person?.worksFor?.['@id'] === 'https://homeswithmanish.com/#brokerage' &&
+    readFile(file).includes('https://maps.google.com/maps?cid='));
+}
+for (const file of ['index.html', 'services/home-buyers/index.html', 'blog/first-time-home-buyer-san-ramon.html', 'blog/how-to-buy-a-home-in-california.html']) {
+  test(file + ' links to buyer closing costs', readFile(file).includes('href="/calculators/closing-costs/"'));
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
