@@ -601,6 +601,66 @@ for (const page of ['index.html', 'about-manish-anand/index.html']) {
     contactHtml.includes('mailto:manish.anand@loanfactory.com'));
 }
 
+// Local real estate services, contact paths and offer comparison.
+{
+  const run = require('node:vm').runInNewContext;
+  const seller = readFile('services/home-sellers/index.html');
+  const buyer = readFile('services/home-buyers/index.html');
+  for (const page of [seller,buyer]) {
+    const nodes = ldNodes(page);
+    const service = nodes.find(n => n['@type'] === 'Service');
+    const web = nodes.find(n => n['@type'] === 'WebPage');
+    test(service.serviceType + ' links page and service', web?.mainEntity?.['@id'] === service['@id'] &&
+      service.mainEntityOfPage?.['@id'] === web['@id'] && page.includes('rel="canonical" href="'+web.url+'"'));
+  }
+  for (const file of ['llms.txt','llms-full.txt']) {
+    test(file+' contains current service references',readFile(file).includes(readFile('tools/entity-facts.md').trim()));
+  }
+  test('Contact helper and comparison script are linked', indexHtml.includes('src="/js/contact-intent.js"') &&
+    seller.includes('src="/js/compare-offers.js"'));
+  function contact(key, draft='') {
+    const fields = {subject:{value:'',addEventListener(){}},message:{value:draft,setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'), {URLSearchParams,location:{hash:'#contact',search:'?request='+key},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    return fields;
+  }
+  for (const key of ['pricing','offers','compare','buy']) {
+    const selling = ['pricing','offers'].includes(key);
+    const fields = contact(key);
+    test('Contact path for '+key, (selling?seller:buyer).includes('/?request='+key+'#contact') &&
+      fields.subject.value === (selling?'Selling':'Buying') && !!fields.hint && !fields.message.value);
+  }
+  const draft = contact('pricing','Keep this message');
+  test('Preserve drafts and ignore unknown requests', draft.message.value==='Keep this message' &&
+    !draft.subject.value && !contact('unknown').hint);
+  const inputs = Array.from(seller.matchAll(/<input type="number"[^>]* value="([\d.]+)"/g), m=>({
+    defaultValue:m[1], valueAsNumber:Number(m[1]), validity:{valid:true}, set value(n){this.valueAsNumber=Number(n);}
+  }));
+  const result = {}, reset = {};
+  let update;
+  const panel = {hidden:true,querySelectorAll:()=>inputs,addEventListener:(_,f)=>{update=f;}};
+  const ids = {'offer-comparison':panel,'offer-result':result,'reset-offers':reset};
+  run(readFile('js/compare-offers.js'),{document:{getElementById:id=>ids[id]}});
+  const example = result.textContent;
+  test('Sample credits change which offer pays more',inputs.length===8 && !panel.hidden && example.includes('Offer B leaves $10,000.00 more'));
+  inputs[1].value=20000;
+  update();
+  test('Equal adjusted prices',result.textContent.includes('same amount'));
+  inputs[6].value=25.10;
+  inputs[7].value=0.20;
+  update();
+  test('Repairs and carrying costs include cents',result.textContent.includes('Offer A leaves $25.30 more'));
+  inputs[0].value=NaN;
+  update();
+  test('Empty amount clears stale estimate',result.textContent.startsWith('Enter'));
+  inputs[0].value=1;
+  update();
+  test('Warn about excess deductions',result.textContent.startsWith('Use a positive'));
+  reset.onclick();
+  test('Reset restores example',result.textContent===example);
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
