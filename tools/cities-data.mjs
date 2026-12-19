@@ -49,6 +49,9 @@ export const CITIES = [
       { q: "How is the commute from San Ramon to San Francisco?", a: "Most commuters drive ~15 minutes to Dublin/Pleasanton BART and ride ~45 minutes to downtown SF, or take express buses. Door to door, plan on roughly an hour." },
     ],
     related: [
+      { href: "/blog/choosing-a-listing-agent-san-ramon", label: "Choosing a San Ramon listing agent" },
+      { href: "/blog/san-ramon-neighborhood-market-report-november-2026", label: "Windemere and Gale Ranch sales report" },
+      { href: "/blog/san-ramon-vs-pleasanton-home-buyers", label: "San Ramon vs. Pleasanton for buyers" },
       { href: "/blog/home-insurance-wildfire-zones-tri-valley", label: "Wildfire Zones & Home Insurance in Tri-Valley" },
       { href: "/blog/property-taxes-buying-tri-valley", label: "Property Taxes When You Buy in the Tri-Valley" },
       { href: "/blog/tri-valley-east-bay-home-prices-by-city-2026", label: "Home Prices by City (2026)" },
@@ -104,6 +107,8 @@ export const CITIES = [
       { q: "How does Pleasanton compare to San Ramon?", a: "Pleasanton offers a historic downtown and established neighborhoods; San Ramon offers newer master-planned housing stock. Schools are top-tier in both. Many buyers tour both before deciding." },
     ],
     related: [
+      { href: "/blog/san-ramon-vs-pleasanton-home-buyers", label: "San Ramon vs. Pleasanton for buyers" },
+      { href: "/blog/east-bay-rental-property-analysis", label: "East Bay rental cash flow calculator" },
       { href: "/blog/home-insurance-wildfire-zones-tri-valley", label: "Wildfire Zones & Home Insurance in Tri-Valley" },
       { href: "/blog/property-taxes-buying-tri-valley", label: "Property Taxes When You Buy in the Tri-Valley" },
       { href: "/blog/tri-valley-east-bay-home-prices-by-city-2026", label: "Home Prices by City (2026)" },
@@ -212,6 +217,8 @@ export const CITIES = [
       { q: "Do Dublin homes have Mello-Roos?", a: "Many newer East Dublin communities carry community facilities district (CFD) assessments that raise the effective tax rate. I review the exact tax bill on any home a client is considering — try my property tax calculator for estimates." },
     ],
     related: [
+      { href: "/blog/selling-a-townhouse-in-dublin-ca", label: "Selling a Dublin townhouse" },
+      { href: "/blog/east-bay-rental-property-analysis", label: "East Bay rental cash flow calculator" },
       { href: "/blog/property-taxes-buying-tri-valley", label: "Property Taxes When You Buy in the Tri-Valley" },
       { href: "/blog/bart-commute-guide-dublin-pleasanton", label: "BART Commute Guide: Dublin & Pleasanton" },
       { href: "/blog/east-dublin-vs-west-dublin", label: "East Dublin vs West Dublin" },

@@ -1,6 +1,9 @@
 (function(){
   'use strict';
   const prompts = new Map([
+    ['townhouse',['Selling','Share your Dublin development, floor plan and target sale month. Leave out private documents.']],
+    ['invest',['Investing','Share a public listing link, expected monthly rent and the costs you want to check.']],
+    ['neighborhood',['Selling','Which San Ramon neighborhood and property type should I research? Include approximate square footage if known.']],
     ['pricing',['Selling','For a pricing review, share your neighborhood, home type and target sale date.']],
     ['offers',['Selling','Which offer terms would you like to compare? Leave out names, documents and private financial details.']],
     ['compare',['Buying','Paste two listing links and tell me which monthly costs you want to compare.']],

@@ -661,6 +661,68 @@ for (const page of ['index.html', 'about-manish-anand/index.html']) {
   test('Reset restores example',result.textContent===example);
 }
 
+// Keep local guides discoverable and their contact paths usable.
+{
+  const run = require('node:vm').runInNewContext;
+  const guides = [
+    ['choosing-a-listing-agent-san-ramon','san-ramon','home-sellers','pricing','Selling'],
+    ['selling-a-townhouse-in-dublin-ca','dublin','home-sellers','townhouse','Selling'],
+    ['san-ramon-vs-pleasanton-home-buyers','pleasanton','home-buyers','compare','Buying'],
+    ['east-bay-rental-property-analysis','dublin','real-estate-investors','invest','Investing'],
+    ['san-ramon-neighborhood-market-report-november-2026','san-ramon','home-sellers','neighborhood','Selling']
+  ];
+  for (const [slug,city,service,key,topic] of guides) {
+    const article = readFile('blog/'+slug+'.html');
+    const url = '/blog/'+slug;
+    const paths = ['blog/index.html','cities/'+city+'/index.html','services/'+service+'/index.html'];
+    test(slug+' has blog, city and service links',paths.every(p=>readFile(p).includes('href="'+url+'"')));
+    const post = ldNodes(article).find(n=>n['@type']==='BlogPosting');
+    test(slug+' matches headline and canonical',post?.url==='https://homeswithmanish.com'+url &&
+      article.includes('>'+post.headline+'</h1>') && readFile('llms-full.txt').includes(post.url));
+    const fields={subject:{value:'',addEventListener(){}},message:{value:'',setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'),{URLSearchParams,location:{search:'?request='+key,hash:'#contact'},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    test(slug+' has a matching inquiry prompt',article.includes('href="/?request='+key+'#contact"') &&
+      fields.subject.value===topic && !!fields.hint && !fields.message.value);
+  }
+
+  const html=readFile('blog/east-bay-rental-property-analysis.html');
+  const events={}, fields={};
+  const inputs=Array.from(html.matchAll(/<input id="(r-[a-z]+)"[^>]*value="([\d.]+)"/g),m=>
+    fields[m[1]]={valueAsNumber:Number(m[2]),defaultValue:m[2],validity:{valid:true},set value(n){this.valueAsNumber=Number(n);}});
+  const panel={hidden:true,querySelectorAll:()=>inputs,addEventListener:(key,fn)=>{events[key]=fn;}};
+  const result=fields['rental-result']={};
+  fields['rental-analysis']=fields['rental-reset']=panel;
+  run(readFile('js/rental-analysis.js'),{document:{getElementById:id=>fields[id]}});
+  const initial=result.textContent;
+  test('Rental example matches visible math',!panel.hidden && inputs.length===9 &&
+    initial.includes('-$400.00') && initial.includes('$26,400.00') && initial.includes('3.30%'));
+  fields['r-vacancy'].value=10;
+  events.input();
+  test('Vacancy stress case',result.textContent.includes('-$600.00'));
+  fields['r-debt'].value=0;
+  events.input();
+  test('Debt only changes cash flow',result.textContent.includes('$1,800.00') && result.textContent.includes('3.00%'));
+  fields['r-price'].validity.valid=false;
+  events.input();
+  test('Invalid inputs clear returns',!result.textContent.includes('Cap rate'));
+  fields['r-price'].validity.valid=true;
+  events.click();
+  test('Rental reset restores assumptions',result.textContent===initial);
+  const sent=[];
+  run(readFile('js/analytics.js'),{gtag:(...args)=>sent.push(args),location:{pathname:'/blog/example'},
+    document:{addEventListener:(key,fn)=>{events[key]=fn;}}});
+  const edit={target:{value:'54321',closest:()=>true}};
+  events.input(edit);
+  events.input(edit);
+  test('Rental usage is counted once without amounts',sent.length===1 && sent[0][1]==='calculator_use' &&
+    !JSON.stringify(sent).includes('54321'));
+  const link={hasAttribute:n=>n==='data-guide-contact',getAttribute:n=>n==='data-guide-contact'?'invest':''};
+  events.click({target:{closest:()=>link}});
+  test('An inquiry click is separate from a submitted lead',sent.length===2 && sent[1][1]==='guide_contact_click');
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
