@@ -194,3 +194,37 @@ test('local HTTP redirect integration: accepted receipt, retry, rejection and re
     await destination.close();
   }
 });
+
+test('staging build excludes production identifiers and restricts access to synthetic fixtures',()=>{
+  const source=fs.readFileSync(path.join(root,'Google_Sheets_Backend.js'),'utf8');
+  const stage=require('../tools/build-lead-staging.cjs').buildSource(source);
+  const prodId=source.match(/const SHEET_ID = '([^']+)'/)[1];
+  assert.equal(stage.includes(prodId),false);
+  assert.doesNotMatch(stage,/MailApp|GmailApp|UrlFetchApp|handleMarketDomPost|NOTIFICATION_EMAIL|isValidApiKey\(/);
+  const props={QA_TOKEN:'test-only-token',QA_SHEET_ID:'fake-id',QA_MARKER:'qa-only-marker'};
+  let opens=0, accepted=0, marker='wrong';
+  const ctx=vm.createContext({
+    PropertiesService:{getScriptProperties:()=>({getProperty:key=>props[key]||null})},
+    SpreadsheetApp:{openById:()=>{opens++;return {
+      getName:()=> 'HWM QA - synthetic leads only',
+      getSheetByName:name=>name==='__HWM_QA_ONLY'?{getRange:()=>({getValue:()=>marker})}:null
+    }}},
+    ContentService:{MimeType:{JSON:'json'},createTextOutput:value=>({setMimeType:()=>JSON.parse(value)})}
+  });
+  vm.runInContext(stage,ctx);
+  ctx.receiveQaLead=e=>{accepted++;assert.equal(JSON.parse(e.postData.contents).qaToken,undefined);return {success:true}};
+  const fixture={...payload({firstName:'QA',email:'qa1@example.test'}),qaToken:props.QA_TOKEN};
+  const submit=d=>ctx.doPost({postData:{contents:JSON.stringify(d)}});
+  assert.equal(ctx.doGet().success,false);
+  for(const data of [
+    {...fixture,qaToken:'wrong'}, {...fixture,email:'not-a-test@example.com'},
+    {...fixture,phone:'123'}, {...fixture,action:'marketdom'}, {...fixture,protocol:'old'}
+  ]) assert.equal(submit(data).success,false);
+  assert.equal(opens,0);
+  assert.equal(submit(fixture).success,false);
+  assert.equal(opens,1);
+  assert.equal(accepted,0);
+  marker=props.QA_MARKER;
+  assert.equal(submit(fixture).success,true);
+  assert.equal(accepted,1);
+});
