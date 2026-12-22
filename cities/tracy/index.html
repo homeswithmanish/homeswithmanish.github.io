@@ -235,7 +235,7 @@
                 <div class="section-label" style="color:var(--gold);">🌾 CITY GUIDE</div>
                 <h1>Living in Tracy, California</h1>
                 <p class="tagline">The East Bay corridor's most attainable homes</p>
-                <div class="price-band">Typical single-family value: $665,966 · October 2026</div>
+                <div class="price-band">Typical single-family value: $657,903 · November 2026</div>
                 <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
                 <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
                 <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
@@ -309,7 +309,7 @@
                 <h2>Tracy for Investors</h2>
                 <p class="lead">Tracy is my highest-yield market: gross yields typically lead all 8 cities, tenant demand is steady, and entry prices allow diversification across multiple doors.</p>
                 <p class="lead">Run the numbers yourself: <a href="/calculators/affordability/">affordability</a>, <a href="/calculators/buy-vs-rent/">buy vs rent</a>, and <a href="/calculators/property-tax/">property tax</a> calculators — or ask me for a full analysis on any property.</p>
-                <p class="lead"><strong>Related reading:</strong> <a href="/blog/tri-valley-market-update-october-2026">Latest: October 2026 market update</a> · <a href="/blog/mountain-house-schools-guide">Mountain House Schools Guide for Home Buyers</a> · <a href="/blog/tri-valley-east-bay-home-prices-by-city-2026">Home Prices by City (2026)</a> · <a href="/blog/ace-train-commute-tracy-livermore-silicon-valley">ACE Train Commute Guide: Tracy to Silicon Valley</a> · <a href="/blog/mello-roos-mountain-house-tracy-hills">Mello-Roos in Mountain House and Tracy Hills</a> · <a href="/blog/first-time-home-buyer-san-ramon">First-Time Buyer Guide (Tri-Valley)</a> · <a href="/blog/how-to-buy-a-home-in-california">How to Buy a Home in California</a></p>
+                <p class="lead"><strong>Related reading:</strong> <a href="/blog/tri-valley-market-update-november-2026">Latest: November 2026 market update</a> · <a href="/blog/mountain-house-schools-guide">Mountain House Schools Guide for Home Buyers</a> · <a href="/blog/tri-valley-east-bay-home-prices-by-city-2026">Home Prices by City (2026)</a> · <a href="/blog/ace-train-commute-tracy-livermore-silicon-valley">ACE Train Commute Guide: Tracy to Silicon Valley</a> · <a href="/blog/mello-roos-mountain-house-tracy-hills">Mello-Roos in Mountain House and Tracy Hills</a> · <a href="/blog/first-time-home-buyer-san-ramon">First-Time Buyer Guide (Tri-Valley)</a> · <a href="/blog/how-to-buy-a-home-in-california">How to Buy a Home in California</a></p>
             </div>
         </section>
 
@@ -344,7 +344,7 @@
             if (!res.success || !res.data) return;
             var row = res.data.find(function(c){ return c.city === "Tracy"; });
             if (row && row.medianPrice) {
-              const published = 665966;
+              const published = 657903;
               const feedValue = Number(row.medianPrice);
               if (Number.isFinite(feedValue) && feedValue > 0 && Math.round(feedValue) !== Math.round(published)) {
                 document.getElementById('latest-zhvi').textContent = 'Feed estimate $' + Math.round(feedValue).toLocaleString('en-US') + ' · ';
