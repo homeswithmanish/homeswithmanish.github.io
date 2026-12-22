@@ -90,3 +90,107 @@ test('open house uses the same acknowledgement and requires email for delivery',
  assert.match(html,/name="email" placeholder="Email" required/);
  assert.doesNotMatch(html,/mode:'no-cors'/);
 });
+
+/* Local transport integration. This exercises the real lead client, the production
+ * handler under isolated Google-service mocks, and an Apps Script-like redirect.
+ * Node fetch does not enforce browser CORS: the actual deployed web app still
+ * requires a browser-based staging smoke test before release. No real Google
+ * account, endpoint, mail transport or spreadsheet is accessed by this test. */
+const http = require('node:http');
+async function localServer(handler) {
+  const server = http.createServer(handler);
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  return {
+    url: 'http://127.0.0.1:' + server.address().port,
+    close: () => new Promise((resolve, reject) => {
+      server.close(err => err ? reject(err) : resolve());
+      server.closeAllConnections();
+    })
+  };
+}
+test('local HTTP redirect integration: accepted receipt, retry, rejection and response failure', async () => {
+  const b = mockBackend();
+  const receipts = new Map();
+  let responseMode = 'valid';
+  let submissions = 0;
+  let redirects = 0;
+  const destination = await localServer((req, res) => {
+    redirects++;
+    const token = new URL(req.url, 'http://localhost').searchParams.get('receipt');
+    const entry = receipts.get(token);
+    if (req.method !== 'GET' || !entry) {
+      res.writeHead(404).end();
+      return;
+    }
+    receipts.delete(token);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    if (entry.mode === 'unavailable') {
+      res.writeHead(503).end('Temporarily unavailable');
+      return;
+    }
+    res.setHeader('Content-Type', 'application/json');
+    if (entry.mode === 'invalid-json') {
+      res.end('<html>Sign-in required</html>');
+      return;
+    }
+    res.end(JSON.stringify(entry.mode === 'wrong-id' ?
+      { ...entry.result, requestId: id2 } : entry.result));
+  });
+  let gateway;
+  try {
+    gateway = await localServer(async (req, res) => {
+      if (req.method !== 'POST' || !req.headers['content-type']?.startsWith('text/plain')) {
+        res.writeHead(405).end();
+        return;
+      }
+      try {
+        let input = '';
+        for await (const chunk of req) input += chunk;
+        const fields = JSON.parse(input);
+        if (!/^[^@]+@example\.test$/.test(fields.email || '')) {
+          res.writeHead(400).end();
+          return;
+        }
+        const result = b.post(fields);
+        const token = String(++submissions);
+        receipts.set(token, { result, mode: responseMode });
+        res.writeHead(302, {
+          Location: destination.url + '/receipt?receipt=' + token,
+          'Access-Control-Allow-Origin': '*'
+        }).end();
+      } catch {
+        res.writeHead(400).end();
+      }
+    });
+    const valid = payload({firstName:'QA',email:'transport@example.test',interest:'Buying'});
+    assert.equal((await lead.submit(gateway.url, valid)).requestId, id);
+    assert.equal(b.rows.length, 2);
+    assert.equal(b.rows[1][11], id);
+    assert.equal(b.rows[1][14], 'true_monthly_cost');
+    assert.equal(b.notices(), 1);
+    // A response failure can occur after persistence. Retrying the same UUID
+    // must not append a second row or trigger another notification.
+    for (const mode of ['wrong-id','invalid-json','unavailable']) {
+      responseMode = mode;
+      await assert.rejects(lead.submit(gateway.url, valid));
+      assert.equal(b.rows.length, 2);
+      assert.equal(b.notices(), 1);
+    }
+    responseMode = 'valid';
+    assert.equal((await lead.submit(gateway.url, valid)).requestId, id);
+    assert.equal(b.rows.length, 2);
+    assert.equal(b.notices(), 1);
+    await assert.rejects(lead.submit(gateway.url,
+      payload({firstName:'QA',email:'bot@example.test',companyWebsite:'bot'},'hero',id2)));
+    assert.equal(b.rows.length, 2);
+    assert.equal(b.notices(), 1);
+    assert.equal(submissions, 6);
+    assert.equal(redirects, 6);
+  } finally {
+    if (gateway) await gateway.close();
+    await destination.close();
+  }
+});
