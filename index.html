@@ -12,6 +12,7 @@
       gtag('config', 'G-CK983XLXCC');
     </script>
 <script src="/js/analytics.js" defer></script>
+    <script src="/js/lead-capture.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Manish Anand is a San Ramon realtor (CA DRE #02247006) helping buyers, sellers and investors in Dublin, Pleasanton, Danville and the Tri-Valley.">
     <meta name="keywords" content="real estate agent, East Bay homes, San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, Mountain House, investment properties, first-time buyers">
@@ -246,7 +247,7 @@
                                     <input type="email" name="email" placeholder="Email" required aria-label="Email">
                                 </div>
                                 <div class="form-group">
-                                    <input type="tel" name="phone" placeholder="Phone" required aria-label="Phone">
+                                    <input type="tel" name="phone" placeholder="Phone (optional)" aria-label="Phone (optional)">
                                 </div>
                             </div>
 
@@ -277,11 +278,13 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-primary">Get My Free Report</button>
+                            <div class="form-group"><label for="heroTimeline">When are you planning to move? (optional)</label><select id="heroTimeline" name="timeline"><option value="">Not sure yet</option><option value="0-30 days">Within 30 days</option><option value="1-3 months">1–3 months</option><option value="3-6 months">3–6 months</option><option value="6+ months">6+ months</option></select></div>
+<div hidden aria-hidden="true"><label>Leave this field empty<input name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label></div><p style="font-size:.82rem;line-height:1.45">By submitting, you are requesting a personal response from Manish about real estate. Phone is optional. This is not a marketing subscription. <a href="/privacy.html">Privacy policy</a></p>
+<button type="submit" class="btn btn-primary">Get My Free Report</button>
                             <div class="form-success">
                               <div class="check-circle">✓</div>
                               <h3>You're All Set!</h3>
-                              <p>Your personalized market report is on its way. I'll be in touch soon.</p>
+                              <p>Your request has been received. I'll follow up personally about your market report.</p>
                             </div>
                         </form>
                     </div>
@@ -1271,8 +1274,10 @@
           <div class="container">
             <h3>Get Monthly Market Insights</h3>
             <p>Get my free monthly market report with data, trends, and opportunities delivered to your inbox.</p>
-            <form class="newsletter-form" id="newsletter-form">
-              <input type="email" name="email" placeholder="Enter your email" required aria-label="Email for newsletter">
+            <form class="newsletter-form" id="newsletter-form" style="flex-wrap:wrap">
+              <input type="email" name="email" placeholder="Enter your email" required aria-label="Email for newsletter" style="min-width:0">
+              <div hidden aria-hidden="true"><label>Leave this field empty<input name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
+              <label style="order:2;flex:1 0 100%;font-size:.82rem;line-height:1.45;text-align:left"><input type="checkbox" name="newsletterConsent" value="newsletter-v1" required style="width:auto;min-width:0;padding:0;margin-right:.35rem;vertical-align:middle"> I agree to receive market emails from Homes With Manish and can unsubscribe at any time. <a href="/privacy.html">Privacy policy</a></label>
               <button type="submit" class="btn btn-navy">Subscribe Free</button>
             </form>
           </div>
@@ -1383,7 +1388,10 @@
                             </div>
                             <input type="hidden" id="guideRequested" name="guideRequested" value="">
 
-                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <div class="form-group"><label for="contactTimeline">When are you planning to move? (optional)</label><select id="contactTimeline" name="timeline"><option value="">Not sure yet</option><option value="0-30 days">Within 30 days</option><option value="1-3 months">1–3 months</option><option value="3-6 months">3–6 months</option><option value="6+ months">6+ months</option></select></div>
+<div hidden aria-hidden="true"><label>Leave this field empty<input name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label></div><p style="font-size:.82rem;line-height:1.45">By submitting, you are requesting a personal response from Manish about real estate. Phone is optional. This is not a marketing subscription. <a href="/privacy.html">Privacy policy</a></p>
+<p style="font-size:.82rem">Please do not include financial records, Social Security numbers or other sensitive information.</p>
+<button type="submit" class="btn btn-primary">Send Message</button>
 
                             <div class="form-success">
                                 <div class="check-circle">✓</div>
@@ -1901,6 +1909,27 @@
 
       // --- Form Submission ---
 
+      var requestState = new WeakMap();
+      function submitVerified(form, values, source) {
+        if (!window.HWMLeadCapture || !window.crypto || !window.crypto.randomUUID) {
+          return Promise.reject(new Error('Receipt unavailable'));
+        }
+        var signature = JSON.stringify(values);
+        var previous = requestState.get(form);
+        var id = previous && previous.signature === signature ? previous.id : crypto.randomUUID();
+        requestState.set(form, {signature: signature, id: id});
+        var data = HWMLeadCapture.payload(values, source, location.search, id);
+        if (typeof gtag === 'function') gtag('event', 'lead_submit_attempt', {form_source: source});
+        return HWMLeadCapture.submit(SCRIPT_URL, data).then(function(result) {
+          requestState.delete(form);
+          if (typeof gtag === 'function') gtag('event', source === 'newsletter' ? 'newsletter_signup' : 'generate_lead', {form_source: source});
+          return result;
+        }).catch(function(error) {
+          if (typeof gtag === 'function') gtag('event', 'lead_submit_unconfirmed', {form_source: source});
+          throw error;
+        });
+      }
+
       function handleForm(formId, source) {
         var form = document.getElementById(formId);
         if (!form) return;
@@ -1938,15 +1967,7 @@
 
           var data = {};
           new FormData(form).forEach(function(val, key) { data[key] = val; });
-          data.source = source;
-
-          fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          }).then(function() {
-            if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lead_capture', event_label: source });
+          submitVerified(form, data, source).then(function() {
             var success = form.querySelector('.form-success');
             if (success) {
               form.querySelectorAll('.form-group, .form-row, button[type="submit"]').forEach(function(el) { el.style.display = 'none'; });
@@ -1962,7 +1983,7 @@
             }
           }).catch(function(err) {
             console.error(err);
-            showToast('Something went wrong. Please try again.', 'error');
+            showToast('I could not confirm receipt. Your entries are still here. Please email manish@homeswithmanish.com or retry.', 'error');
           }).finally(function() {
             btn.innerHTML = btnText;
             btn.disabled = false;
@@ -2016,17 +2037,13 @@
           var txt = btn.innerHTML;
           btn.innerHTML = '<span class="spinner"></span>';
           btn.disabled = true;
-          fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, source: 'newsletter', interest: 'Newsletter' })
-          }).then(function() {
-            showToast('Subscribed! Check your inbox for a welcome email.', 'success');
-            if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'newsletter', event_label: 'newsletter_signup' });
+          var values = {interest: 'Newsletter'};
+          new FormData(nlForm).forEach(function(val, key) { values[key] = val; });
+          submitVerified(nlForm, values, 'newsletter').then(function() {
+            showToast('Your subscription request was received.', 'success');
             nlForm.reset();
           }).catch(function() {
-            showToast('Could not subscribe. Please try again.', 'error');
+            showToast('Could not confirm the subscription. Please email manish@homeswithmanish.com or retry.', 'error');
           }).finally(function() {
             btn.innerHTML = txt;
             btn.disabled = false;

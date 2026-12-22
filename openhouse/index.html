@@ -82,14 +82,14 @@
 
   <div class="oh-card" id="ohLeadCard">
     <h2>Want this home's details sent to you?</h2>
-    <p class="sub">Price, photos, disclosures &amp; financing options — straight to your phone.</p>
+    <p class="sub">Price, photos, disclosures &amp; financing options — sent to your email.</p>
     <form id="ohLeadForm" novalidate>
       <div class="oh-field"><input type="text" name="firstName" placeholder="Your name" required aria-label="Your name"></div>
-      <div class="oh-field"><input type="tel" name="phone" placeholder="Mobile number" required aria-label="Mobile number"></div>
-      <div class="oh-field"><input type="email" name="email" placeholder="Email (optional)" aria-label="Email"></div>
-      <button type="submit" class="oh-btn primary wide" style="width:100%">Send me the details</button>
+      <div class="oh-field"><input type="tel" name="phone" placeholder="Phone (optional)" aria-label="Phone (optional)"></div>
+      <div class="oh-field"><input type="email" name="email" placeholder="Email" required aria-label="Email"></div>
+      <div hidden aria-hidden="true"><label>Leave empty<input type="text" name="companyWebsite" tabindex="-1" autocomplete="off"></label></div><p class="oh-fine">By submitting, you are requesting a personal response from Manish regarding this property. This is not a marketing subscription. <a href="/privacy.html">Privacy policy</a></p><button type="submit" class="oh-btn primary wide" style="width:100%">Send me the details</button>
     </form>
-    <div class="oh-form-success" id="ohLeadSuccess">✓ Got it — Manish will text you this home's details shortly.</div>
+    <div class="oh-form-success" id="ohLeadSuccess">✓ Your request was received. Manish will follow up about this home's details.</div>
   </div>
 
   <div class="oh-card oh-agent">
@@ -108,6 +108,7 @@
   </p>
 </div></main>
 
+<script src="/js/lead-capture.js"></script>
 <script>
 (function(){
   var SCRIPT_URL='https://script.google.com/macros/s/AKfycby67NfkUwnxnZLnLmp5O0X278VRwPsgYHJOZrEA20SIEBEv1U8M-urD-1gOiG5yE6oebg/exec';
@@ -115,12 +116,10 @@
 
   // ---- capture UTM / sign source so scans are attributable ----
   var qs=new URLSearchParams(location.search);
-  var utm={
-    utm_source:qs.get('utm_source')||'',
-    utm_medium:qs.get('utm_medium')||'',
-    utm_campaign:qs.get('utm_campaign')||'',
-    sign:qs.get('sign')||qs.get('size')||''   // e.g. ?sign=18x24 to compare A-frame sizes
-  };
+  var utm=window.HWMLeadCapture ? HWMLeadCapture.attribution(location.search) : {};
+  var sign=qs.get('sign')||qs.get('size')||'';
+  utm.sign=['18x24','24x36'].indexOf(sign)>=0?sign:'';
+  var lastSubmission=null;
 
   function $(id){return document.getElementById(id);}
   function unskel(el){el.classList.remove('oh-skel');}
@@ -196,24 +195,30 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.firstName.value.trim(), phone=form.phone.value.trim(), email=form.email.value.trim();
-    if(!name||!phone){ form.firstName.style.borderColor=name?'':'var(--red,#d33)'; form.phone.style.borderColor=phone?'':'var(--red,#d33)'; return; }
+    if(!name||!email||!form.email.checkValidity()){ form.firstName.style.borderColor=name?'':'var(--red,#d33)'; form.email.reportValidity(); return; }
+    if(!window.HWMLeadCapture||!window.crypto||!crypto.randomUUID){alert('Please email manish@homeswithmanish.com to request the details.');return;}
     var btn=form.querySelector('button[type="submit"]'); var label=btn.innerHTML;
     btn.innerHTML='<span class="spinner"></span>'; btn.disabled=true;
 
     var payload={
       firstName:name, phone:phone, email:email,
-      source:'openhouse',
+      companyWebsite:form.companyWebsite.value,
       interest:CURRENT.active?('Open House: '+CURRENT.address):'Open House (no active listing)',
-      message:'Requested details from A-frame QR. utm_source='+utm.utm_source+' utm_medium='+utm.utm_medium+' sign='+utm.sign
+      message:'Requested property details. QR sign: '+utm.sign
     };
-
-    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    var signature=JSON.stringify(payload);
+    var id=lastSubmission&&lastSubmission.signature===signature?lastSubmission.id:crypto.randomUUID();
+    lastSubmission={signature:signature,id:id};
+    var data=HWMLeadCapture.payload(payload,'openhouse',location.search,id);
+    if(typeof gtag==='function')gtag('event','lead_submit_attempt',{form_source:'openhouse'});
+    HWMLeadCapture.submit(SCRIPT_URL,data)
       .then(function(){
+        lastSubmission=null;
         form.style.display='none';
         $('ohLeadSuccess').style.display='block';
-        if(typeof gtag==='function') gtag('event','generate_lead',{event_category:'lead_capture',event_label:'openhouse',utm_source:utm.utm_source,sign:utm.sign});
+        if(typeof gtag==='function') gtag('event','generate_lead',{form_source:'openhouse'});
       })
-      .catch(function(){ alert('Something went wrong — please call or text Manish at (408) 707-5324.'); })
+      .catch(function(){ if(typeof gtag==='function')gtag('event','lead_submit_unconfirmed',{form_source:'openhouse'}); alert('Could not confirm receipt. Your entries are unchanged. Please email manish@homeswithmanish.com or retry.'); })
       .finally(function(){ btn.innerHTML=label; btn.disabled=false; });
   });
 

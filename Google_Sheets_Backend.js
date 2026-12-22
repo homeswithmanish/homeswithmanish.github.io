@@ -43,8 +43,8 @@ const SHEET_NAME = 'Leads';
 const NOTIFICATION_EMAIL = 'homeswithmanish@gmail.com';
 
 // Rate limiting configuration
-const RATE_LIMIT_WINDOW = 86400; // 24 hours in seconds
-const RATE_LIMIT_MAX_SUBMISSIONS = 5; // Maximum submissions per email in 24 hours
+const RATE_LIMIT_WINDOW = 21600; // CacheService supports a maximum of six hours
+const RATE_LIMIT_MAX_SUBMISSIONS = 5; // Maximum submissions per email in six-hour cache window
 
 // Cache key prefix for rate limiting
 const CACHE_PREFIX = 'lead_submission_';
@@ -71,110 +71,115 @@ const CACHE_PREFIX = 'lead_submission_';
  * @param {Object} e - The event object containing POST data
  * @returns {Object} JSON response with success status and message
  */
-function doPost(e) {
-  try {
-    // Set CORS headers
-    const headers = {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-      'Content-Type': 'application/json'
-    };
+function leadResponse(success, id, message) {
+  return ContentService.createTextOutput(JSON.stringify({
+    success: success, requestId: id || '', message: message
+  })).setMimeType(ContentService.MimeType.JSON);
+}
 
-    // Parse the JSON body
-    let requestData = {};
-    try {
-      requestData = JSON.parse(e.postData.contents);
-    } catch (error) {
-      return ContentService.createTextOutput(JSON.stringify({
-        success: false,
-        message: 'Invalid JSON format'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    if (requestData.action === 'marketdom') {
-      return handleMarketDomPost(requestData);
-    }
-
-    // Sanitize inputs
-    const firstName = sanitizeInput(requestData.firstName);
-    const lastName = sanitizeInput(requestData.lastName);
-    const email = sanitizeInput(requestData.email);
-    const phone = sanitizeInput(requestData.phone);
-    const city = sanitizeInput(requestData.city);
-    const interest = sanitizeInput(requestData.interest);
-    const source = sanitizeInput(requestData.source);
-    const message = sanitizeInput(requestData.message);
-    const guideRequested = sanitizeInput(requestData.guideRequested);
-
-    // Validate required fields
-    if (!firstName || !email) {
-      return ContentService.createTextOutput(JSON.stringify({
-        success: false,
-        message: 'First name and email are required'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // Validate email format
-    if (!validateEmail(email)) {
-      return ContentService.createTextOutput(JSON.stringify({
-        success: false,
-        message: 'Invalid email format'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // Check rate limit
-    const rateLimitStatus = rateLimitCheck(email);
-    if (rateLimitStatus.limited) {
-      return ContentService.createTextOutput(JSON.stringify({
-        success: false,
-        message: 'Too many submissions from this email. Please try again later.'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // Add lead to Google Sheet
-    const timestamp = new Date().toISOString();
-    const leadData = [
-      timestamp,
-      firstName,
-      lastName,
-      email,
-      phone,
-      city,
-      interest,
-      source,
-      message,
-      'New', // Status
-      ''     // Notes
-    ];
-
-    appendLeadToSheet(leadData);
-
-    // If source is newsletter, also add to Newsletter subscribers sheet
-    if (source === 'newsletter') {
-      addNewsletterSubscriber(email, firstName, lastName);
-    }
-
-    // Send notification email to admin
-    sendNotificationEmail(firstName, lastName, email, phone, city, interest, message, guideRequested);
-
-    // If a guide was requested, send the auto-response with guide link
-    if (guideRequested) {
-      sendGuideEmail(firstName, email, guideRequested);
-    }
-
-    // Return success response
-    return ContentService.createTextOutput(JSON.stringify({
-      success: true,
-      message: 'Thank you! Your information has been received. We will contact you shortly.'
-    })).setMimeType(ContentService.MimeType.JSON);
-
-  } catch (error) {
-    Logger.log('Error in doPost: ' + error.toString());
-    return ContentService.createTextOutput(JSON.stringify({
-      success: false,
-      message: 'An error occurred processing your request'
-    })).setMimeType(ContentService.MimeType.JSON);
+const LEAD_CAMPAIGNS = {
+  utm_source: ['google','google_business','instagram','facebook','youtube','linkedin','email','direct','openhouse','qr'],
+  utm_medium: ['organic','social','email','referral','video','qr'],
+  utm_campaign: ['true_monthly_cost','seller_checklist','buyer_checklist','investment_review','market_report','relocation_guide','open_house']
+};
+const LEAD_METADATA_HEADERS = ['Request ID','Campaign Source','Campaign Medium','Campaign','Timeline','Consent Version'];
+function allowedLeadTag(data, key) {
+  const val = sanitizeInput(data[key]).toLowerCase();
+  return LEAD_CAMPAIGNS[key].indexOf(val) === -1 ? '' : val;
+}
+function sheetText(value) {
+  const text = String(value == null ? '' : value);
+  return /^[=+\-@\t\r\n]/.test(text) ? "'" + text : text;
+}
+// Append-only schema extension. Never overwrite existing columns or data.
+function ensureLeadMetadata(sheet) {
+  const start = 12;
+  const finalColumn = start + LEAD_METADATA_HEADERS.length - 1;
+  if (sheet.getMaxColumns() < finalColumn) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), finalColumn - sheet.getMaxColumns());
   }
+  const actual = sheet.getRange(1, start, 1, LEAD_METADATA_HEADERS.length).getValues()[0];
+  for (let k = 0; k < actual.length; k++) {
+    if (actual[k] === LEAD_METADATA_HEADERS[k]) continue;
+    if (actual[k] !== '') throw new Error('Lead metadata header conflict');
+    if (sheet.getLastRow() > 1 &&
+        sheet.getRange(2, start + k, sheet.getLastRow() - 1, 1).getValues().some(row => row[0] !== '')) {
+      throw new Error('Lead metadata column occupied');
+    }
+  }
+  sheet.getRange(1, start, 1, LEAD_METADATA_HEADERS.length).setValues([LEAD_METADATA_HEADERS]);
+}
+function doPost(e) {
+  let requestData;
+  try {
+    requestData = JSON.parse(e.postData.contents);
+    if (!requestData || typeof requestData !== 'object' || Array.isArray(requestData)) throw new Error('Invalid payload');
+  } catch (error) {
+    return leadResponse(false, '', 'Invalid request');
+  }
+  if (requestData.action === 'marketdom') return handleMarketDomPost(requestData);
+  const modern = requestData.protocol === 'hwm-lead-v2';
+  const id = modern ? sanitizeInput(requestData.requestId) : '';
+  const source = sanitizeInput(requestData.source);
+  const email = sanitizeInput(requestData.email).toLowerCase();
+  let firstName = sanitizeInput(requestData.firstName);
+  let lastName = sanitizeInput(requestData.lastName);
+  if (!firstName && requestData.fullName) {
+    const parts = sanitizeInput(requestData.fullName).split(/\s+/);
+    firstName = parts.shift() || '';
+    lastName = parts.join(' ');
+  }
+  const phone = sanitizeInput(requestData.phone);
+  const city = sanitizeInput(requestData.city);
+  const interest = sanitizeInput(requestData.interest || requestData.subject);
+  const message = sanitizeInput(requestData.message);
+  const requestedGuide = sanitizeInput(requestData.guideRequested);
+  const guideRequested = Object.prototype.hasOwnProperty.call(GUIDE_MAP, requestedGuide) ? requestedGuide : '';
+  const requestedTimeline = sanitizeInput(requestData.timeline);
+  const timeline = ['0-30 days','1-3 months','3-6 months','6+ months'].indexOf(requestedTimeline) >= 0 ? requestedTimeline : '';
+  const newsletter = source === 'newsletter';
+  if (modern && (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) ||
+      ['hero','contact','newsletter','openhouse'].indexOf(source) === -1 || sanitizeInput(requestData.companyWebsite))) {
+    return leadResponse(false, id, 'Invalid request');
+  }
+  if (!email || !validateEmail(email) || (!newsletter && !firstName)) return leadResponse(false, id, 'Name or email missing or invalid');
+  if (newsletter && requestData.newsletterConsent !== 'newsletter-v1') return leadResponse(false, id, 'Newsletter consent is required');
+  const tags = ['utm_source','utm_medium','utm_campaign'].map(key => allowedLeadTag(requestData, key));
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return leadResponse(false, id, 'Please try again shortly');
+  try {
+    const sheet = getSheet();
+    if (modern) {
+      ensureLeadMetadata(sheet);
+      if (sheet.getLastRow() > 1) {
+        const found = sheet.getRange(2, 12, sheet.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
+        if (found) {
+          const originalEmail = String(sheet.getRange(found.getRow(), 4).getValue()).toLowerCase();
+          return leadResponse(originalEmail === email, id, originalEmail === email ? 'Already received' : 'Invalid request');
+        }
+      }
+    }
+    if (rateLimitCheck(email).limited) return leadResponse(false, id, 'Please contact Manish directly');
+    if (newsletter && !addNewsletterSubscriber(email, firstName, lastName)) {
+      return leadResponse(false, id, 'Subscription could not be confirmed');
+    }
+    const row = [
+      new Date().toISOString(), firstName, lastName, email, phone, city, interest, source, message, 'New', ''
+    ];
+    if (modern) row.push(id, tags[0], tags[1], tags[2], timeline, newsletter ? 'newsletter-v1' : 'request-only-v1');
+    sheet.appendRow(row.map(sheetText));
+    SpreadsheetApp.flush();
+  } catch (error) {
+    Logger.log('Lead capture failed: ' + error.toString());
+    return leadResponse(false, id, 'Could not confirm receipt');
+  } finally {
+    lock.releaseLock();
+  }
+  // Storage is authoritative; notification delivery is best effort. No automatic nurture.
+  const context = [source, timeline, tags.filter(Boolean).join(' / ')].filter(Boolean).join(' | ');
+  sendNotificationEmail(firstName || 'Newsletter subscriber', lastName, email, phone, city, interest, [message, context].filter(Boolean).join('\n'), guideRequested);
+  if (guideRequested && !newsletter) sendGuideEmail(firstName, email, guideRequested);
+  return leadResponse(true, id, 'Received');
 }
 
 /**
@@ -788,7 +793,7 @@ function rateLimitCheck(email) {
   // Check if limit exceeded
   const limited = count > RATE_LIMIT_MAX_SUBMISSIONS;
 
-  // Update cache with new count (expires after 24 hours)
+  // Update cache with new count (expires after up to six hours)
   cache.put(cacheKey, String(count), RATE_LIMIT_WINDOW);
 
   return {
@@ -935,7 +940,7 @@ function updateLeadRow(rowNumber, columnNumber, value) {
 function sendNotificationEmail(firstName, lastName, email, phone, city, interest, message, guideRequested) {
   try {
     const guideTag = guideRequested ? ' [Guide Request]' : '';
-    const subject = 'New Lead Submission: ' + firstName + ' ' + lastName + guideTag;
+    const subject = ('New Lead Submission: ' + firstName + ' ' + lastName + guideTag).replace(/[\r\n]/g, ' ');
 
     const htmlBody = `
       <html>
@@ -946,11 +951,11 @@ function sendNotificationEmail(firstName, lastName, email, phone, city, interest
             </h2>
 
             <div style="margin: 20px 0;">
-              <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-              <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-              <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-              <p><strong>City:</strong> ${city || 'Not provided'}</p>
-              <p><strong>Interest:</strong> ${interest || 'Not specified'}</p>
+              <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+              <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+              <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
+              <p><strong>City:</strong> ${escapeHtml(city || 'Not provided')}</p>
+              <p><strong>Interest:</strong> ${escapeHtml(interest || 'Not specified')}</p>
               ${guideRequested ? `<p><strong>Guide Requested:</strong> <span style="color: #C9A96E; font-weight: bold;">${escapeHtml(guideRequested)}</span></p>` : ''}
             </div>
 
@@ -963,7 +968,7 @@ function sendNotificationEmail(firstName, lastName, email, phone, city, interest
 
             ${guideRequested ? `
               <div style="background-color: #e8f4e8; padding: 12px; border-radius: 3px; margin: 20px 0; border-left: 4px solid #27ae60;">
-                <p style="margin: 0; font-size: 13px; color: #27ae60;"><strong>Auto-response sent:</strong> The "${escapeHtml(guideRequested)}" guide link was emailed to the lead automatically.</p>
+                <p style="margin: 0; font-size: 13px; color: #27ae60;"><strong>Guide requested:</strong> The guide email will be attempted; verify delivery if needed.</p>
               </div>
             ` : ''}
 
@@ -1281,19 +1286,18 @@ function addNewsletterSubscriber(email, firstName, lastName) {
 
     // Check for duplicate email
     if (sheet.getLastRow() > 1) {
-      const emails = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues().flat();
-      if (emails.some(e => e.toString().toLowerCase() === email.toLowerCase())) {
-        Logger.log('Newsletter subscriber already exists: ' + email);
-        return;
-      }
+      const subscribers = sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).getValues();
+      const existing = subscribers.find(row => String(row[0]).toLowerCase() === email.toLowerCase());
+      if (existing) return existing[4] === 'Active';
     }
 
     // Add new subscriber
-    sheet.appendRow([email, firstName || '', lastName || '', new Date().toISOString(), 'Active']);
-    Logger.log('Newsletter subscriber added: ' + email);
+    sheet.appendRow([sheetText(email), sheetText(firstName), sheetText(lastName), new Date().toISOString(), 'Active']);
+    return true;
 
   } catch (error) {
     Logger.log('Error adding newsletter subscriber: ' + error.toString());
+    return false;
   }
 }
 
