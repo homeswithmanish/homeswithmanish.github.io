@@ -513,8 +513,7 @@ const leadJs = readFile('js/analytics.js');
 test('Lead tracking sends contact_tap for phone, text and email links', /contact_tap/.test(leadJs) && /tel\|sms\|mailto/.test(leadJs));
 test('Lead tracking sends calculator_use', /calculator_use/.test(leadJs));
 const homeJs = readFile('index.html');
-const thenAt = homeJs.indexOf("}).then(function() {\n            if (typeof gtag === 'function') gtag('event', 'generate_lead'");
-test('Home page lead forms send generate_lead on every successful submit', thenAt > 0);
+test('Home page lead forms distinguish attempts and confirmed submissions', homeJs.includes("'lead_submit_attempt'") && homeJs.includes("'lead_submit_unconfirmed'") && homeJs.includes("source === 'newsletter' ? 'newsletter_signup' : 'generate_lead'") && homeJs.includes('HWMLeadCapture.submit(SCRIPT_URL, data).then'));
 
 console.log('\n\x1b[36mSEO audit fixes (2026-12-07):\x1b[0m');
 const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

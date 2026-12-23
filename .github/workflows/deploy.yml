@@ -28,7 +28,7 @@ jobs:
           node-version: '20'
 
       - name: Run validation tests
-        run: node tests/test-html-validation.js
+        run: npm test
 
       - name: Check HTML file sizes
         run: |
