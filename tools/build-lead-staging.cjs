@@ -63,6 +63,45 @@ function doPost(e) {
     return receiveQaLead({postData:{contents:JSON.stringify(d)}});
   } catch (_) { return leadResponse(false, '', 'QA fixture rejected'); }
 }
+// Run only from this new QA project's editor. Reports counts; no token or client data.
+function runQaSmokeTest() {
+  if (!verifyQaSpreadsheet()) throw new Error('QA spreadsheet is not initialized or reached the fixture limit.');
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const prior = ss.getSheetByName(SHEET_NAME);
+  const baseline = prior ? prior.getLastRow() - 1 : 0;
+  const token = QA_PROPS.getProperty('QA_TOKEN');
+  const id = Utilities.getUuid();
+  const email = 'qa-' + id + '@example.test';
+  const base = {qaToken:token, protocol:'hwm-lead-v2', requestId:id, email:email,
+    firstName:'QA', lastName:'Test', source:'hero', interest:'Buying',
+    utm_source:'instagram', utm_medium:'social', utm_campaign:'true_monthly_cost'};
+  function send(data) {
+    return JSON.parse(doPost({postData:{contents:JSON.stringify(data)}}).getContent());
+  }
+  function must(condition, label) {
+    if (!condition) throw new Error('QA failed: ' + label);
+  }
+  must(send(Object.assign({},base,{qaToken:'invalid'})).success === false,'reject bad token');
+  must(send(Object.assign({},base,{email:'not-a-test@example.com'})).success === false,'reject non-test email');
+  let accepted=send(base);
+  must(accepted.success === true && accepted.requestId === id,'matching acknowledgement');
+  must(send(base).success === true,'repeat acknowledgement');
+  let leads=ss.getSheetByName(SHEET_NAME);
+  must(leads.getLastRow() === baseline + 2,'exactly one stored lead');
+  let row=leads.getRange(leads.getLastRow(),1,1,17).getValues()[0];
+  must(row[3] === email && row[11] === id && row[12] === 'instagram' && row[13] === 'social' && row[14] === 'true_monthly_cost','stored attribution and ID');
+  must(send(Object.assign({},base,{source:'newsletter',requestId:Utilities.getUuid()})).success === false,'reject newsletter without consent');
+  const subId=Utilities.getUuid();
+  const subEmail='qa-' + subId + '@example.test';
+  let newsletter=Object.assign({},base,{email:subEmail,requestId:subId,source:'newsletter',newsletterConsent:'newsletter-v1'});
+  must(send(newsletter).success === true,'newsletter consent');
+  must(send(newsletter).success === true,'newsletter retry');
+  let subscribers=ss.getSheetByName('Newsletter');
+  let subMatches=subscribers.getRange(2,1,subscribers.getLastRow()-1,5).getValues().filter(r=>r[0]===subEmail);
+  must(subMatches.length === 1 && subMatches[0][4] === 'Active','exactly one subscribed row');
+  must(leads.getLastRow() === baseline + 3,'exactly two accepted synthetic leads');
+  Logger.log('QA PASS: real Apps Script + Sheets; receipt, duplicate prevention, attribution, reject bad token and real email, opt-in. Two synthetic lead rows. Mail disabled. HTTP/CORS not tested.');
+}
 // Intentionally disabled: no real notifications or guide emails.
 function sendNotificationEmail() {}
 function sendGuideEmail() {}
