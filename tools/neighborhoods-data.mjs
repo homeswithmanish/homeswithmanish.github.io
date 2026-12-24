@@ -21,7 +21,7 @@ export const NEIGHBORHOODS = [
     metaDescription:
       "A local realtor's guide to Dougherty Valley in San Ramon: Windemere and Gale Ranch, SRVUSD schools, HOA and Mello-Roos costs, and commute trade-offs.",
     tagline: "San Ramon's master-planned east side: newer homes, its own high school, and costs worth understanding before you offer.",
-    updated: "2026-10-07",
+    updated: "2026-12-24",
     intro: [
       "Dougherty Valley is the master-planned eastern half of San Ramon, built mostly since the early 2000s on land that was ranched for more than a century. Shapell Industries and Windemere Ranch Partners acquired roughly 6,000 acres here, and the plan calls for about 9,000 to 11,000 homes along with parks, schools and a community center.",
       "For buyers, the appeal is straightforward: newer construction, walkable parks and trails, and access to San Ramon Valley Unified schools, including Dougherty Valley High, which opened in 2007 inside the Windemere development. The trade-offs are just as clear. Most homes carry HOA dues and special taxes, lots are smaller than on San Ramon's west side, and peak-hour traffic to I-680 is real.",
@@ -38,7 +38,7 @@ export const NEIGHBORHOODS = [
       {
         heading: "Windemere and Gale Ranch",
         paragraphs: [
-          "Windemere was developed first and is essentially built out. It is home to Dougherty Valley High and Windemere Ranch Middle, and its streets sit closest to the Dougherty Station Community Center and library.",
+          "Windemere homes began in 2001 and the area is essentially built out. It is home to Dougherty Valley High and Windemere Ranch Middle, and its streets sit closest to the Dougherty Station Community Center and library.",
           "Gale Ranch, developed by Shapell, came later and was annexed into San Ramon in stages under a 1994 agreement between the city, Danville, Contra Costa County and the two developers. Gale Ranch Middle and Quail Run Elementary serve parts of this area.",
           "Within both, you'll find a mix of single-family homes, townhomes and condos from several builders. Floor plan, lot orientation and exact school assignment vary block by block, which is why two homes a few streets apart can price very differently.",
         ],
@@ -46,11 +46,11 @@ export const NEIGHBORHOODS = [
       {
         heading: "What a home here really costs",
         paragraphs: [
-          "The listing price is only part of the monthly picture in Dougherty Valley. Most parcels carry special taxes from community facilities districts that funded the area's infrastructure, plus master and sub-association HOA dues. Contra Costa County does not publish these centrally, so the amounts have to be read off each parcel's tax bill and HOA disclosures.",
-          "Use the True Monthly Cost Calculator on the homepage, which has Windemere and Gale Ranch presets, to see how these line items change your payment and buying power. Before you write an offer, I pull the actual tax bill and HOA documents for that specific address.",
+          "The listing price is only part of the monthly picture in Dougherty Valley. Many parcels carry special taxes from districts that funded the area's infrastructure, plus master and sub-association HOA dues. Contra Costa County does not publish these centrally, so the amounts have to be read off each parcel's tax bill and HOA disclosures.",
+          "Use the True Monthly Cost Calculator, which has Windemere and Gale Ranch presets, to see how these line items change your payment and buying power. Before you write an offer, I pull the actual tax bill and HOA documents for that specific address.",
         ],
         links: [
-          { href: "/#true-cost", label: "True Monthly Cost Calculator" },
+          { href: "/calculators/true-cost/", label: "True Monthly Cost Calculator" },
           { href: "/calculators/property-tax/", label: "Property tax and Mello-Roos calculator" },
         ],
       },
@@ -73,7 +73,7 @@ export const NEIGHBORHOODS = [
       locatorUrl: "https://www.srvusd.net/",
     },
     fit: [
-      "Families who want newer construction and SRVUSD schools",
+      "Buyers who want newer construction in SRVUSD",
       "Buyers who prefer HOA-maintained parks and common areas",
       "Relocating professionals working at Bishop Ranch or along I-680",
     ],
@@ -88,7 +88,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "Do Dougherty Valley homes have Mello-Roos?",
-        a: "Most do. Many parcels carry special taxes from community facilities districts, and most homes also pay HOA dues. The amount varies by tract and is shown on each parcel's Contra Costa County tax bill, so check the specific address rather than relying on a neighborhood average.",
+        a: "Many do. Parcels can carry special taxes from community facilities districts, and most homes also pay HOA dues. The amount varies by tract and is shown on each parcel's Contra Costa County tax bill, so check the specific address rather than relying on a neighborhood average.",
       },
       {
         q: "What high school serves Dougherty Valley?",
@@ -96,7 +96,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "What is the difference between Windemere and Gale Ranch?",
-        a: "Both are master-planned areas within Dougherty Valley. Windemere was built first and is home to Dougherty Valley High and Windemere Ranch Middle. Gale Ranch was developed later by Shapell and includes Gale Ranch Middle. HOA structures and special taxes differ between them, so compare the actual figures for each home.",
+        a: "Both are master-planned areas within Dougherty Valley. They were built in overlapping phases. Windemere is home to Dougherty Valley High and Windemere Ranch Middle. Gale Ranch was developed by Shapell and includes Gale Ranch Middle. HOA structures and special taxes differ between them, so compare the actual figures for each home.",
       },
     ],
     sources: [
@@ -116,11 +116,11 @@ export const NEIGHBORHOODS = [
     seoTitle: "Dublin Ranch, Dublin CA: Homes, Schools & Costs Guide",
     metaDescription:
       "A local realtor's guide to Dublin Ranch in East Dublin: home types, DUSD schools including Emerald High, Mello-Roos facts, golf, parks and BART access.",
-    tagline: "East Dublin's largest master-planned community, with newer homes, top-rated schools and a cost structure that differs from Dublin's newest tracts.",
-    updated: "2026-10-07",
+    tagline: "East Dublin's largest master-planned community, with newer homes and a cost structure that differs from Dublin's newest tracts.",
+    updated: "2026-12-24",
     intro: [
       "Dublin Ranch is the large master-planned community in East Dublin, north of I-580 and stretching up toward the Diablo Range foothills. Construction began in the early 2000s on former pasture land, and most homes date from the early 2000s through the 2010s.",
-      "It offers a wide range of housing: single-family homes, townhomes and condos, many in a Mediterranean style. That variety makes it one of the few Tri-Valley neighborhoods where a first-time buyer and a move-up family might both find the right fit within a mile of each other.",
+      "It offers a wide range of housing: single-family homes, townhomes and condos, many in a Mediterranean style. That variety makes it one of the few Tri-Valley neighborhoods with options at several sizes and prices.",
     ],
     facts: [
       { label: "City", value: "Dublin, CA 94568" },
@@ -134,11 +134,11 @@ export const NEIGHBORHOODS = [
       {
         heading: "Why Dublin Ranch costs less to carry than newer East Dublin",
         paragraphs: [
-          "One of the most useful facts about Dublin Ranch is what it does not have. Based on the City of Dublin's published CFD administration reports, Dublin Ranch is not inside any City of Dublin community facilities district. Newer communities such as Boulevard and East Ranch are, and those special taxes can add several thousand dollars a year.",
-          "Some Dublin Ranch tracts may still carry a Dublin Unified school facilities tax, and HOA dues apply to most homes. Always confirm with the Alameda County tax bill for the specific parcel. The True Monthly Cost Calculator on the homepage includes a Dublin Ranch preset for side-by-side comparisons.",
+          "One of the most useful facts about Dublin Ranch is what it does not have. Based on the City of Dublin's published CFD administration reports, Dublin Ranch is not inside any City of Dublin community facilities district. Newer communities such as Boulevard and East Ranch (now marketed as Francis Ranch) are, and those special taxes can add several thousand dollars a year.",
+          "Some Dublin Ranch tracts may still carry a Dublin Unified school facilities tax, and HOA dues apply to most homes. Always confirm with the Alameda County tax bill for the specific parcel. The True Monthly Cost Calculator includes a Dublin Ranch preset for side-by-side comparisons.",
         ],
         links: [
-          { href: "/#true-cost", label: "True Monthly Cost Calculator" },
+          { href: "/calculators/true-cost/", label: "True Monthly Cost Calculator" },
           { href: "/calculators/property-tax/", label: "Property tax and Mello-Roos calculator" },
         ],
       },
@@ -152,7 +152,7 @@ export const NEIGHBORHOODS = [
       {
         heading: "Commute",
         paragraphs: [
-          "I-580 runs along the southern edge, with I-680 a short drive west. The Dublin/Pleasanton BART station is roughly four miles away, which makes San Francisco and Oakland commutes realistic without driving the whole way.",
+          "I-580 runs along the southern edge, with I-680 a short drive west. The Dublin/Pleasanton BART station is a short drive away, which makes San Francisco and Oakland commutes realistic without driving the whole way.",
         ],
       },
     ],
@@ -168,7 +168,7 @@ export const NEIGHBORHOODS = [
     },
     fit: [
       "Buyers who want newer construction without the largest CFD bills",
-      "First-time buyers looking at townhomes and condos in a top school district",
+      "First-time buyers looking at townhomes and condos near BART and shopping",
       "BART commuters who still want a suburban, master-planned feel",
     ],
     lessIdeal: [
@@ -178,7 +178,7 @@ export const NEIGHBORHOODS = [
     faq: [
       {
         q: "Does Dublin Ranch have Mello-Roos?",
-        a: "Dublin Ranch is not in a City of Dublin community facilities district, unlike newer communities such as Boulevard and East Ranch. Some tracts may carry a Dublin Unified school facilities tax, and most homes pay HOA dues. Check the specific parcel's Alameda County tax bill.",
+        a: "Dublin Ranch is not in a City of Dublin community facilities district, unlike newer communities such as Boulevard and East Ranch (now marketed as Francis Ranch). Some tracts may carry a Dublin Unified school facilities tax, and most homes pay HOA dues. Check the specific parcel's Alameda County tax bill.",
       },
       {
         q: "What high school serves Dublin Ranch?",
@@ -186,7 +186,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "How far is Dublin Ranch from BART?",
-        a: "The Dublin/Pleasanton BART station is about four miles from Dublin Ranch, typically a short drive or bus ride.",
+        a: "The Dublin/Pleasanton BART station is a short drive or bus ride from most of Dublin Ranch.",
       },
       {
         q: "What types of homes are in Dublin Ranch?",
@@ -212,7 +212,7 @@ export const NEIGHBORHOODS = [
     metaDescription:
       "A local realtor's guide to Ruby Hill in Pleasanton: the guarded gate, Jack Nicklaus golf club, wine-country setting, schools and HOA basics for buyers.",
     tagline: "Pleasanton's guarded, golf-course community in the Livermore Valley wine country.",
-    updated: "2026-10-07",
+    updated: "2026-12-24",
     intro: [
       "Ruby Hill is a gated community on Pleasanton's eastern edge, off Vineyard Avenue, where the city meets the Livermore Valley wine region. Developed by Signature Properties beginning in 1992, it has roughly 850 home sites behind a 24-hour guarded entrance.",
       "The name comes from the historic Ruby Hill Winery. John Crellin planted vineyards here in 1885 on a knoll of red clay soil and completed the winery in 1887. Today the community wraps around a private golf course designed by Jack Nicklaus, and vineyards and tasting rooms are a few minutes away.",
@@ -295,7 +295,7 @@ export const NEIGHBORHOODS = [
     metaDescription:
       "A local realtor's guide to Blackhawk near Danville: gated golf community history, SRVUSD schools, HOA and country club basics, and who it fits best.",
     tagline: "The East Bay's best-known gated golf community, set against Mount Diablo.",
-    updated: "2026-10-07",
+    updated: "2026-12-24",
     intro: [
       "Blackhawk is an unincorporated, gated planned community east of Danville in Contra Costa County, with a 2020 census population of 9,637. It sits in the foothills of Mount Diablo and carries a Danville mailing address, ZIP 94506.",
       "The land was Blackhawk Ranch, established in 1917. Developer Ken Behring bought it in 1975, the plan was scaled back to about 2,400 homes, and the first phase opened in 1979. More than 2,000 acres were set aside as open space, including land added to Mount Diablo State Park, which is a big part of why the setting still feels open today.",
@@ -319,14 +319,14 @@ export const NEIGHBORHOODS = [
       {
         heading: "Homes and daily life",
         paragraphs: [
-          "Most homes are large single-family residences on generous lots, many on the golf courses or with Mount Diablo views, along with some townhomes and villas. Blackhawk Plaza, an outdoor center that opened in 1989, is home to the Blackhawk Museum and a movie theater, and downtown Danville's Hartz Avenue is about 15 minutes away.",
+          "Most homes are large single-family residences on generous lots, many on the golf courses or with Mount Diablo views, along with some townhomes and villas. Blackhawk Plaza, an outdoor center that opened in 1989, is home to the Blackhawk Museum, and downtown Danville's Hartz Avenue is about 15 minutes away.",
         ],
       },
     ],
     schools: {
       district: "San Ramon Valley Unified School District",
       list: [
-        "Most students attend Tassajara Hills Elementary",
+        "Tassajara Hills Elementary",
         "Diablo Vista Middle School",
         "Monte Vista High School",
       ],
@@ -348,7 +348,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "What schools serve Blackhawk?",
-        a: "Blackhawk is in San Ramon Valley Unified. Most students attend Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Verify for a specific address with SRVUSD.",
+        a: "Blackhawk is in San Ramon Valley Unified. Nearby schools include Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Ask SRVUSD which schools serve a specific address.",
       },
       {
         q: "Is Blackhawk a gated community?",
@@ -361,7 +361,6 @@ export const NEIGHBORHOODS = [
     ],
     sources: [
       { label: "Blackhawk, California (Wikipedia)", url: "https://en.wikipedia.org/wiki/Blackhawk,_California" },
-      { label: "Web4Homes: Blackhawk community profile", url: "https://www.web4homes.com/blackhawk" },
     ],
   },
 
@@ -375,11 +374,11 @@ export const NEIGHBORHOODS = [
     seoTitle: "Mission San Jose, Fremont: Homes & Schools Guide",
     metaDescription:
       "A local realtor's guide to Mission San Jose in Fremont: history, Mission San Jose High and Hopkins schools, home styles, commutes and buying tips.",
-    tagline: "Fremont's historic, school-driven district at the foot of Mission Peak.",
-    updated: "2026-10-07",
+    tagline: "Fremont's historic district at the foot of Mission Peak.",
+    updated: "2026-12-24",
     intro: [
       "Mission San Jose is one of the five original towns that merged in 1956 to form the City of Fremont. Its center is the historic Mission San José, founded in 1797 by Father Fermín de Lasuén on the site of the Ohlone village of Oroysom, and its eastern edge climbs toward Mission Peak.",
-      "Today, most buyers come here for one reason: schools. Mission San Jose High School ranked 13th in California in the 2024 U.S. News rankings, and Hopkins Junior High is a California Distinguished School. That demand shows up in prices, which often run well above Fremont's citywide median.",
+      "Today, most buyers come here for one reason: schools. Mission San Jose High School ranked 12th in California in U.S. News' 2025-26 list, and William Hopkins Middle School is a 2019 California Distinguished School. That demand shows up in prices, which often run well above Fremont's citywide median.",
     ],
     facts: [
       { label: "City", value: "Fremont, CA 94539" },
@@ -407,15 +406,15 @@ export const NEIGHBORHOODS = [
     schools: {
       district: "Fremont Unified School District",
       list: [
-        "Mission San Jose High School (ranked 13th in California, U.S. News 2024)",
-        "William Hopkins Junior High (2019 California Distinguished School)",
+        "Mission San Jose High School (ranked 12th in California, U.S. News 2025-26)",
+        "William Hopkins Middle School, grades 6-8 (2019 California Distinguished School)",
         "Several FUSD elementary schools feed this area; assignment depends on address",
       ],
       note: "FUSD attendance areas are address-specific and can change. Confirm the assignment with Fremont Unified before you write an offer.",
       locatorUrl: "https://www.fremontunified.org/",
     },
     fit: [
-      "Families prioritizing Mission San Jose High and Hopkins",
+      "Buyers looking within the Mission San Jose High attendance area",
       "Silicon Valley commuters who want an East Bay base",
       "Buyers who like established neighborhoods and hillside views",
     ],
@@ -430,7 +429,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "Why are Mission San Jose homes so expensive?",
-        a: "Mostly schools. Mission San Jose High ranked 13th in California in the 2024 U.S. News rankings, and Hopkins Junior High is a California Distinguished School. Homes inside the attendance area command a premium.",
+        a: "Mostly schools. Mission San Jose High ranked 12th in California in U.S. News' 2025-26 list, and William Hopkins Middle School is a 2019 California Distinguished School. Homes inside the attendance area command a premium.",
       },
       {
         q: "What ZIP code is Mission San Jose in?",
@@ -456,7 +455,7 @@ export const NEIGHBORHOODS = [
     metaDescription:
       "A local realtor's guide to Wallis Ranch in East Dublin: Trumark-developed homes, the Kindred House amenity center, Dublin Unified schools and costs to check.",
     tagline: "East Dublin's compact, newer-construction community, built in eight neighborhoods around a central amenity center.",
-    updated: "2026-10-07",
+    updated: "2026-12-24",
     intro: [
       "Wallis Ranch is a newer master-planned community in East Dublin, built on roughly 184 acres. Trumark Communities and its partners acquired the site in 2014, and the first homes opened in 2016. Trumark divided the land into eight neighborhoods and sold most of them to other builders, including Warmington Residential, PulteGroup, Taylor Morrison, KB Home and D.R. Horton.",
       "At build-out the community includes about 800 single-family homes and townhomes in a range of sizes. For buyers, that means 2010s-era construction, modern floor plans and a central clubhouse, in a smaller footprint than Dublin's larger master-planned areas. The trade-off is that costs vary by neighborhood and builder, so each home needs its own cost check.",
@@ -491,10 +490,10 @@ export const NEIGHBORHOODS = [
         heading: "What to verify on the cost side",
         paragraphs: [
           "Many newer East Dublin parcels carry special taxes, from City community facilities districts, school facilities districts or both. Whether a particular Wallis Ranch home carries one, and how much, depends on the parcel, so the Alameda County tax bill and the seller's special tax disclosure are the documents to read.",
-          "Expect homeowners association dues tied to the community and its amenities, and read the HOA budget and CC&Rs before you offer. The True Monthly Cost Calculator on the homepage lets you add HOA and special tax line items to see the real monthly payment.",
+          "Expect homeowners association dues tied to the community and its amenities, and read the HOA budget and CC&Rs before you offer. The True Monthly Cost Calculator lets you add HOA and special tax line items to see the real monthly payment.",
         ],
         links: [
-          { href: "/#true-cost", label: "True Monthly Cost Calculator" },
+          { href: "/calculators/true-cost/", label: "True Monthly Cost Calculator" },
           { href: "/calculators/property-tax/", label: "Property tax and Mello-Roos calculator" },
         ],
       },
@@ -553,10 +552,10 @@ export const NEIGHBORHOODS = [
     seoTitle: "Tracy Hills, Tracy CA: New Homes, CFD Taxes & Schools",
     metaDescription:
       "A local realtor's guide to Tracy Hills in Tracy: new-construction villages, city CFD special taxes, Corral Hollow Elementary and Jefferson district schools.",
-    tagline: "Tracy's largest planned expansion: new construction on the hills west of I-580, with special taxes you need to read before you offer.",
-    updated: "2026-10-07",
+    tagline: "Tracy's largest planned expansion: new construction along I-580, with special taxes you need to read before you offer.",
+    updated: "2026-12-24",
     intro: [
-      "Tracy Hills is a large master-planned community on the hillside west of I-580, near Corral Hollow and Lammers roads. Developer Integral Communities describes it as about 1,850 acres planned for roughly 5,100 single-family homes, with the City's approved specific plan allowing up to 5,499 residential units. Grading and infrastructure work began around 2016, and CBS13 called it the largest single planned expansion in the city's history.",
+      "Tracy Hills is a large master-planned community along I-580, near Corral Hollow and Lammers roads. Developer Integral Communities describes it as about 1,850 acres planned for roughly 5,100 single-family homes, with the City's approved specific plan allowing up to 5,499 residential units. Grading and infrastructure work began around 2016, and CBS13 called it the largest single planned expansion in the city's history.",
       "Builders such as Lennar have opened villages in phases, and the community plans a clubhouse, parks and trails, with a Jefferson district school already open. The trade-off is the cost structure: Tracy Hills sits inside City of Tracy community facilities districts, so special taxes are part of the monthly picture and vary by tract and phase.",
     ],
     facts: [
@@ -582,7 +581,7 @@ export const NEIGHBORHOODS = [
           "Which improvement area a home sits in affects what it pays, and the amount differs by tract. I pull the actual tax bill and the CFD disclosure for the specific address before any offer, rather than relying on a neighborhood average. The calculators below let you add CFD and HOA line items to a payment estimate.",
         ],
         links: [
-          { href: "/#true-cost", label: "True Monthly Cost Calculator" },
+          { href: "/calculators/true-cost/", label: "True Monthly Cost Calculator" },
           { href: "/calculators/property-tax/", label: "Property tax and Mello-Roos calculator" },
           { href: "/cities/tracy/", label: "Tracy city guide" },
           { href: "/blog/mello-roos-mountain-house-tracy-hills", label: "Mello-Roos in Mountain House and Tracy Hills" },
@@ -591,7 +590,7 @@ export const NEIGHBORHOODS = [
       {
         heading: "Commute and daily life",
         paragraphs: [
-          "The community sits just west of I-580, the main route toward the Tri-Valley. Commute times depend heavily on the hour, so test the drive at your actual commute time before you commit.",
+          "The community sits along I-580 near Corral Hollow Road, with later hillside phases west of the freeway. I-580 is the main route toward the Tri-Valley. Commute times depend heavily on the hour, so test the drive at your actual commute time before you commit.",
           "The community plans a clubhouse, pool, parks and trails, and Lennar's pages mention an onsite fire station and a small grocery store as planned. Confirm what has actually opened before you count on it.",
         ],
         links: [
@@ -624,7 +623,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "What school district is Tracy Hills in?",
-        a: "Corral Hollow Elementary, a Jefferson Elementary School District campus in Tracy Hills, serves the area's families, and high school is through Tracy Unified. Boundaries for new tracts can change, so verify the assignment for a specific address with both districts.",
+        a: "Corral Hollow Elementary, a Jefferson Elementary School District campus in Tracy Hills, serves the area, and high school is through Tracy Unified. Boundaries for new tracts can change, so verify the assignment for a specific address with both districts.",
       },
       {
         q: "Is Tracy Hills finished building out?",
@@ -656,9 +655,9 @@ export const NEIGHBORHOODS = [
     metaDescription:
       "A local realtor's guide to Vintage Hills in Pleasanton: an established 1970s-era neighborhood east of downtown, Vintage Hills Elementary and PUSD school basics.",
     tagline: "An established Pleasanton neighborhood east of downtown, with its own elementary school and park.",
-    updated: "2026-10-07",
+    updated: "2026-12-24",
     intro: [
-      "Vintage Hills is an established residential neighborhood in east Pleasanton, close to downtown. The subdivision, Tract 2802, went through City rezoning in 1965, and the neighborhood's park and elementary school followed in the late 1970s and 1980. Listing records show many homes dating to the 1970s.",
+      "Vintage Hills is an established residential neighborhood in east Pleasanton, close to downtown. The subdivision, Tract 2802, went through City rezoning in 1965, and the park master plan followed in 1976. Listing records show many homes dating to the 1970s.",
       "The name nods to the area's grape-growing past: a Pleasanton Weekly entry on the school's name notes the school overlooks land planted in vineyards in the late 1800s. Today it is a neighborhood of mature streets and established homes, which is a different proposition from the newer master-planned areas elsewhere in the Tri-Valley.",
     ],
     facts: [
@@ -666,7 +665,7 @@ export const NEIGHBORHOODS = [
       { label: "County", value: "Alameda" },
       { label: "School district", value: "Pleasanton Unified (PUSD)" },
       { label: "Built", value: "Subdivided in the mid-1960s; many homes date to the 1970s" },
-      { label: "Neighborhood school", value: "Vintage Hills Elementary (K-5, opened 1980)" },
+      { label: "Neighborhood school", value: "Vintage Hills Elementary (K-5)" },
       { label: "Park", value: "Vintage Hills Park (master plan approved 1976)" },
     ],
     sections: [
@@ -700,7 +699,7 @@ export const NEIGHBORHOODS = [
     },
     fit: [
       "Buyers who want an established Pleasanton neighborhood close to downtown",
-      "Families who want a neighborhood elementary school and park nearby",
+      "Buyers who want an elementary school and park nearby",
       "Buyers comfortable with an older home and a remodel or update plan",
     ],
     lessIdeal: [
@@ -714,7 +713,7 @@ export const NEIGHBORHOODS = [
       },
       {
         q: "When was Vintage Hills built?",
-        a: "City records show the Vintage Hills subdivision was rezoned in the mid-1960s, the Vintage Hills Park master plan was approved in 1976, and the elementary school opened in 1980. Many homes in listings date to the 1970s.",
+        a: "City records show the Vintage Hills subdivision was rezoned in the mid-1960s, and the Vintage Hills Park master plan was approved in 1976. Many homes in listings date to the 1970s.",
       },
       {
         q: "What school serves Vintage Hills?",

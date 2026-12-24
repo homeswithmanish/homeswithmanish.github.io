@@ -15,14 +15,14 @@
       "slug": "san-ramon",
       "name": "San Ramon",
       "url": "https://homeswithmanish.com/cities/san-ramon/",
-      "updated": "2026-12-18",
-      "tagline": "Top schools, master-planned living, and Bishop Ranch careers",
+      "updated": "2026-12-24",
+      "tagline": "Master-planned neighborhoods, Bishop Ranch and I-680",
       "medianPriceBand": "$1.5M–$1.8M",
       "typicalValue": 1574647,
       "geography": "city",
       "schools": {
         "district": "San Ramon Valley Unified School District (SRVUSD)",
-        "blurb": "SRVUSD serves San Ramon, Danville, and Alamo and is consistently ranked among California's top public school districts. School boundaries can differ street by street — always verify a specific address before writing an offer.",
+        "blurb": "SRVUSD serves San Ramon, Danville and Alamo. See the California School Dashboard for each school's current results. School boundaries can differ street by street — always verify a specific address before writing an offer.",
         "notable": [
           "Dougherty Valley High School",
           "California High School",
@@ -42,34 +42,34 @@
       "neighborhoods": [
         {
           "name": "Dougherty Valley / Windemere",
-          "blurb": "Newer master-planned homes (2000s+), top school access, HOA communities with parks and trails."
+          "blurb": "Newer master-planned homes, mostly built since 2000, with HOA dues, parks and trails."
         },
         {
           "name": "Gale Ranch",
-          "blurb": "Shapell-built neighborhoods popular with families targeting Gale Ranch Middle and Dougherty Valley High."
+          "blurb": "Shapell-built neighborhoods in Dougherty Valley. Confirm assigned schools by address."
         },
         {
-          "name": "Twin Creeks & Old Ranch",
-          "blurb": "Established west-side neighborhoods with larger lots and quicker I-680 access."
+          "name": "Twin Creeks",
+          "blurb": "An established west-side neighborhood with larger lots and quicker I-680 access."
         }
       ],
-      "investorView": "San Ramon is an appreciation play, not a cash-flow play: gross yields are modest, but school-driven demand has kept long-term value growth among the strongest in the East Bay.",
+      "investorView": "Rents in San Ramon are usually low compared with prices, so monthly cash flow is hard to reach with a loan. Test the rent, dues and special taxes for the exact property.",
       "faq": [
         {
           "q": "How much does a house cost in San Ramon?",
-          "a": "Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the live market table on my homepage for the current Zillow ZHVI figure, updated monthly."
+          "a": "Single-family home values typically range from $1.5M to $1.8M, with newer Dougherty Valley homes often higher. See the price table on my Cities page for the latest monthly Zillow ZHVI figure."
         },
         {
-          "q": "Are San Ramon schools really that good?",
-          "a": "San Ramon Valley Unified consistently ranks among California's top districts, and schools like Dougherty Valley High are a primary reason families relocate here. Boundaries vary by address, so verify zoning for any specific home."
+          "q": "How do I compare San Ramon schools?",
+          "a": "Look up each school on the California School Dashboard, which shows current state results. San Ramon Valley Unified sets attendance boundaries by address, so confirm the assigned schools for any specific home."
         },
         {
           "q": "Is San Ramon a good investment?",
-          "a": "For appreciation, yes — school demand supports long-term growth. For rental cash flow, gross yields are lower than Tracy or Livermore. The right choice depends on your strategy; I run the numbers on every deal."
+          "a": "It depends on your goals. Rental yields are usually lower than in Tracy or Livermore, and future values can’t be predicted. I can run the numbers on a specific property."
         },
         {
           "q": "How is the commute from San Ramon to San Francisco?",
-          "a": "Most commuters drive ~15 minutes to Dublin/Pleasanton BART and ride ~45 minutes to downtown SF, or take express buses. Door to door, plan on roughly an hour."
+          "a": "Most commuters drive ~15 minutes to Dublin/Pleasanton BART and ride about 46 minutes to Embarcadero. Add time to park, wait and walk, so the full trip is usually well over an hour."
         }
       ],
       "neighborhoodGuides": [
@@ -80,14 +80,14 @@
       "slug": "pleasanton",
       "name": "Pleasanton",
       "url": "https://homeswithmanish.com/cities/pleasanton/",
-      "updated": "2026-12-18",
-      "tagline": "Historic downtown charm with top-rated schools",
+      "updated": "2026-12-24",
+      "tagline": "A historic downtown, two BART stations nearby and established neighborhoods",
       "medianPriceBand": "$1.5M–$1.8M",
       "typicalValue": 1563078,
       "geography": "city",
       "schools": {
         "district": "Pleasanton Unified School District (PUSD)",
-        "blurb": "PUSD is consistently among the state's strongest districts, with excellent test scores across elementary through high school. The Amador Valley vs Foothill boundary is a common factor in home searches.",
+        "blurb": "See the California School Dashboard for current PUSD results. The Amador Valley vs Foothill boundary is a common factor in home searches.",
         "notable": [
           "Amador Valley High School",
           "Foothill High School",
@@ -115,14 +115,14 @@
         },
         {
           "name": "Birdland & Val Vista",
-          "blurb": "Popular mid-range family neighborhoods with strong school access and park proximity."
+          "blurb": "Established neighborhoods of single-family homes close to parks."
         }
       ],
-      "investorView": "Pleasanton behaves like San Ramon for investors: modest gross yields but durable, school-driven appreciation and deep buyer demand on resale.",
+      "investorView": "Rents in Pleasanton are usually low compared with prices. Test the numbers for the exact property.",
       "faq": [
         {
           "q": "How much does a house cost in Pleasanton?",
-          "a": "Single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The live market table on my homepage shows the current Zillow ZHVI figure."
+          "a": "Single-family values typically run $1.5M–$1.8M, among the highest in the Tri-Valley. The price table on my Cities page shows the latest monthly Zillow ZHVI figure."
         },
         {
           "q": "Amador Valley or Foothill — does it matter for home values?",
@@ -146,7 +146,7 @@
       "slug": "danville",
       "name": "Danville",
       "url": "https://homeswithmanish.com/cities/danville/",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "tagline": "The Tri-Valley's premier luxury market",
       "medianPriceBand": "$1.8M–$2M",
       "typicalValue": 1880813,
@@ -181,14 +181,14 @@
         },
         {
           "name": "Sycamore / Greenbrook",
-          "blurb": "Established family neighborhoods with strong schools and HOA pools and greenbelts."
+          "blurb": "Established neighborhoods with strong schools and HOA pools and greenbelts."
         }
       ],
-      "investorView": "Danville is rarely a yield play. It suits buyers seeking long-term wealth preservation in a supply-constrained luxury market with enduring school-driven demand.",
+      "investorView": "Rental yields in Danville are usually low because prices are high. Test the numbers for the exact property.",
       "faq": [
         {
           "q": "How much does a house cost in Danville?",
-          "a": "Single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. Live figures are on my homepage market table."
+          "a": "Single-family values typically run $1.8M–$2M, with Blackhawk and Westside estates ranging significantly higher. The latest monthly figures are in the price table on my Cities page."
         },
         {
           "q": "Is Blackhawk a good buy?",
@@ -196,7 +196,7 @@
         },
         {
           "q": "What schools serve Danville?",
-          "a": "San Ramon Valley Unified — Monte Vista High and San Ramon Valley High are the two main high schools, both highly ranked statewide."
+          "a": "San Ramon Valley Unified — Monte Vista High and San Ramon Valley High are the two main high schools. Confirm the assigned schools for any address."
         },
         {
           "q": "How is Danville's commute?",
@@ -211,14 +211,14 @@
       "slug": "dublin",
       "name": "Dublin",
       "url": "https://homeswithmanish.com/cities/dublin/",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "tagline": "New construction, BART access, and rising schools",
-      "medianPriceBand": "$1.3M–$1.5M",
+      "medianPriceBand": "$1.2M–$1.4M",
       "typicalValue": 1299235,
       "geography": "city",
       "schools": {
         "district": "Dublin Unified School District (DUSD)",
-        "blurb": "DUSD has grown with the city, adding campuses including Emerald High School. Schools perform well, and East Dublin's newer campuses are a key draw for relocating families.",
+        "blurb": "DUSD has grown with the city, adding campuses including Emerald High School. See the California School Dashboard for each school’s results.",
         "notable": [
           "Dublin High School",
           "Emerald High School",
@@ -249,15 +249,15 @@
           "blurb": "Established 1960s–80s neighborhoods with larger lots and quick BART access."
         }
       ],
-      "investorView": "Dublin balances appreciation and rentability better than most Tri-Valley cities: newer stock rents easily to tech tenants, and BART access supports long-term demand.",
+      "investorView": "Dublin has newer homes and BART access, but dues and special taxes can remove much of the rental margin. Include both when you test a property.",
       "faq": [
         {
           "q": "How much does a house cost in Dublin?",
-          "a": "Single-family values typically range $1.3M–$1.5M; East Dublin new construction trends higher, West Dublin established homes lower. Live ZHVI figures are on my homepage."
+          "a": "Single-family values typically range $1.2M–$1.4M; East Dublin new construction trends higher, West Dublin established homes lower. The latest monthly ZHVI figures are in the price table on my Cities page."
         },
         {
-          "q": "Dublin or San Ramon — which is better for families?",
-          "a": "San Ramon's SRVUSD has the longer track record; Dublin offers newer homes, BART, and strong (and improving) schools at a somewhat lower price point. I wrote a full comparison — see the related articles below."
+          "q": "How do Dublin and San Ramon compare?",
+          "a": "Dublin’s typical home value is lower and it has two BART stations. San Ramon has no BART station and is home to Bishop Ranch. They are in different counties and school districts. See my full comparison in the related articles below."
         },
         {
           "q": "Is East Dublin or West Dublin better?",
@@ -277,9 +277,9 @@
       "slug": "livermore",
       "name": "Livermore",
       "url": "https://homeswithmanish.com/cities/livermore/",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "tagline": "Wine country value on the Tri-Valley's east edge",
-      "medianPriceBand": "$1.1M–$1.3M",
+      "medianPriceBand": "$1.0M–$1.2M",
       "typicalValue": 1093343,
       "geography": "city",
       "schools": {
@@ -315,19 +315,19 @@
           "blurb": "North-side value neighborhoods popular with first-time buyers and investors."
         }
       ],
-      "investorView": "Livermore pairs Tri-Valley appreciation with gross yields that often beat San Ramon and Pleasanton — a practical middle path between cash flow and growth.",
+      "investorView": "Prices in Livermore are usually lower than in San Ramon and Pleasanton, which can help rental yields. Test the numbers for the exact property.",
       "faq": [
         {
           "q": "How much does a house cost in Livermore?",
-          "a": "Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
+          "a": "Single-family values typically range $1.0M–$1.2M — check the price table on my Cities page for the latest monthly Zillow ZHVI figure."
         },
         {
           "q": "Is Livermore a good place to invest?",
-          "a": "It offers some of the better gross yields in the Tri-Valley plus solid appreciation. Tracy yields more cash flow; San Ramon appreciates faster; Livermore sits usefully between."
+          "a": "It depends on your goals. Lower prices than most of the Tri-Valley can help rental yields, but future values can’t be predicted. I can run the numbers on a specific property."
         },
         {
           "q": "How are Livermore schools?",
-          "a": "Livermore Valley Joint Unified performs solidly — not as high-ranked as SRVUSD or Pleasanton, but strong relative to the home-price discount, which is exactly the trade many families choose."
+          "a": "Livermore Valley Joint Unified serves the city. See the California School Dashboard for each school’s results, and confirm the assigned schools for an address with the district."
         },
         {
           "q": "What's the Livermore commute like?",
@@ -340,7 +340,7 @@
       "slug": "fremont",
       "name": "Fremont",
       "url": "https://homeswithmanish.com/cities/fremont/",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "tagline": "Silicon Valley access with legendary Mission schools",
       "medianPriceBand": "$1.3M–$2M+",
       "typicalValue": 1537085,
@@ -382,15 +382,15 @@
           "blurb": "Historic districts with character homes and walkable pockets."
         }
       ],
-      "investorView": "Fremont rents strongly to tech tenants and appreciates on Silicon Valley's coattails. Yields are moderate; school-zone properties hold value best in downturns.",
+      "investorView": "Fremont has a large employment base and three BART stations nearby. Rental yields are usually moderate. Test the numbers for the exact property.",
       "faq": [
         {
           "q": "How much does a house cost in Fremont?",
-          "a": "Typical single-family values run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. My homepage market table shows the live citywide ZHVI figure."
+          "a": "Typical single-family values run $1.4M–$1.6M, but Mission San Jose neighborhoods often exceed $2M. The price table on my Cities page shows the latest monthly citywide ZHVI figure."
         },
         {
           "q": "Why is Mission San Jose so expensive?",
-          "a": "The Mission San Jose school feeder pattern — anchored by one of California's top-performing high schools — draws sustained demand from families across the Bay Area."
+          "a": "Demand for homes in the Mission San Jose High boundary is one reason. Hillside lots, larger homes and location also matter."
         },
         {
           "q": "Is Fremont better for Peninsula or South Bay commutes?",
@@ -409,14 +409,14 @@
       "slug": "tracy",
       "name": "Tracy",
       "url": "https://homeswithmanish.com/cities/tracy/",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "tagline": "The East Bay corridor's most attainable homes",
       "medianPriceBand": "$650K–$750K",
       "typicalValue": 665966,
       "geography": "city",
       "schools": {
         "district": "Tracy Unified School District (plus Jefferson School District in south Tracy)",
-        "blurb": "Tracy schools are improving alongside the city's growth; south Tracy's Jefferson district and newer campuses near Tracy Hills are popular with arriving families.",
+        "blurb": "South Tracy's Jefferson district and newer campuses near Tracy Hills serve many of the newer neighborhoods.",
         "notable": [
           "Kimball High School",
           "West High School",
@@ -450,7 +450,7 @@
       "faq": [
         {
           "q": "How much does a house cost in Tracy?",
-          "a": "Single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. Live figures are on my homepage market table."
+          "a": "Single-family values typically run $650K–$750K — the most affordable entry point among the cities I serve. The latest monthly figures are in the price table on my Cities page."
         },
         {
           "q": "Is Tracy a good place for first-time buyers?",
@@ -458,7 +458,7 @@
         },
         {
           "q": "What rental yield can I expect in Tracy?",
-          "a": "Tracy typically posts the highest gross yields of my 8 cities — see the live rental yield table on my homepage, and I'll model any specific property's cash flow."
+          "a": "Tracy typically posts the highest gross yields of my 8 cities — compare the values and rents on my Cities page, and I'll model any specific property's cash flow."
         },
         {
           "q": "How bad is the Tracy commute really?",
@@ -473,8 +473,8 @@
       "slug": "mountain-house",
       "name": "Mountain House",
       "url": "https://homeswithmanish.com/cities/mountain-house/",
-      "updated": "2026-12-18",
-      "tagline": "A brand-new city built for Bay Area families",
+      "updated": "2026-12-24",
+      "tagline": "A newer city planned around villages and parks",
       "medianPriceBand": "$800K–$1M",
       "typicalValue": 844506,
       "geography": "ZIP 95391",
@@ -505,7 +505,7 @@
           "blurb": "Active builder communities continue releasing phases; having your own agent on new construction protects you in negotiations, and we agree in writing up front on how I'm paid (builders often cover buyer-agent compensation)."
         }
       ],
-      "investorView": "Mountain House rents briskly to Bay Area commuter families, and CFD (Mello-Roos) assessments are the key underwriting detail — model the full tax load before committing.",
+      "investorView": "CFD (Mello-Roos) assessments are the key underwriting detail — model the full tax load before committing.",
       "faq": [
         {
           "q": "How much does a house cost in Mountain House?",
@@ -517,7 +517,7 @@
         },
         {
           "q": "How are Mountain House schools?",
-          "a": "Lammersville Unified anchors a K-8 school in each village and performs well; Mountain House High serves the whole community. Schools are a major reason many families choose it."
+          "a": "Lammersville Unified anchors a K-8 school in each village; Mountain House High serves the whole community. See the California School Dashboard for results."
         },
         {
           "q": "Mountain House or Tracy?",

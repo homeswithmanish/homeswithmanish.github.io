@@ -15,16 +15,15 @@
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manish Anand, East Bay real estate agent, Homes With Manish">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230F1B2D' width='32' height='32'/><path fill='%23C9A96E' d='M16 4l8 8v12H8V12l8-8z'/></svg>">
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
 
     <style>
       .page-hero { background: var(--navy); color: var(--white); padding: 140px 0 64px; }
       .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; color: var(--white); }
       .page-hero p.tagline { color: var(--gray-400); font-size: 1.15rem; max-width: 640px; }
-      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(201,169,110,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(156,203,221,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
       .content-section { padding: 56px 0; }
       .content-section.alt { background: var(--off-white); }
       .content-section h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.7rem; margin-bottom: 18px; }
@@ -35,7 +34,7 @@
       .info-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.65; }
       .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
       .check-list li { padding: 8px 0 8px 30px; position: relative; color: var(--gray-600); line-height: 1.6; }
-      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
       .cta-band { background: var(--navy); border-radius: 18px; padding: 44px 32px; text-align: center; color: var(--white); }
       .cta-band h2 { color: var(--white); font-family: var(--font-display); margin-bottom: 10px; }
       .cta-band p { color: var(--gray-400); margin-bottom: 22px; }
@@ -46,18 +45,17 @@
       .calc-result-row strong { color: var(--white); text-align: right; }
       .calc-result-row.calc-result-total { border-bottom: 0; padding-top: 14px; }
       .calc-result-row.calc-result-total strong { color: var(--gold); font-size: 1.15rem; }
-      .live-stat-note { font-size: .85rem; color: var(--gray-400); margin-top: 10px; }
+      .live-stat-note { font-size: .85rem; color: var(--gray-500); margin-top: 10px; }
       .breadcrumb-bar { padding: 96px 0 0; }
-      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-400); }
+      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-500); }
       .breadcrumb-bar a { color: var(--gray-600); text-decoration: none; }
-      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-400); }
+      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-500); }
       .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
       .hub-card { display: block; background: var(--white); border: 1px solid #eee; border-radius: 16px; padding: 28px; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
       .hub-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
       .hub-card h3 { color: var(--navy); font-family: var(--font-display); font-size: 1.25rem; margin: 8px 0; }
       .hub-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.6; }
-      .hub-card .hub-emoji { font-size: 1.8rem; }
-      .hub-card .hub-band { color: var(--gold); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
+      .hub-card .hub-band { color: var(--gold-dark); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
     <script>
@@ -117,7 +115,7 @@
           "name": "What schools serve Blackhawk?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Blackhawk is in San Ramon Valley Unified. Most students attend Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Verify for a specific address with SRVUSD."
+            "text": "Blackhawk is in San Ramon Valley Unified. Nearby schools include Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Ask SRVUSD which schools serve a specific address."
           }
         },
         {
@@ -147,7 +145,7 @@
       "url": "https://homeswithmanish.com/cities/danville/blackhawk/",
       "name": "Blackhawk, Danville CA: Gated Community Home Guide",
       "description": "A local realtor's guide to Blackhawk near Danville: gated golf community history, SRVUSD schools, HOA and country club basics, and who it fits best.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-24",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://homeswithmanish.com/#website"
@@ -168,8 +166,7 @@
         }
       },
       "citation": [
-        "https://en.wikipedia.org/wiki/Blackhawk,_California",
-        "https://www.web4homes.com/blackhawk"
+        "https://en.wikipedia.org/wiki/Blackhawk,_California"
       ]
     }
     </script>
@@ -197,41 +194,11 @@
       }
     }
     </script>
-</head>
+<script src="/js/site.js" defer></script></head>
 <body>
 
-    <header class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
-                </a>
-            </div>
-            <nav class="nav-links">
-                <a href="/about-manish-anand/">About</a>
-                <a href="/cities/">Cities</a>
-                <a href="/#market">Market Data</a>
-                <a href="/calculators/">Calculators</a>
-                <a href="/blog/">Blog</a>
-                <a href="/#faq">FAQ</a>
-                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
-            </nav>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
-    <div class="mobile-menu" id="mobileMenu">
-        <span class="mobile-close" id="mobileClose">✕</span>
-        <a href="/about-manish-anand/">About</a>
-        <a href="/cities/">Cities</a>
-        <a href="/#market">Market Data</a>
-        <a href="/calculators/">Calculators</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/#contact">Get Free Consultation</a>
-    </div>
-    <main>
+    <a href="#main-content" class="skip-link">Skip to content</a><!-- shell:header --><script>document.documentElement.classList.add("js")</script><header class="site-header" id="siteHeader"><div class="container"><a href="/" class="brand" aria-label="Homes With Manish home"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14 14 4l11 10M7 24h14"/></svg><span>Homes With Manish<small>Manish Anand DRE #02247006<br>MOSO Real Estate</small></span></a><a class="header-call" href="tel:+14087075324">Call</a><button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav">Menu</button><nav class="site-nav" id="siteNav" aria-label="Main"><a href="/services/home-buyers/">Buy</a><a href="/services/home-sellers/">Sell</a><a href="/cities/" aria-current="true">Cities</a><a href="/about-manish-anand/">About</a><a class="btn btn-primary btn-sm" href="/#contact">Let’s talk</a></nav></div></header><!-- /shell:header -->
+    <main id="main-content">
         <div class="breadcrumb-bar">
             <div class="container">
                 <nav aria-label="Breadcrumb"><ol>
@@ -245,10 +212,10 @@
 
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">NEIGHBORHOOD GUIDE · DANVILLE</div>
+                <div class="section-label" style="color:var(--gold);">Neighborhood guide · Danville</div>
                 <h1>Blackhawk, Danville: Neighborhood Guide</h1>
                 <p class="tagline">The East Bay's best-known gated golf community, set against Mount Diablo.</p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-10-07">October 7, 2026</time></p>
+                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-24">December 24, 2026</time></p>
             </div>
         </section>
 
@@ -278,18 +245,17 @@
         <section class="content-section">
             <div class="container">
                 <h2>Homes and daily life</h2>
-                <p class="lead">Most homes are large single-family residences on generous lots, many on the golf courses or with Mount Diablo views, along with some townhomes and villas. Blackhawk Plaza, an outdoor center that opened in 1989, is home to the Blackhawk Museum and a movie theater, and downtown Danville's Hartz Avenue is about 15 minutes away.</p>
+                <p class="lead">Most homes are large single-family residences on generous lots, many on the golf courses or with Mount Diablo views, along with some townhomes and villas. Blackhawk Plaza, an outdoor center that opened in 1989, is home to the Blackhawk Museum, and downtown Danville's Hartz Avenue is about 15 minutes away.</p>
                 
             </div>
         </section>
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">EDUCATION</div>
                 <h2>Schools Serving Blackhawk</h2>
                 <p class="lead"><strong>San Ramon Valley Unified School District.</strong></p>
                 <ul class="check-list">
-                    <li>Most students attend Tassajara Hills Elementary</li>
+                    <li>Tassajara Hills Elementary</li>
                     <li>Diablo Vista Middle School</li>
                     <li>Monte Vista High School</li>
                 </ul>
@@ -311,7 +277,6 @@
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">FREQUENTLY ASKED</div>
                 <h2>Common Questions</h2>
                 <div class="faq-wrapper">
                     <div class="faq-item">
@@ -320,7 +285,7 @@
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>What schools serve Blackhawk?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">Blackhawk is in San Ramon Valley Unified. Most students attend Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Verify for a specific address with SRVUSD.</div>
+                        <div class="faq-content">Blackhawk is in San Ramon Valley Unified. Nearby schools include Tassajara Hills Elementary, Diablo Vista Middle and Monte Vista High. Ask SRVUSD which schools serve a specific address.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>Is Blackhawk a gated community?</span><span class="faq-icon">+</span></button>
@@ -338,7 +303,6 @@
                 <h2 style="font-size:1.3rem;">Sources</h2>
                 <ul style="font-size:.9rem;line-height:1.8;">
                     <li><a href="https://en.wikipedia.org/wiki/Blackhawk,_California" rel="noopener" target="_blank">Blackhawk, California (Wikipedia)</a></li>
-                    <li><a href="https://www.web4homes.com/blackhawk" rel="noopener" target="_blank">Web4Homes: Blackhawk community profile</a></li>
                 </ul>
                 <p style="font-size:.85rem;color:var(--gray-600);">This guide is general information, not legal, tax or school-placement advice. Taxes, HOA dues and school boundaries change. Verify for any specific property.</p>
             </div>
@@ -346,81 +310,23 @@
         <section class="content-section">
             <div class="container">
                 <div class="cta-band">
-                    <h2>Let's Talk Strategy</h2>
-                    <p>Free consultation, zero pressure. Market analysis, financing guidance, and a plan built around your goals.</p>
-                    <a href="/#contact" class="btn btn-primary btn-lg">Get Your Free Consultation</a>
+                    <h2>Let’s talk.</h2>
+                    
+                    <a href="/#contact" class="btn btn-primary btn-lg">Contact Manish</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="44" width="150" style="height:44px;width:auto;margin-bottom:12px;">
-                    <p>Data-driven real estate expertise for buyers, sellers, and investors across the East Bay. Your trusted partner in finding home.</p>
-                </div>
-                <div>
-                    <h4>Explore</h4>
-                    <div class="footer-links">
-                        <a href="/about-manish-anand/">About</a>
-                        <a href="/tri-valley-realtor/">Tri-Valley Realtor</a>
-                        <a href="/cities/">City Guides</a><a href="/sold/">Sold Homes</a>
-                        <a href="/calculators/">Calculators</a>
-                        <a href="/blog/">Blog</a>
-                        <a href="/#contact">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Cities</h4>
-                    <div class="footer-links">
-                        <a href="/cities/san-ramon/">San Ramon</a>
-                        <a href="/cities/pleasanton/">Pleasanton</a>
-                        <a href="/cities/danville/">Danville</a>
-                        <a href="/cities/dublin/">Dublin</a>
-                        <a href="/cities/livermore/">Livermore</a>
-                        <a href="/cities/fremont/">Fremont</a>
-                        <a href="/cities/tracy/">Tracy</a>
-                        <a href="/cities/mountain-house/">Mountain House</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Calculators</h4>
-                    <div class="footer-links">
-                        <a href="/calculators/affordability/">How much house can I afford?</a>
-                        <a href="/calculators/buy-vs-rent/">Should I buy or keep renting?</a>
-                        <a href="/calculators/closing-costs/">What will I pay at closing?</a>
-                        <a href="/calculators/property-tax/">What will my property taxes be?</a>
-                        <a href="/calculators/down-payment/">How long until I can buy?</a>
-                        <a href="/calculators/sell-to-net/">What should I list to net my goal?</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
-                <div class="footer-legal">
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <a href="/terms.html">Terms of Service</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- shell:footer --><footer class="site-footer"><div class="container">
+<nav class="footer-links" aria-label="More"><a href="/calculators/">Calculators</a><a href="/blog/">Guides</a><a href="/sold/">Sold Homes</a><a href="/tri-valley-realtor/">Tri-Valley</a><a href="/services/real-estate-investors/">Investing</a><a href="/services/relocation/">Relocating</a></nav>
+<nav class="footer-links" aria-label="Cities"><a href="/cities/san-ramon/">San Ramon</a><a href="/cities/danville/">Danville</a><a href="/cities/dublin/">Dublin</a><a href="/cities/pleasanton/">Pleasanton</a><a href="/cities/livermore/">Livermore</a><a href="/cities/fremont/">Fremont</a><a href="/cities/tracy/">Tracy</a><a href="/cities/mountain-house/">Mountain House</a></nav>
+<nav class="footer-links" aria-label="Profiles"><a href="https://www.instagram.com/homeswithmanish/" class="social-link" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/homeswithmanish" class="social-link" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@HomesWithManish" class="social-link" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/manishanand-realtor/" class="social-link" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.zillow.com/profile/homeswithmanish" class="social-link" target="_blank" rel="noopener">Zillow</a><a href="https://www.realtor.com/realestateagents/678d0ba8952d380c787c3b0f" class="social-link" target="_blank" rel="noopener">Realtor.com</a></nav>
+<div class="footer-legal"><img class="ehl" src="/images/equal-housing-opportunity.webp" width="60" height="64" alt="Equal Housing Opportunity logo" loading="lazy"><div><p>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122. Equal Housing Opportunity.</p>
+<p>&copy; 2026 Homes With Manish <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Service</a></p></div></div></div></footer><!-- /shell:footer -->
 
     <script>
     (function() {
-      var navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', function() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-      });
-      var hamburger = document.getElementById('hamburger');
-      var mobileMenu = document.getElementById('mobileMenu');
-      var mobileClose = document.getElementById('mobileClose');
-      hamburger.addEventListener('click', function() { mobileMenu.classList.add('active'); });
-      mobileClose.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
-      mobileMenu.addEventListener('click', function(e) {
-        if (e.target.tagName === 'A' || e.target === mobileMenu) { mobileMenu.classList.remove('active'); }
-      });
       var faqs = document.querySelectorAll('.faq-toggle');
       faqs.forEach(function(btn) {
         btn.addEventListener('click', function() {

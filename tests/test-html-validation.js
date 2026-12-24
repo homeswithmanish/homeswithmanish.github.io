@@ -37,6 +37,11 @@ function readFile(filename) {
 console.log('\n\x1b[1m=== index.html Tests ===\x1b[0m\n');
 
 const indexHtml = readFile('index.html');
+const trueCostJs = readFile('js/true-cost.js');
+// The homepage is kept to three screens. Sections that used to be on it are tested where they live now.
+const aboutHtml = readFile('about-manish-anand/index.html');
+const citiesHtml = readFile('cities/index.html');
+const trueCostHtml = readFile('calculators/true-cost/index.html');
 
 // --- Structure ---
 console.log('\x1b[36mStructure:\x1b[0m');
@@ -46,6 +51,12 @@ test('Has charset meta', /charset=["']?UTF-8/i.test(indexHtml));
 test('Has viewport meta', /name=["']viewport["']/.test(indexHtml));
 test('Uses semantic header tag', /<header[\s>]/.test(indexHtml));
 test('Uses semantic nav tag', /<nav[\s>]/.test(indexHtml));
+{
+  const words = indexHtml.split('<main')[1].split('</main>')[0].replace(/<form[\s\S]*?<\/form>/g, ' ').replace(/<div class="lending">[\s\S]*/, ' ').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).slice(1).length;
+  test('Homepage stays under 90 words, not counting the message form and disclosures', words < 90, String(words));
+}
+test('Homepage says in visible text who Manish is and where', /<h1>[^<]*<span class=\"name\">Manish Anand\.<\/span><\/h1>\s*<p>[^<]*San Ramon real estate agent[^<]*East Bay/.test(indexHtml));
+test('Every page footer links all eight city guides', ['index.html', 'sold/index.html', 'blog/index.html'].every((f) => ['san-ramon', 'danville', 'dublin', 'pleasanton', 'livermore', 'fremont', 'tracy', 'mountain-house'].every((c) => readFile(f).split('<footer')[1].includes(`href="/cities/${c}/"`))));
 test('Uses semantic main tag', /<main[\s>]/.test(indexHtml));
 test('Uses semantic section tags', /<section[\s>]/.test(indexHtml));
 test('Uses semantic footer tag', /<footer[\s>]/.test(indexHtml));
@@ -69,7 +80,7 @@ console.log('\n\x1b[36mStructured Data (AI/Search Optimization):\x1b[0m');
 test('Has JSON-LD script tag', /application\/ld\+json/.test(indexHtml));
 test('Includes RealEstateAgent schema', /RealEstateAgent/.test(indexHtml));
 test('Includes Person schema', /"Person"/.test(indexHtml) || /"@type":\s*"Person"/.test(indexHtml));
-test('Includes FAQPage schema', /FAQPage/.test(indexHtml));
+test('Includes FAQPage schema', /FAQPage/.test(aboutHtml));
 test('Has areaServed data', /areaServed/.test(indexHtml));
 test('Mentions San Ramon in schema', /San Ramon/.test(indexHtml));
 test('Mentions Tracy in schema', /Tracy/.test(indexHtml));
@@ -77,7 +88,6 @@ test('Mentions Fremont in schema', /Fremont/.test(indexHtml));
 
 // --- Lead Capture Forms ---
 console.log('\n\x1b[36mLead Capture:\x1b[0m');
-test('Has hero lead form', /id=["']hero-lead-form["']/.test(indexHtml));
 test('Has contact lead form', /id=["']contact-lead-form["']/.test(indexHtml) || /id=["']contact-form["']/.test(indexHtml));
 test('Has email input field', /<input[^>]*type=["']email["']/.test(indexHtml));
 test('Has phone input field', /<input[^>]*type=["']tel["']/.test(indexHtml) || /<input[^>]*name=["']phone["']/.test(indexHtml));
@@ -86,22 +96,19 @@ test('Forms have submit buttons', /<button[^>]*type=["']submit["']/.test(indexHt
 
 // --- Navigation ---
 console.log('\n\x1b[36mNavigation:\x1b[0m');
-test('Has About link', /#about/.test(indexHtml));
-test('Has Services link', /#services/.test(indexHtml));
-test('Has Cities/Areas navigation', /href=["']cities\//.test(indexHtml));
+test('Has Cities/Areas navigation', /href=["']\/cities\//.test(indexHtml));
 test('Has Contact link', /#contact/.test(indexHtml));
-test('Has mobile menu', /hamburger|mobile-menu/.test(indexHtml));
+test('Has an accessible mobile menu button', /<button type="button" class="menu-button"[^>]*aria-expanded="false"[^>]*aria-controls="siteNav"/.test(indexHtml));
 
 // --- Content Sections ---
 console.log('\n\x1b[36mContent Sections:\x1b[0m');
-test('Has about section', /id=["']about["']/.test(indexHtml));
-test('Has services section', /id=["']services["']/.test(indexHtml));
-test('Has areas section', /id=["']areas["']/.test(indexHtml));
+test('Has about section', indexHtml.includes('href="/about-manish-anand/"'));
+test('Has services section', indexHtml.includes('href="/services/home-buyers/"') && indexHtml.includes('href="/services/home-sellers/"'));
 test('Has market data section', /id=["']market["']/.test(indexHtml));
 // Testimonials removed 2026-07-03 (D-006) until real client reviews exist (~end of July 2026)
 test('No unsubstantiated testimonials section', !/id=["']testimonials["']/.test(indexHtml));
 test('Has contact section', /id=["']contact["']/.test(indexHtml));
-test('Has FAQ section', /faq/i.test(indexHtml));
+test('Has FAQ section', /id="faq"/.test(aboutHtml));
 
 // --- Social Media ---
 console.log('\n\x1b[36mSocial Media:\x1b[0m');
@@ -118,60 +125,38 @@ cities.forEach(city => {
 
 // --- New Sections (Round 2) ---
 console.log('\n\x1b[36mNew Sections:\x1b[0m');
-test('Has process/how-it-works section', /id=["']process["']/.test(indexHtml) || /how.*works/i.test(indexHtml));
-test('Has why-work-with-me section', /id=["']why["']/.test(indexHtml) || /why.*work.*with/i.test(indexHtml));
-test('Has newsletter signup', /newsletter/i.test(indexHtml));
+test('Has newsletter signup', /id="newsletter-form" data-lead="newsletter"/.test(citiesHtml) && citiesHtml.includes('/js/lead-form.js'));
 test('Has skip-to-content link', /skip.*content/i.test(indexHtml));
-test('Has trust badges section', /trust|badge/i.test(indexHtml));
 test('Has DRE license number', /02247006/.test(indexHtml));
-test('Links to privacy.html', /href=["']privacy\.html["']/.test(indexHtml));
-test('Links to terms.html', /href=["']terms\.html["']/.test(indexHtml));
-test('Has mortgage rates section', /id=["']rates["']/.test(indexHtml));
-test('Has payment calculator section', /id=["']calculator["']/.test(indexHtml));
-test('Has rental yield section', /id=["']rental-yield["']/.test(indexHtml));
-test('Area cards are dynamic', /id=["']areas-grid["']/.test(indexHtml));
+test('Links to privacy.html', /href=["']\/privacy\.html["']/.test(indexHtml));
+test('Links to terms.html', /href=["']\/terms\.html["']/.test(indexHtml));
 test('Has broker info (MOSO Real Estate)', /MOSO Real Estate.*01771313|01771313.*MOSO Real Estate/.test(indexHtml));
-test('Has Blinq QR code', /blinq-qr/.test(indexHtml));
-test('Has resources section', /id=["']resources["']/.test(indexHtml));
 test('Has Schema.org broker/worksFor', /worksFor/.test(indexHtml));
 
 // --- New Sections (Round 3) ---
 console.log('\n\x1b[36mNew Sections (Round 3):\x1b[0m');
-test('Has stats banner section', /id=["']stats-banner["']/.test(indexHtml));
-test('Has Why East Bay section', /id=["']why-east-bay["']/.test(indexHtml));
-test('Has insights/blog teaser section', /id=["']insights["']/.test(indexHtml));
-test('Has scroll progress bar', /scroll-progress/.test(indexHtml));
+test('Has insights/blog teaser section', indexHtml.includes('href="/blog/"'));
 // Homepage BreadcrumbList removed 2026-12-07: its items were #fragment anchors, not pages
 test('No breadcrumb items pointing at #fragments', !/"item":\s*"https:\/\/homeswithmanish\.com\/#/.test(indexHtml));
 // AggregateRating schema removed 2026-07-03 (D-006) — no on-page review source; re-add with real reviews
 test('No AggregateRating schema without real reviews', !/AggregateRating/.test(indexHtml));
-test('Has expanded FAQ (11+ questions)', (indexHtml.match(/faq-item/g) || []).length >= 11);
-test('FAQ has school district question', /school.*district|best.*school/i.test(indexHtml));
-test('FAQ has investment cities question', /best.*cities.*investment|investment.*east.*bay/i.test(indexHtml));
-test('FAQ has house cost question', /how.*much.*house.*cost|house.*cost.*east.*bay/i.test(indexHtml));
-test('Stats section has animated counters', /data-count/.test(indexHtml) && /stat-number/.test(indexHtml));
-test('Why East Bay has lifestyle cards', /lifestyle-card/.test(indexHtml));
-test('Insights section has article cards', /insight-card/.test(indexHtml));
-test('Has comparison grid (Why Work With Me)', /comparison-grid/.test(indexHtml));
 test('Hero image has fetchpriority', /fetchpriority/.test(indexHtml));
 
 // --- True Cost Calculator (Mello-Roos + HOA) ---
 console.log('\n\x1b[36mTrue Cost Calculator:\x1b[0m');
-test('Has true-cost section', /id=["']true-cost["']/.test(indexHtml));
-test('Has True Cost nav link (desktop + mobile)', (indexHtml.match(/href=["']#true-cost["']/g) || []).length >= 2);
-test('Mentions Mello-Roos', /Mello-Roos/i.test(indexHtml));
-test('Has neighborhood preset chips container', /id=["']tc-chips["']/.test(indexHtml));
-test('Has home price input', /id=["']tc-price["']/.test(indexHtml));
-test('Has Mello-Roos and HOA inputs', /id=["']tc-cfd["']/.test(indexHtml) && /id=["']tc-hoa["']/.test(indexHtml));
-test('Has true monthly cost output', /id=["']tc-true["']/.test(indexHtml));
-test('Has advertised-vs-hidden bar', /id=["']tc-bar-adv["']/.test(indexHtml) && /id=["']tc-bar-hidden["']/.test(indexHtml));
-test('Has planning-estimate data disclaimer', /TC_VERIFIED/.test(indexHtml) && /planning estimates|planning only/i.test(indexHtml));
-test('Covers Dublin + San Ramon neighborhoods', /Boulevard/.test(indexHtml) && /Windemere/.test(indexHtml));
-test('Dublin figures cite verified FY2024-25 admin reports', /Goodwin Consulting/.test(indexHtml) && /FY2024-25/.test(indexHtml));
-test('Boulevard Mello-Roos reflects verified figure (~$5,900/yr)', /cfdAnnual:5900/.test(indexHtml));
-test('San Ramon special taxes labeled as estimates', /San Ramon figures are planning estimates/.test(indexHtml));
-test('True Cost CTA links to contact', /id=["']true-cost["'][\s\S]*?href=["']#contact["'][\s\S]*?<\/section>/.test(indexHtml));
-test('Uses design system in true-cost (navy/gold/off-white)', /id=["']true-cost["'][\s\S]*?var\(--navy\)[\s\S]*?<\/section>/.test(indexHtml));
+test('Has true-cost section', /id=["']true-cost["']/.test(trueCostHtml));
+test('Mentions Mello-Roos', /Mello-Roos/i.test(trueCostHtml));
+test('Has neighborhood preset chips container', /id=["']tc-chips["']/.test(trueCostHtml));
+test('Has home price input', /id=["']tc-price["']/.test(trueCostHtml));
+test('Has Mello-Roos and HOA inputs', /id=["']tc-cfd["']/.test(trueCostHtml) && /id=["']tc-hoa["']/.test(trueCostHtml));
+test('Has true monthly cost output', /id=["']tc-true["']/.test(trueCostHtml));
+test('Has advertised-vs-hidden bar', /id=["']tc-bar-adv["']/.test(trueCostHtml) && /id=["']tc-bar-hidden["']/.test(trueCostHtml));
+test('Has planning-estimate data disclaimer', /TC_VERIFIED/.test(trueCostJs) && /planning estimates|planning only/i.test(trueCostHtml));
+test('Covers Dublin + San Ramon neighborhoods', /Boulevard/.test(trueCostJs) && /Windemere/.test(trueCostJs));
+test('Dublin figures cite verified FY2024-25 admin reports', /Goodwin Consulting/.test(trueCostHtml) && /FY2024-25/.test(trueCostHtml));
+test('Boulevard Mello-Roos reflects verified figure (~$5,900/yr)', /cfdAnnual:5900/.test(trueCostJs) && /id="tc-cfd" value="5900"/.test(trueCostHtml));
+test('San Ramon special taxes labeled as estimates', /San Ramon figures are planning estimates/.test(trueCostHtml));
+test('True Cost CTA links to contact', /id=["']true-cost["'][\s\S]*?href=["']\/#contact["'][\s\S]*?<\/section>/.test(trueCostHtml));
 
 // --- Accessibility ---
 console.log('\n\x1b[36mAccessibility:\x1b[0m');
@@ -221,13 +206,11 @@ const css = readFile('css/style.css');
 console.log('\x1b[36mDesign System:\x1b[0m');
 test('Defines CSS custom properties', /--navy:/.test(css));
 test('Defines gold color', /--gold:/.test(css));
-test('Uses Playfair Display font', /Playfair Display/.test(css));
-test('Uses Inter font', /Inter/.test(css));
+test('Uses the self-hosted DM Sans font', /DM Sans/.test(css) && /fonts\/dm-sans\.woff2/.test(css));
 test('Has responsive breakpoints', /@media/.test(css));
 test('Has mobile breakpoint (768px)', /768px/.test(css));
 test('Has tablet breakpoint (1024px)', /1024px/.test(css));
 test('Has print styles', /@media print/.test(css));
-test('Has animation definitions', /@keyframes/.test(css));
 test('Has hover states', /:hover/.test(css));
 test('Has focus states', /:focus/.test(css));
 
@@ -450,9 +433,9 @@ test('About page states tech background (Netflix/Microsoft) in text and schema',
 test('Person schema lists SCCAOR membership (backs REALTOR® usage)', /"memberOf": \{[^}]*SCCAOR/.test(indexHtml) && /"memberOf": \{[^}]*SCCAOR/.test(readFile('about-manish-anand/index.html')));
 test('No "100% SFH / no condos" absolutes', !/no condos|100% focused/.test(indexHtml));
 test('Person sameAs includes Realtor.com profile', /"sameAs": \[[^\]]*"https:\/\/www\.realtor\.com\/realestateagents\/678d0ba8952d380c787c3b0f"/.test(indexHtml));
-test('Realtor.com profile linked visibly on homepage', (indexHtml.match(/href="https:\/\/www\.realtor\.com\/realestateagents\/678d0ba8952d380c787c3b0f" class="social-link"/g) || []).length === 2);
+test('Realtor.com profile linked visibly on homepage', (indexHtml.match(/href="https:\/\/www\.realtor\.com\/realestateagents\/678d0ba8952d380c787c3b0f" class="social-link"/g) || []).length === 1);
 test('Person sameAs includes Zillow profile', /"sameAs": \[[^\]]*"https:\/\/www\.zillow\.com\/profile\/homeswithmanish"/.test(indexHtml));
-test('Zillow profile linked visibly on homepage', (indexHtml.match(/href="https:\/\/www\.zillow\.com\/profile\/homeswithmanish" class="social-link"/g) || []).length === 2);
+test('Zillow profile linked visibly on homepage', (indexHtml.match(/href="https:\/\/www\.zillow\.com\/profile\/homeswithmanish" class="social-link"/g) || []).length === 1);
 test('Never links the namesake Zillow profile mkanand', !allPages.some((f) => fs.readFileSync(f, 'utf8').includes('zillow.com/profile/mkanand')));
 test('Person sameAs includes MLSListings profile', indexHtml.includes('https://www.mlslistings.com/FindAnAgent/Profile/02247006'));
 
@@ -465,8 +448,9 @@ test('Tri-Valley hub is in the sitemap', sitemapLocs.has('https://homeswithmanis
 test('Tri-Valley hub links all five Tri-Valley city pages', ['san-ramon', 'danville', 'dublin', 'pleasanton', 'livermore'].every((c) => tvHtml.includes(`href="/cities/${c}/"`)));
 test('Tri-Valley hub ties to the entity @ids', tvHtml.includes('"@id": "https://homeswithmanish.com/#manish-anand"') && tvHtml.includes('"@id": "https://homeswithmanish.com/#business"'));
 test('Tri-Valley hub has FAQPage schema', /"@type": "FAQPage"/.test(tvHtml));
-test('Tri-Valley hub sends loan questions to loanswithmanish.com, with no NMLS content', tvHtml.includes('https://www.loanswithmanish.com/') && !/NMLS/.test(tvHtml));
-test('Tri-Valley hub linked from homepage and generated footers', indexHtml.includes('href="tri-valley-realtor/"') && readFile('cities/dublin/index.html').includes('href="/tri-valley-realtor/"'));
+const withoutNotice = (html) => html.replace(/<!-- shell:lending -->[\s\S]*?<!-- \/shell:lending -->/g, '');
+test('Tri-Valley hub sends loan questions to loanswithmanish.com, with NMLS content only in the loan disclosure', tvHtml.includes('https://www.loanswithmanish.com/') && !/NMLS/.test(withoutNotice(tvHtml)));
+test('Tri-Valley hub linked from homepage and generated footers', indexHtml.includes('href="/tri-valley-realtor/"') && readFile('cities/dublin/index.html').includes('href="/tri-valley-realtor/"'));
 test('llms.txt lists the Tri-Valley hub with an absolute URL', llms.includes('(https://homeswithmanish.com/tri-valley-realtor/)'));
 test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(readFile('about-manish-anand/index.html')));
 
@@ -497,9 +481,10 @@ const latestUpdate = marketCheck.updates[marketCheck.updates.length - 1];
 const cityPagesMissingUpdate = ['san-ramon', 'pleasanton', 'danville', 'dublin', 'livermore', 'fremont', 'tracy', 'mountain-house'].filter((c) => !readFile(`cities/${c}/index.html`).includes(`href="${latestUpdate}"`));
 test('Every city page links the latest market update', !!latestUpdate && cityPagesMissingUpdate.length === 0, cityPagesMissingUpdate.join(', '));
 test('Cities index links every market update', marketCheck.updates.every((u) => readFile('cities/index.html').includes(`href="${u}"`)));
-test('Home page "Just looking?" line links the latest market update', !!latestUpdate && readFile('index.html').includes(`<a href="${latestUpdate}">`) && readFile('index.html').includes('class="hero-next"'));
-test('Home page hero offers a call button', /<div class="hero-buttons">[\s\S]*?href="tel:\+14087075324"[\s\S]*?<\/div>/.test(readFile('index.html')));
-test('Small screens show the hero headline before the lead form', !/\.hero-visual\s*\{\s*order:\s*-1/.test(readFile('css/style.css')));
+test('Home page price source links the latest market update', !!latestUpdate && readFile('index.html').includes(`<a href="${latestUpdate}">`));
+test('Home page offers a call button in the header and the closing panel', /class="header-call" href="tel:\+14087075324"/.test(indexHtml) && /id="contact">(?:(?!<\/section>)[\s\S])*?href="tel:\+14087075324"/.test(indexHtml));
+test('Hero headline comes before the portrait', indexHtml.indexOf('<h1') < indexHtml.indexOf('manish-anand.webp" alt'));
+test('Header ties the license number to Manish, not the brokerage', indexHtml.includes('Manish Anand DRE #02247006<br>MOSO Real Estate'));
 test('Tri-Valley hub links the latest market update', !!latestUpdate && readFile('tri-valley-realtor/index.html').includes(`href="${latestUpdate}"`));
 test('Market update posts carry no loan-officer content', marketCheck.updates.every((u) => !/NMLS|loan officer/i.test(readFile(`blog/${u.replace('/blog/', '')}.html`))));
 
@@ -512,9 +497,6 @@ test('Every public page loads the lead tracking script', noLeadJs.length === 0, 
 const leadJs = readFile('js/analytics.js');
 test('Lead tracking sends contact_tap for phone, text and email links', /contact_tap/.test(leadJs) && /tel\|sms\|mailto/.test(leadJs));
 test('Lead tracking sends calculator_use', /calculator_use/.test(leadJs));
-const homeJs = readFile('index.html');
-const thenAt = homeJs.indexOf("}).then(function() {\n            if (typeof gtag === 'function') gtag('event', 'generate_lead'");
-test('Home page lead forms send generate_lead on every successful submit', thenAt > 0);
 
 console.log('\n\x1b[36mSEO audit fixes (2026-12-07):\x1b[0m');
 const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -532,7 +514,7 @@ test('Sold page uses CollectionPage, not a bare RealEstateAgent', ldNodes(soldHt
 const sitePages = walkHtml(ROOT).filter((f) => !f.endsWith('DEPLOYMENT_GUIDE.html'));
 const googleFonts = sitePages.filter((f) => /fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, 'utf8')));
 test('No page loads Google Fonts (fonts are self-hosted)', googleFonts.length === 0, googleFonts.map((f) => path.relative(ROOT, f)).join(', '));
-test('Self-hosted font files exist', fs.existsSync(path.join(ROOT, 'fonts/inter-latin.woff2')) && fs.existsSync(path.join(ROOT, 'fonts/playfair-display-latin.woff2')));
+test('Self-hosted font files exist', fs.existsSync(path.join(ROOT, 'fonts/dm-sans.woff2')) && fs.existsSync(path.join(ROOT, 'fonts/dm-sans-LICENSE.txt')));
 const indexLinks = sitePages.filter((f) => /href="\/index\.html/.test(fs.readFileSync(f, 'utf8')));
 test('No internal links to /index.html (duplicate of /)', indexLinks.length === 0, indexLinks.map((f) => path.relative(ROOT, f)).join(', '));
 test('Homepage canonical matches the sitemap root URL', readFile('index.html').includes('<link rel="canonical" href="https://homeswithmanish.com/">'));
@@ -540,21 +522,25 @@ test('Sitemap has no priority or changefreq (ignored by Google)', !/<priority>|<
 
 test('No noindex Terms URL in sitemap', !readFile('sitemap.xml').includes('/terms.html</loc>'));
 const marketHome = readFile('index.html');
-const marketRows = marketHome.split('<!-- snapshot rows:start -->')[1]?.split('<!-- snapshot rows:end -->')[0] || '';
-const guideCards = marketHome.split('<!-- snapshot guides:start -->')[1]?.split('<!-- snapshot guides:end -->')[0] || '';
-const cityPaths = Array.from(guideCards.matchAll(/href="(\/cities\/[^/]+\/)"/g), (m) => m[1]);
+const marketRows = citiesHtml.split('<tbody id="market-data-body">')[1]?.split('</tbody>')[0] || '';
+const cityPaths = Array.from(marketRows.matchAll(/href="(\/cities\/[^/]+\/)"/g), (m) => m[1]);
 test('Static city guides point to published pages', cityPaths.length >= 8 &&
   cityPaths.every((href) => fs.existsSync(path.join(ROOT, href, 'index.html'))));
-test('Static home values include a dated Zillow source', (marketRows.match(/<tr>/g) || []).length >= 8 &&
-  /snapshot note:start -->Home values from Zillow ZHVI, <a [^>]+>\w+ \d{4} market report/.test(marketHome));
-test('Market table distinguishes typical value and median time', marketHome.includes('Typical SFH value (ZHVI)') &&
-  marketHome.includes('Median days on market'));
+test('Static values include a dated Zillow source', (marketRows.match(/<tr>/g) || []).length >= 8 &&
+  /Home values from Zillow ZHVI, <a [^>]+>\w+ \d{4} market report/.test(citiesHtml) && /Zillow, <a href="[^"]+">\w+ \d{4}<\/a>/.test(marketHome));
+test('Market table labels value and rent sources', citiesHtml.includes('Typical SFH value (ZHVI)') &&
+  marketRows.includes('$') && !marketRows.includes('N/A') && citiesHtml.includes('Rents are Zillow ZORI and cover all home types'));
+const mapCards = [...(marketHome.split('<!-- snapshot map:start -->')[1] || '').matchAll(/data-slug="([^"]+)"[^>]*data-value="([^"]+)" data-short="([^"]+)"/g)];
+const rounded = (v) => { const n = Number(v.replace(/[$,]/g, '')); return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1e3) + 'K'; };
+test('Home page prices match the published table', mapCards.length === 8 && mapCards.every(([, slug, value, shown]) =>
+  marketRows.includes('href="/cities/' + slug + '/"') && marketRows.includes('<td>' + value + '<') && shown === rounded(value)));
+test('Home page starts on the first city’s price', marketHome.includes('data-value>' + mapCards[0]?.[3] + '</span>'));
 for (const file of ['index.html', 'about-manish-anand/index.html']) {
   const person = ldNodes(readFile(file)).find((n) => n['@type'] === 'Person');
   test(file + ' identifies the brokerage and links Google Maps', person?.worksFor?.['@id'] === 'https://homeswithmanish.com/#brokerage' &&
     readFile(file).includes('https://maps.google.com/maps?cid='));
 }
-for (const file of ['index.html', 'services/home-buyers/index.html', 'blog/first-time-home-buyer-san-ramon.html', 'blog/how-to-buy-a-home-in-california.html']) {
+for (const file of ['about-manish-anand/index.html', 'services/home-buyers/index.html', 'blog/first-time-home-buyer-san-ramon.html', 'blog/how-to-buy-a-home-in-california.html']) {
   test(file + ' links to buyer closing costs', readFile(file).includes('href="/calculators/closing-costs/"'));
 }
 
@@ -601,8 +587,186 @@ for (const page of ['index.html', 'about-manish-anand/index.html']) {
     contactHtml.includes('mailto:manish.anand@loanfactory.com'));
 }
 
+// Local real estate services, contact paths and offer comparison.
+{
+  const run = require('node:vm').runInNewContext;
+  const seller = readFile('services/home-sellers/index.html');
+  const buyer = readFile('services/home-buyers/index.html');
+  for (const page of [seller,buyer]) {
+    const nodes = ldNodes(page);
+    const service = nodes.find(n => n['@type'] === 'Service');
+    const web = nodes.find(n => n['@type'] === 'WebPage');
+    test(service.serviceType + ' links page and service', web?.mainEntity?.['@id'] === service['@id'] &&
+      service.mainEntityOfPage?.['@id'] === web['@id'] && page.includes('rel="canonical" href="'+web.url+'"'));
+  }
+  for (const file of ['llms.txt','llms-full.txt']) {
+    test(file+' contains current service references',readFile(file).includes(readFile('tools/entity-facts.md').trim()));
+  }
+  test('Contact helper and comparison script are linked', indexHtml.includes('src="/js/contact-intent.js"') &&
+    seller.includes('src="/js/compare-offers.js"'));
+  function contact(key, draft='') {
+    const fields = {subject:{value:'',addEventListener(){}},message:{value:draft,setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'), {URLSearchParams,location:{hash:'#contact',search:'?request='+key},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    return fields;
+  }
+  for (const key of ['pricing','offers','compare','buy']) {
+    const selling = ['pricing','offers'].includes(key);
+    const fields = contact(key);
+    test('Contact path for '+key, (selling?seller:buyer).includes('/?request='+key+'#contact') &&
+      fields.subject.value === (selling?'Selling':'Buying') && !!fields.hint && !fields.message.value);
+  }
+  const draft = contact('pricing','Keep this message');
+  test('Preserve drafts and ignore unknown requests', draft.message.value==='Keep this message' &&
+    !draft.subject.value && !contact('unknown').hint);
+  const inputs = Array.from(seller.matchAll(/<input type="number"[^>]* value="([\d.]+)"/g), m=>({
+    defaultValue:m[1], valueAsNumber:Number(m[1]), validity:{valid:true}, set value(n){this.valueAsNumber=Number(n);}
+  }));
+  const result = {}, reset = {};
+  let update;
+  const panel = {hidden:true,querySelectorAll:()=>inputs,addEventListener:(_,f)=>{update=f;}};
+  const ids = {'offer-comparison':panel,'offer-result':result,'reset-offers':reset};
+  run(readFile('js/compare-offers.js'),{document:{getElementById:id=>ids[id]}});
+  const example = result.textContent;
+  test('Sample credits change which offer pays more',inputs.length===8 && !panel.hidden && example.includes('Offer B leaves $10,000.00 more'));
+  inputs[1].value=20000;
+  update();
+  test('Equal adjusted prices',result.textContent.includes('same amount'));
+  inputs[6].value=25.10;
+  inputs[7].value=0.20;
+  update();
+  test('Repairs and carrying costs include cents',result.textContent.includes('Offer A leaves $25.30 more'));
+  inputs[0].value=NaN;
+  update();
+  test('Empty amount clears stale estimate',result.textContent.startsWith('Enter'));
+  inputs[0].value=1;
+  update();
+  test('Warn about excess deductions',result.textContent.startsWith('Use a positive'));
+  reset.onclick();
+  test('Reset restores example',result.textContent===example);
+}
+
+// Keep local guides discoverable and their contact paths usable.
+{
+  const run = require('node:vm').runInNewContext;
+  const guides = [
+    ['choosing-a-listing-agent-san-ramon','san-ramon','home-sellers','pricing','Selling'],
+    ['selling-a-townhouse-in-dublin-ca','dublin','home-sellers','townhouse','Selling'],
+    ['san-ramon-vs-pleasanton-home-buyers','pleasanton','home-buyers','compare','Buying'],
+    ['east-bay-rental-property-analysis','dublin','real-estate-investors','invest','Investing'],
+    ['san-ramon-neighborhood-market-report-november-2026','san-ramon','home-sellers','neighborhood','Selling']
+  ];
+  for (const [slug,city,service,key,topic] of guides) {
+    const article = readFile('blog/'+slug+'.html');
+    const url = '/blog/'+slug;
+    const paths = ['blog/index.html','cities/'+city+'/index.html','services/'+service+'/index.html'];
+    test(slug+' has blog, city and service links',paths.every(p=>readFile(p).includes('href="'+url+'"')));
+    const post = ldNodes(article).find(n=>n['@type']==='BlogPosting');
+    test(slug+' matches headline and canonical',post?.url==='https://homeswithmanish.com'+url &&
+      article.includes('>'+post.headline+'</h1>') && readFile('llms-full.txt').includes(post.url));
+    const fields={subject:{value:'',addEventListener(){}},message:{value:'',setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'),{URLSearchParams,location:{search:'?request='+key,hash:'#contact'},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    test(slug+' has a matching inquiry prompt',article.includes('href="/?request='+key+'#contact"') &&
+      fields.subject.value===topic && !!fields.hint && !fields.message.value);
+  }
+
+  const html=readFile('blog/east-bay-rental-property-analysis.html');
+  const events={}, fields={};
+  const inputs=Array.from(html.matchAll(/<input id="(r-[a-z]+)"[^>]*value="([\d.]+)"/g),m=>
+    fields[m[1]]={valueAsNumber:Number(m[2]),defaultValue:m[2],validity:{valid:true},set value(n){this.valueAsNumber=Number(n);}});
+  const panel={hidden:true,querySelectorAll:()=>inputs,addEventListener:(key,fn)=>{events[key]=fn;}};
+  const result=fields['rental-result']={};
+  fields['rental-analysis']=fields['rental-reset']=panel;
+  run(readFile('js/rental-analysis.js'),{document:{getElementById:id=>fields[id]}});
+  const initial=result.textContent;
+  test('Rental example matches visible math',!panel.hidden && inputs.length===9 &&
+    initial.includes('-$400.00') && initial.includes('$26,400.00') && initial.includes('3.30%'));
+  fields['r-vacancy'].value=10;
+  events.input();
+  test('Vacancy stress case',result.textContent.includes('-$600.00'));
+  fields['r-debt'].value=0;
+  events.input();
+  test('Debt only changes cash flow',result.textContent.includes('$1,800.00') && result.textContent.includes('3.00%'));
+  fields['r-price'].validity.valid=false;
+  events.input();
+  test('Invalid inputs clear returns',!result.textContent.includes('Cap rate'));
+  fields['r-price'].validity.valid=true;
+  events.click();
+  test('Rental reset restores assumptions',result.textContent===initial);
+  const sent=[];
+  run(readFile('js/analytics.js'),{gtag:(...args)=>sent.push(args),location:{pathname:'/blog/example'},
+    document:{addEventListener:(key,fn)=>{events[key]=fn;}}});
+  const edit={target:{value:'54321',closest:()=>true}};
+  events.input(edit);
+  events.input(edit);
+  test('Rental usage is counted once without amounts',sent.length===1 && sent[0][1]==='calculator_use' &&
+    !JSON.stringify(sent).includes('54321'));
+  const link={hasAttribute:n=>n==='data-guide-contact',getAttribute:n=>n==='data-guide-contact'?'invest':''};
+  events.click({target:{closest:()=>link}});
+  test('An inquiry click is separate from a submitted lead',sent.length===2 && sent[1][1]==='guide_contact_click');
+}
+
+// Shared header and footer.
+const shellFile = readFile('tools/site-shell.mjs');
+const shellPages = allPages.filter((f) => !/404\.html$/.test(f));
+const noShell = shellPages.filter((f) => { const h = fs.readFileSync(f, 'utf8');
+  return (h.match(/id="siteHeader"/g) || []).length !== 1 || (h.match(/class="site-footer"/g) || []).length !== 1 ||
+    (h.match(/id="main-content"/g) || []).length !== 1 || /mobile-close|id="hamburger"/.test(h); });
+test('Every page has the shared header, footer and one skip target', noShell.length === 0, noShell.map((f) => path.relative(ROOT, f)).join(', '));
+const withLoans = allPages.filter((f) => /<!-- shell:lending -->/.test(fs.readFileSync(f, 'utf8'))).map((f) => fs.readFileSync(f, 'utf8'));
+test('Pages with loan content show both license numbers ', withLoans.length >= 15 && withLoans.map((h) => h.split('<!-- shell:lending -->')[1].split('<!-- /shell:lending -->')[0]).every((h) => h.includes('NMLS #2873088') && h.includes('NMLS #320841')));
+test('Every page shows the Equal Housing Opportunity logo once and never the Lender logo', allPages.every((f) => { const h = readFile(path.relative(ROOT, f)); return h.split('alt="Equal Housing Opportunity logo"').length === 2 && !/equal-housing-lender/.test(h); }));
+test('Homepage has one loan section, with both license numbers', !/shell:lending/.test(indexHtml) && ['NMLS #2873088', 'NMLS #320841', 'CA DRE #01771313'].every((t) => indexHtml.split('<div class="lending">')[1].split('</aside>')[0].includes(t)));
+test('Pages with a loan interest rate also show an APR', allPages.every((f) => { const text = readFile(path.relative(ROOT, f)).replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]*>/g, ' '); return !/\d% (?:interest )?rate\b/i.test(text) || /\d% APR/.test(text); }));
+test('Pages avoid safety and family-status claims about neighborhoods', allPages.every((f) => !/young famil|family-friendly|safer cit|safest|great for (?:singles|families)|top[- ]rated school|family-oriented/i.test(readFile(path.relative(ROOT, f)))));
+test('Share image exists', fs.existsSync(path.join(ROOT, 'og-image.jpg')));
+test('Sitemap lists each canonical page with its own modified date', allPages.every((f) => { const h = readFile(path.relative(ROOT, f)); const c = (h.match(/rel="canonical" href="([^"]+)"/) || [])[1]; const d = (h.match(/"dateModified": ?"([^"]+)"/) || [])[1]; return !lastmodOf.has(c) || !d || c.endsWith("/blog/") || lastmodOf.get(c) === d; }));
+test('Shared footer carries no loan-officer content', !/#\d{7}.*NMLS|NMLS #/.test(shellFile.replace(/^\/\/.*$/gm, '')));
+test('Lead forms never use no-cors', !allPages.some((f) => /no-cors['"]/.test(fs.readFileSync(f, 'utf8'))) && !/mode:/.test(readFile('js/lead-form.js')));
+
+// Lead forms, run against the real backend validation with fake data.
+async function leadFormTests() {
+  const vm = require('node:vm');
+  async function submit(fields, source, respond) {
+    const out = { gtag: 0, reset: 0, status: { className: '', textContent: '', links: [], classList: { add(c) { out.status.className += ' ' + c; } }, setAttribute() {}, append(...n) { out.status.links.push(...n); } } };
+    const button = { textContent: 'Send message', disabled: false };
+    let handler;
+    const form = { getAttribute: (k) => ({ 'data-lead': source, 'data-endpoint': 'https://example.invalid/x', 'data-success': 'Saved.' })[k],
+      querySelector: (q) => (q.includes('status') ? out.status : button), addEventListener: (_, f) => { handler = f; }, reset() { out.reset++; } };
+    vm.runInNewContext(readFile('js/lead-form.js'), { document: { querySelectorAll: () => [form], createElement: () => ({}) },
+      FormData: class { constructor() { return new Map(Object.entries(fields)); } }, Promise, JSON, Error, encodeURIComponent,
+      gtag: () => out.gtag++, fetch: async (u, o) => { out.request = o; return respond(o); } });
+    handler({ preventDefault() {} });
+    await new Promise((r) => setTimeout(r, 20));
+    out.button = button;
+    return out;
+  }
+  const saved = [];
+  const backend = { ContentService: { MimeType: { JSON: 1 }, createTextOutput: (t) => ({ t, setMimeType() { return this; } }) }, Logger: { log() {} }, console };
+  vm.createContext(backend);
+  vm.runInContext(backendJs, backend);
+  Object.assign(backend, { rateLimitCheck: () => ({ limited: false }), appendLeadToSheet: (row) => saved.push(row), addNewsletterSubscriber() {}, sendNotificationEmail() {}, sendGuideEmail() {} });
+  const live = (o) => ({ ok: true, json: async () => JSON.parse(backend.doPost({ postData: { contents: o.body } }).t) });
+
+  const contact = await submit({ fullName: 'Test Person', email: 't@example.com', phone: '', subject: 'Selling', message: 'Hello' }, 'contact', live);
+  test('Contact form is accepted by the backend and saved', saved.length === 1 && saved[0][1] === 'Test' && saved[0][2] === 'Person' && saved[0][6] === 'Selling');
+  test('Confirmation, reset and generate_lead follow a saved lead', contact.status.textContent === 'Saved.' && contact.gtag === 1 && contact.reset === 1);
+  await submit({ firstName: 'Test', email: 't@example.com', interest: 'Newsletter' }, 'newsletter', live);
+  test('Newsletter form is accepted by the backend and saved', saved.length === 2 && saved[1][7] === 'newsletter');
+  for (const [name, respond] of [['a rejection', () => ({ ok: true, json: async () => ({ success: false }) })], ['a server error', () => ({ ok: false, status: 500 })],
+    ['an unreadable reply', () => ({ ok: true, json: async () => { throw new Error('html'); } })], ['a network failure', () => { throw new Error('offline'); }]]) {
+    const r = await submit({ fullName: 'Test Person', email: 't@example.com', subject: 'Buying', message: 'Hi' }, 'contact', respond);
+    test('No success message after ' + name, r.gtag === 0 && r.reset === 0 && /didn’t send/.test(r.status.textContent) && r.status.links.length === 4 && !r.button.disabled);
+  }
+}
+
 // ==================== SUMMARY ====================
+leadFormTests().catch((e) => test('Lead form tests ran', false, e.message)).then(() => {
 console.log('\n' + '='.repeat(50));
+test('Cities page answers the price, rent and yield questions in text and schema', ldNodes(citiesHtml).filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity).filter((q) => citiesHtml.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`)).length === 3);
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
 
 if (errors.length > 0) {
@@ -612,3 +776,4 @@ if (errors.length > 0) {
 
 console.log('');
 process.exit(failed > 0 ? 1 : 0);
+});

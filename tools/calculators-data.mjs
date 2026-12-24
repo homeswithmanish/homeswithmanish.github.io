@@ -1,7 +1,7 @@
 // Calculator page definitions. Regenerate with: node tools/generate-pages.mjs
 // All figures are client-side estimates with disclaimers — no advice given.
 
-const inputCss = `width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;box-sizing:border-box;font-family:inherit;`;
+const inputCss = `width:100%;padding:12px;border:1px solid #8494A5;border-radius:4px;font-size:1rem;box-sizing:border-box;font-family:inherit;`;
 const labelCss = `display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:6px;`;
 
 const field = (id, label, attrs) =>
@@ -16,7 +16,7 @@ export const CALCULATORS = [
     title: "Home Affordability Calculator (East Bay Edition)",
     short: "How much house can I afford?",
     metaDescription:
-      "Free home affordability calculator tuned for East Bay buyers. Estimate your maximum purchase price from income, debts, down payment, and today's rates.",
+      "Free home affordability calculator tuned for East Bay buyers. Estimate your maximum purchase price from income, debts, down payment, and the interest rate you enter.",
     intro: [
       "How much house can you actually afford in the East Bay? Lenders qualify you on debt-to-income (DTI) ratios — this calculator applies the same 28/36 framework (with a stretch scenario up to 43% back-end DTI) to translate your income into a realistic price range.",
       "In markets like San Ramon and Pleasanton where medians run past $1.5M, knowing your true ceiling before you tour homes saves weeks of wasted searching — and prevents heartbreak offers.",
@@ -34,7 +34,7 @@ export const CALCULATORS = [
     js: `
       function calc() {
         var income = num('aff-income'), debts = num('aff-debts'), down = num('aff-down');
-        var rate = parseFloat(document.getElementById('aff-rate').value) || 6.5;
+        var rate = parseFloat(document.getElementById('aff-rate').value) || 7.25;
         var term = parseInt(document.getElementById('aff-term').value, 10);
         if (!income) return;
         var mIncome = income / 12;
@@ -63,7 +63,7 @@ export const CALCULATORS = [
     methodology:
       "Conservative scenario caps housing costs at 28% of gross monthly income and total debts at 36%; the stretch scenario allows up to 43% back-end DTI (common for strong files). Payment estimates include principal, interest, ~1.1% property tax, and ~0.35% insurance. Actual qualification depends on credit, reserves, loan program, and lender overlays — get pre-approved for a real number.",
     faq: [
-      { q: "What income do I need for a $1.5M house in the East Bay?", a: "As a rough rule with 20% down and rates near 7.25%, the 28% housing-cost guideline used above implies roughly $430K of household income, or about $335K at a 36% total-debt ratio with no other debts — less if you carry no debts or put more down. Run your own numbers above, then verify with a pre-approval." },
+      { q: "What income do I need for a $1.5M house in the East Bay?", a: "As a rough rule, using an example with 20% down, a 30-year fixed loan, a 7.25% interest rate and 7.25% APR (360 payments of about $8,186), the 28% housing-cost guideline used above implies roughly $430K of household income, or about $335K at a 36% total-debt ratio with no other debts — less if you carry no debts or put more down. Run your own numbers above, then verify with a pre-approval." },
       { q: "What DTI do lenders actually allow?", a: "Conventional loans commonly allow up to ~43–50% back-end DTI with strong compensating factors, but qualifying at the maximum leaves no margin. I encourage clients to shop at their comfortable payment, not their maximum approval." },
       { q: "Does this calculator include HOA or Mello-Roos?", a: "No — those vary per property. In communities like East Dublin, Tracy Hills, or Mountain House, add HOA dues and CFD assessments to the payment estimate. I model exact carrying costs on any home you're considering." },
     ],
@@ -76,7 +76,7 @@ export const CALCULATORS = [
     metaDescription:
       "Buy vs rent calculator built for Bay Area price-to-rent ratios. Compare the true 5–10 year cost of owning vs renting in San Ramon, Dublin, Tracy and beyond.",
     intro: [
-      "Price-to-rent ratios in the cities I serve run roughly 21x to 41x annual rent (Zillow ZHVI and ZORI, August 2026), which means renting is often cheaper month to month, while buying builds equity and locks in your housing cost. The right answer depends almost entirely on how long you'll stay.",
+      "Price-to-rent ratios in the cities I serve run roughly 21x to 43x annual rent (Zillow ZHVI and ZORI, October 2026), which means renting is often cheaper month to month, while buying builds equity and locks in your housing cost. The right answer depends almost entirely on how long you'll stay.",
       "This calculator compares the full cost of each path over your time horizon: rent growth on one side; mortgage interest, taxes, maintenance, selling costs, and price appreciation on the other.",
     ],
     formHtml: `
@@ -97,7 +97,7 @@ export const CALCULATORS = [
       function calc() {
         var rent = num('bvr-rent'), price = num('bvr-price');
         var downPct = (parseFloat(document.getElementById('bvr-down').value) || 20) / 100;
-        var rate = (parseFloat(document.getElementById('bvr-rate').value) || 6.5) / 100;
+        var rate = (parseFloat(document.getElementById('bvr-rate').value) || 7.25) / 100;
         var years = parseInt(document.getElementById('bvr-years').value, 10) || 7;
         var appr = (parseFloat(document.getElementById('bvr-appr').value) || 4) / 100;
         var rg = (parseFloat(document.getElementById('bvr-rentgrowth').value) || 3) / 100;
@@ -200,7 +200,7 @@ export const CALCULATORS = [
         var lender = financed ? 2200 + 750 : 0;
         var prepaidTax = price * 0.011 / 2;             // ~6 months impound
         var prepaidIns = price * 0.0035;                // year 1 premium
-        var prepaidInt = financed ? loan * 0.065 / 365 * 15 : 0;
+        var prepaidInt = financed ? loan * 0.0725 / 365 * 15 : 0;
         var prepaid = prepaidTax + prepaidIns + prepaidInt;
         var misc = 350;
         var total = escrow + title + lender + prepaid + misc;
@@ -226,7 +226,7 @@ export const CALCULATORS = [
     metaDescription:
       "Estimate property taxes for San Ramon, Dublin, Pleasanton, Tracy, Mountain House and more — including Mello-Roos/CFD assessments and the supplemental tax bill.",
     intro: [
-      "California's Prop 13 caps the base property tax at 1% of assessed value plus local voter-approved bonds — typically landing between 1.1% and 1.3% in the cities I serve. The catch: newer communities often add Mello-Roos/CFD assessments on top, which can push effective rates toward 1.6%–2% in places like Mountain House, Tracy Hills, and parts of East Dublin.",
+      "California's Prop 13 caps the base property tax at 1% of assessed value plus local voter-approved bonds — typically landing between 1.1% and 1.3% in the cities I serve. The catch: newer communities often add Mello-Roos/CFD assessments on top, which can raise the effective rate well above that in places like Mountain House, Tracy Hills and parts of East Dublin. The rates in this menu are planning assumptions, so check the parcel's tax bill.",
       "Buyers coming from older housing stock are often surprised by the difference. Estimate below, and remember the supplemental tax bill (explained under the calculator) that arrives in your first year.",
     ],
     formHtml: `
@@ -234,10 +234,10 @@ export const CALCULATORS = [
       ${selectField("pt-city", "City / Community", `
         <option value="1.14">San Ramon (established areas)</option>
         <option value="1.32">San Ramon — Dougherty Valley (with CFD)</option>
-        <option value="1.13">Pleasanton</option>
+        <option value="1.17">Pleasanton</option>
         <option value="1.11">Danville</option>
-        <option value="1.14">Dublin — West (established)</option>
-        <option value="1.45">Dublin — East (newer, with CFD)</option>
+        <option value="1.23">Dublin — West (established)</option>
+        <option value="1.55">Dublin — East (newer, with CFD)</option>
         <option value="1.14">Livermore</option>
         <option value="1.16">Fremont</option>
         <option value="1.15">Tracy (established areas)</option>
@@ -306,10 +306,10 @@ export const CALCULATORS = [
         show();
       }`,
     methodology:
-      "The plan targets your chosen down payment plus a ~2% closing-cost cushion. It doesn't model home-price appreciation working against you while you save, investment returns on your savings, or PMI trade-offs of buying sooner with less down — all three are worth a real conversation, because in appreciating markets waiting to reach 20% can cost more than PMI would.",
+      "The plan targets your chosen down payment plus a ~2% closing-cost cushion. It doesn't model home-price appreciation working against you while you save, investment returns on your savings, or PMI trade-offs of buying sooner with less down — all three are worth a real conversation, because nobody can predict prices while you save.",
     faq: [
-      { q: "Do I really need 20% down in the Bay Area?", a: "No. Conventional loans allow as little as 3–5% down (with PMI), and buyers can and do compete with 10% down. 20% avoids PMI and strengthens offers, but waiting years to reach it in an appreciating market has its own cost." },
-      { q: "What about jumbo loans?", a: "Many Tri-Valley loan amounts exceed the 2026 high-balance conforming limit ($1,249,125 in Alameda and Contra Costa counties) and use jumbo financing, which typically wants 10–20% down and stronger reserves. Tracy and Mountain House often fit within the baseline conforming limit ($832,750 in San Joaquin County for 2026) — one reason first-time buyers start there." },
+      { q: "Do I really need 20% down in the Bay Area?", a: "No. Conventional loans allow as little as 3–5% down (with PMI), and buyers can and do compete with 10% down. 20% avoids PMI and strengthens offers, but waiting also has trade-offs." },
+      { q: "What about jumbo loans?", a: "Many Tri-Valley loan amounts exceed the high-balance conforming limit in Alameda and Contra Costa counties ($1,249,125 in 2026, $1,283,100 in 2027) and use jumbo financing, which typically wants 10–20% down and stronger reserves. Tracy and Mountain House often fit within the baseline conforming limit ($832,750 in San Joaquin County for 2026, $855,400 for 2027) — one reason first-time buyers start there." },
       { q: "Can I use gift funds or RSUs?", a: "Gift funds from family are broadly allowed with documentation, and lenders increasingly count vested RSU income for tech buyers. Both need to be papered correctly — connect with a lender early (I can introduce you)." },
     ],
   },

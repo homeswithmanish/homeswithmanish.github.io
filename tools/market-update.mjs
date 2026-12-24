@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BLOG_NAV, BLOG_TAIL } from "./blog-shell.mjs";
+import { applyShell } from "./site-shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://homeswithmanish.com";
@@ -237,7 +238,11 @@ const fmtPct = (x) => `${x > 0.05 ? "+" : ""}${Math.abs(x) < 0.05 ? "0.0" : x.to
 const moved = (x, up = "up", down = "down") => (Math.abs(x) < 0.05 ? "flat" : x > 0 ? `${up} ${x.toFixed(1)}%` : `${down} ${Math.abs(x).toFixed(1)}%`);
 const listJoin = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
 
-export function renderPost(s, { prev, next } = {}) {
+export function renderPost(s, links) {
+  return applyShell(renderBody(s, links), `/blog/${marketUpdateSlug(s.month)}`);
+}
+
+function renderBody(s, { prev, next } = {}) {
   const slug = marketUpdateSlug(s.month);
   const url = `${SITE}/blog/${slug}`;
   const M = monthName(s.month);
@@ -256,8 +261,7 @@ export function renderPost(s, { prev, next } = {}) {
   const upYear = rows.filter((r) => r.yoy >= 0.05).length;
   const downYear = rows.filter((r) => r.yoy <= -0.05).length;
   const tvNames = tv.map((r) => r.name);
-  const r = s.rates;
-  const rateDelta = r.rate30 - r.yearAgoRate30;
+  // Loan Factory policy: published rates need APR and Marketing review, so the report leaves them out.
   const mh = rows.find((x) => x.geography !== "city");
   const geoNote = mh ? `${mh.name} has no city row in Zillow's home-value file, so its figures use ${mh.geography}.` : "";
   const rentMonths = [...new Set(rows.map((x) => x.rentMonth).filter(Boolean))];
@@ -284,12 +288,8 @@ export function renderPost(s, { prev, next } = {}) {
     },
     ...["san-ramon", "pleasanton", "dublin"].map((sl) => {
       const x = rows.find((y) => y.slug === sl);
-      return { q: `How much is a house in ${x.name}, CA right now?`, a: `Zillow's typical single-family home value for ${x.name} was about ${usd(x.value)} in ${M}, ${moved(x.mom)} from ${Mprev} and ${moved(x.yoy)} from ${Mago}. It is an index of typical values, not a median sale price or a quote for any specific home.` };
+      return { q: `How much is a house in ${x.name}, CA in ${M}?`, a: `Zillow's typical single-family home value for ${x.name} was about ${usd(x.value)} in ${M}, ${moved(x.mom)} from ${Mprev} and ${moved(x.yoy)} from ${Mago}. It is an index of typical values, not a median sale price or a quote for any specific home.` };
     }),
-    {
-      q: `What are mortgage rates right now?`,
-      a: `Freddie Mac's weekly survey put the average 30-year fixed rate at ${r.rate30.toFixed(2)}% for the week of ${longDate(r.week)}${r.rate15 ? ` and the 15-year at ${r.rate15.toFixed(2)}%` : ""}, compared with ${r.yearAgoRate30.toFixed(2)}% a year earlier. Individual quotes depend on credit, down payment and loan type.`,
-    },
   ];
 
   const schemas = [
@@ -371,7 +371,7 @@ export function renderPost(s, { prev, next } = {}) {
         .table-wrap { overflow-x: auto; margin: 24px 0; }
         .table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
         .table-wrap th, .table-wrap td { padding: 10px 12px; border: 1px solid #d9dde3; text-align: left; vertical-align: top; }
-        .table-wrap th { background: #0F1B2D; color: #fff; font-weight: 600; }
+        .table-wrap th { background: #0E1A26; color: #fff; font-weight: 600; }
         .table-wrap caption { caption-side: bottom; text-align: left; font-size: 0.85rem; padding-top: 8px; color: #555; }
         .post-sources li { margin-bottom: 8px; }
     </style>
@@ -434,7 +434,7 @@ ${BLOG_NAV}
                 <p>This monthly update tracks the five Tri-Valley cities (${esc(listJoin(tvNames))}) plus Fremont, Tracy and Mountain House, using Zillow's public data for ${esc(M)}, the newest month Zillow had published on ${esc(longDate(s.fetched))}. It is general information, not financial advice.</p>
 
                 <div class="post-tip">
-                    <strong>Quick take:</strong> Most expensive: ${esc(top.name)} (${usd(top.value)}). Lowest-priced Tri-Valley city: ${esc(tvLow.name)} (${usd(tvLow.value)}). Strongest month: ${esc(byMom[0].name)} (${fmtPct(byMom[0].mom)})${byMom.at(-1).mom < byMom[0].mom ? `; weakest: ${esc(byMom.at(-1).name)} (${fmtPct(byMom.at(-1).mom)})` : ""}. 30-year mortgage rate: ${r.rate30.toFixed(2)}% (Freddie Mac, week of ${esc(longDate(r.week))}).
+                    <strong>Quick take:</strong> Most expensive: ${esc(top.name)} (${usd(top.value)}). Lowest-priced Tri-Valley city: ${esc(tvLow.name)} (${usd(tvLow.value)}). Strongest month: ${esc(byMom[0].name)} (${fmtPct(byMom[0].mom)})${byMom.at(-1).mom < byMom[0].mom ? `; weakest: ${esc(byMom.at(-1).name)} (${fmtPct(byMom.at(-1).mom)})` : ""}.
                 </div>
 
                 <h2>Tri-Valley and East Bay home values, ${esc(M)}</h2>
@@ -454,10 +454,6 @@ ${sorted.map((x) => `                            <tr><td><a href="/cities/${x.sl
                 <h2>What happened in each city?</h2>
 
 ${cityLines}
-
-                <h2>Where are mortgage rates?</h2>
-
-                <p>Freddie Mac's Primary Mortgage Market Survey put the average 30-year fixed rate at ${r.rate30.toFixed(2)}% for the week of ${esc(longDate(r.week))}${r.rate15 ? `, and the 15-year fixed at ${r.rate15.toFixed(2)}%` : ""}. A year earlier (week of ${esc(longDate(r.yearAgoWeek))}) the 30-year average was ${r.yearAgoRate30.toFixed(2)}%, so it is ${Math.abs(rateDelta) < 0.005 ? "unchanged" : `${Math.abs(rateDelta).toFixed(2)} points ${rateDelta > 0 ? "higher" : "lower"}`}. These are national averages; your own rate depends on credit, down payment and loan type. To see what a payment looks like on a specific price, use the <a href="/calculators/affordability/">affordability calculator</a>.</p>
 
                 <h2>How to read these numbers</h2>
 
@@ -482,7 +478,6 @@ ${faq.map((f) => `                    <div class="post-faq-item">
                 <ul class="post-sources">
                     <li>Zillow Research, <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener noreferrer">Zillow Home Value Index (ZHVI), city and ZIP, single-family homes, middle tier, smoothed and seasonally adjusted</a>, ${esc(M)}, ${esc(Mprev)} and ${esc(Mago)}</li>
                     <li>Zillow Research, <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener noreferrer">Zillow Observed Rent Index (ZORI), city and ZIP, all home types, smoothed</a></li>
-                    <li>Freddie Mac, <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener noreferrer">Primary Mortgage Market Survey</a>, weeks of ${esc(longDate(r.week))} and ${esc(longDate(r.yearAgoWeek))}</li>
                 </ul>
 
                 ${nav ? `<p><strong>Other monthly updates:</strong> ${nav}</p>\n\n                ` : ""}<p>Related: <a href="/tri-valley-realtor/">Tri-Valley realtor guide</a> · <a href="/blog/tri-valley-east-bay-home-prices-by-city-2026">Home Prices by City</a> · <a href="/cities/">City guides</a></p>
@@ -514,16 +509,16 @@ function updateBlogIndex(updates, snapshots) {
   let html = readFileSync(file, "utf8");
   const START = "<!-- market-updates:start (generated by tools/market-update.mjs) -->";
   const END = "<!-- market-updates:end -->";
-  const desc = (s) => `Zillow home values for the five Tri-Valley cities plus Fremont, Tracy and Mountain House: change from ${monthName(addMonths(s.month, -1))} and from a year earlier, rents and mortgage rates.`;
+  const desc = (s) => `Zillow home values for the five Tri-Valley cities plus Fremont, Tracy and Mountain House: change from ${monthName(addMonths(s.month, -1))} and from a year earlier, plus rents.`;
   const cards = [...updates].reverse().map((u) => {
     const s = snapshots.find((x) => x.month === u.month);
     return `                <!-- Blog Card: ${u.title} -->
                 <article class="blog-card">
-                    <div class="blog-card-image" style="background: linear-gradient(135deg, #0F1B2D 0%, #243B5C 100%);">
+                    <div class="blog-card-image" style="background: linear-gradient(135deg, #0E1A26 0%, #22384E 100%);">
                         <svg class="blog-card-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
                     </div>
                     <div class="blog-card-body">
-                        <div class="blog-card-category" style="background-color: #0F1B2D;">Monthly Market Update</div>
+                        <div class="blog-card-category" style="background-color: #0E1A26;">Monthly Market Update</div>
                         <h3 class="blog-card-title">
                             <a href="${u.path}">${esc(u.title)}</a>
                         </h3>

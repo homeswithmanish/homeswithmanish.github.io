@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mello-Roos &amp; HOA Monthly Cost Calculator | Manish Anand</title>
+    <meta name="description" content="See what Mello-Roos special taxes and HOA dues add to the monthly cost of a home in Dublin or San Ramon. Edit every assumption.">
+    <meta name="author" content="Manish Anand">
+    <link rel="canonical" href="https://homeswithmanish.com/calculators/true-cost/">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="Homes With Manish"><meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://homeswithmanish.com/calculators/true-cost/">
+    <meta property="og:title" content="Mello-Roos &amp; HOA Monthly Cost Calculator | Manish Anand">
+    <meta property="og:description" content="See what Mello-Roos special taxes and HOA dues add to the monthly cost of a home in Dublin or San Ramon. Edit every assumption.">
+    <meta property="og:image" content="https://homeswithmanish.com/og-image.jpg">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manish Anand, East Bay real estate agent, Homes With Manish">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+      .page-hero { background: var(--navy); color: var(--white); padding: 140px 0 64px; }
+      .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; color: var(--white); }
+      .page-hero p.tagline { color: var(--gray-400); font-size: 1.15rem; max-width: 640px; }
+      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(156,203,221,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+      .content-section { padding: 56px 0; }
+      .content-section.alt { background: var(--off-white); }
+      .content-section h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.7rem; margin-bottom: 18px; }
+      .content-section p.lead { color: var(--gray-600); line-height: 1.75; margin-bottom: 16px; max-width: 780px; }
+      .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+      .info-card { background: var(--white); border: 1px solid #eee; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+      .info-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+      .info-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.65; }
+      .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
+      .check-list li { padding: 8px 0 8px 30px; position: relative; color: var(--gray-600); line-height: 1.6; }
+      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
+      .cta-band { background: var(--navy); border-radius: 18px; padding: 44px 32px; text-align: center; color: var(--white); }
+      .cta-band h2 { color: var(--white); font-family: var(--font-display); margin-bottom: 10px; }
+      .cta-band p { color: var(--gray-400); margin-bottom: 22px; }
+      .calc-card { max-width: 720px; margin: 32px auto 0; background: var(--white); border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 36px; }
+      .calc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+      .calc-results { margin-top: 28px; background: var(--navy); border-radius: 12px; padding: 22px 26px; display: none; }
+      .calc-result-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--gray-400); font-size: .95rem; }
+      .calc-result-row strong { color: var(--white); text-align: right; }
+      .calc-result-row.calc-result-total { border-bottom: 0; padding-top: 14px; }
+      .calc-result-row.calc-result-total strong { color: var(--gold); font-size: 1.15rem; }
+      .live-stat-note { font-size: .85rem; color: var(--gray-500); margin-top: 10px; }
+      .breadcrumb-bar { padding: 96px 0 0; }
+      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-500); }
+      .breadcrumb-bar a { color: var(--gray-600); text-decoration: none; }
+      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-500); }
+      .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
+      .hub-card { display: block; background: var(--white); border: 1px solid #eee; border-radius: 16px; padding: 28px; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
+      .hub-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+      .hub-card h3 { color: var(--navy); font-family: var(--font-display); font-size: 1.25rem; margin: 8px 0; }
+      .hub-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.6; }
+      .hub-card .hub-band { color: var(--gold-dark); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CK983XLXCC');
+    </script>
+      <script src="/js/analytics.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://homeswithmanish.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://homeswithmanish.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "True monthly cost",
+          "item": "https://homeswithmanish.com/calculators/true-cost/"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "True monthly cost calculator",
+      "url": "https://homeswithmanish.com/calculators/true-cost/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "author": {
+        "@id": "https://homeswithmanish.com/#manish-anand"
+      }
+    }
+    </script>
+<script src="/js/site.js" defer></script></head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a><!-- shell:header --><script>document.documentElement.classList.add("js")</script><header class="site-header" id="siteHeader"><div class="container"><a href="/" class="brand" aria-label="Homes With Manish home"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14 14 4l11 10M7 24h14"/></svg><span>Homes With Manish<small>Manish Anand DRE #02247006<br>MOSO Real Estate</small></span></a><a class="header-call" href="tel:+14087075324">Call</a><button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav">Menu</button><nav class="site-nav" id="siteNav" aria-label="Main"><a href="/services/home-buyers/">Buy</a><a href="/services/home-sellers/">Sell</a><a href="/cities/">Cities</a><a href="/about-manish-anand/">About</a><a class="btn btn-primary btn-sm" href="/#contact">Let’s talk</a></nav></div></header><!-- /shell:header -->
+    <main id="main-content">
+        <div class="breadcrumb-bar">
+            <div class="container">
+                <nav aria-label="Breadcrumb"><ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/calculators/">Calculators</a></li>
+                    <li><span aria-current="page">True monthly cost</span></li>
+                </ol></nav>
+            </div>
+        </div>
+<section class="page-hero"><div class="container"><h1>What will it really cost?</h1><p class="tagline">Mello-Roos and HOA dues, included.</p></div></section>
+<section id="true-cost"><div class="container">
+<div id="tc-chips" role="group" aria-label="Neighborhood"></div>
+<div class="tc-grid">
+<div><div class="fields"><div class="wide"><label for="tc-price">Home price</label><input id="tc-price" value="$1,600,000" type="text" inputmode="numeric" autocomplete="off"></div><div><label for="tc-down">Down payment, %</label><input id="tc-down" value="20" type="number" min="0" max="100"></div><div><label for="tc-rate">Interest rate, % (example)</label><input id="tc-rate" value="7.25" type="number" min="0" max="15" step="0.05"></div><div><label for="tc-taxrate">Base tax rate, %</label><input id="tc-taxrate" value="1.23" type="number" min="0.9" max="1.6" step="0.01"></div><div><label for="tc-ins">Insurance, $ per month</label><input id="tc-ins" value="190" type="number" min="0" max="1000" step="10"></div><div><label for="tc-cfd">Mello-Roos, $ per year</label><input id="tc-cfd" value="5900" type="number" min="0" max="10000" step="50"></div><div><label for="tc-hoa">HOA dues, $ per month</label><input id="tc-hoa" value="265" type="number" min="0" max="1500" step="5"></div></div><p id="tc-note" class="fine"></p></div>
+<div class="receipt">
+<div class="receipt-head"><span>Estimated monthly cost</span><span id="tc-hood-label"></span></div>
+<div id="tc-line-pi" class="tc-line"></div><div id="tc-line-tax" class="tc-line"></div><div id="tc-line-ins" class="tc-line"></div>
+<div class="tc-line tc-sum"><span>Typical payment estimate</span><span id="tc-advertised"></span></div>
+<div class="tc-extra"><h3>Often left out</h3><div id="tc-line-cfd" class="tc-line"></div><div id="tc-line-hoa" class="tc-line"></div></div>
+<div class="tc-total"><span>True monthly cost</span><output id="tc-true" for="tc-price tc-down tc-rate tc-taxrate tc-ins tc-cfd tc-hoa"></output></div>
+<div class="tc-bar" aria-hidden="true"><div id="tc-bar-adv"></div><div id="tc-bar-hidden"></div></div>
+<div class="tc-legend"><span>Estimate <span id="tc-adv-small"></span></span><span>Left out <span id="tc-hidden-small"></span></span></div>
+<p id="tc-power"></p>
+<a href="/#contact" class="btn btn-primary">Ask about a specific address</a>
+</div></div>
+<div class="below-tool">
+<p class="fine">Dublin special taxes: City of Dublin CFD reports (Goodwin Consulting; Boulevard FY2024-25, East Ranch FY2025-26). <strong>All figures shown are estimates for planning only</strong> — not a loan quote and not exact for any specific property. Even the Dublin special taxes drawn from FY2024-25 and FY2025-26 city reports vary by individual home size, tax zone, and parcel, and can escalate annually; San Ramon figures are planning estimates. Confirm the exact amounts on the property's current secured tax bill, its Notice of Special Tax, and HOA disclosures before making offer decisions.</p>
+<div class="fine"><p><a href="/calculators/closing-costs/">Estimate your cash to close</a> or see <a href="/calculators/">all calculators</a>.</p>
+<p style="margin-top:12px">Financing: <a href="https://www.loanswithmanish.com/" target="_blank" rel="noopener" data-mortgage-options>Loans With Manish</a>. Manish Anand, NMLS #2873088. Mortgage services through Loan Factory, Inc., NMLS #320841. <a href="mailto:manish.anand@loanfactory.com">manish.anand@loanfactory.com</a>. You may choose any lender.</p></div>
+</div></div></section>
+<link rel="stylesheet" href="/css/tools.css"><script src="/js/true-cost.js" defer></script>
+        <section class="content-section">
+            <div class="container">
+                <div class="cta-band">
+                    <h2>Let’s talk.</h2>
+                    
+                    <a href="/#contact" class="btn btn-primary btn-lg">Contact Manish</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+<!-- shell:lending --><aside class="lending-note" aria-label="Loan disclosure"><p>Manish Anand, NMLS #2873088, CA DRE #02247006. Mortgage services through Loan Factory, Inc., NMLS #320841, CA DRE #01771313. Equal Housing Lender. For education only, not an offer to lend.</p></aside><!-- /shell:lending -->
+<!-- shell:footer --><footer class="site-footer"><div class="container">
+<nav class="footer-links" aria-label="More"><a href="/calculators/">Calculators</a><a href="/blog/">Guides</a><a href="/sold/">Sold Homes</a><a href="/tri-valley-realtor/">Tri-Valley</a><a href="/services/real-estate-investors/">Investing</a><a href="/services/relocation/">Relocating</a></nav>
+<nav class="footer-links" aria-label="Cities"><a href="/cities/san-ramon/">San Ramon</a><a href="/cities/danville/">Danville</a><a href="/cities/dublin/">Dublin</a><a href="/cities/pleasanton/">Pleasanton</a><a href="/cities/livermore/">Livermore</a><a href="/cities/fremont/">Fremont</a><a href="/cities/tracy/">Tracy</a><a href="/cities/mountain-house/">Mountain House</a></nav>
+<nav class="footer-links" aria-label="Profiles"><a href="https://www.instagram.com/homeswithmanish/" class="social-link" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/homeswithmanish" class="social-link" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@HomesWithManish" class="social-link" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/manishanand-realtor/" class="social-link" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.zillow.com/profile/homeswithmanish" class="social-link" target="_blank" rel="noopener">Zillow</a><a href="https://www.realtor.com/realestateagents/678d0ba8952d380c787c3b0f" class="social-link" target="_blank" rel="noopener">Realtor.com</a></nav>
+<div class="footer-legal"><img class="ehl" src="/images/equal-housing-opportunity.webp" width="60" height="64" alt="Equal Housing Opportunity logo" loading="lazy"><div><p>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122. Equal Housing Opportunity.</p>
+<p>&copy; 2026 Homes With Manish <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Service</a></p></div></div></div></footer><!-- /shell:footer -->
+
+    <script>
+    (function() {
+      var faqs = document.querySelectorAll('.faq-toggle');
+      faqs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var item = btn.parentElement;
+          var open = item.classList.contains('active');
+          item.classList.toggle('active', !open);
+          btn.setAttribute('aria-expanded', String(!open));
+          var icon = btn.querySelector('.faq-icon');
+          if (icon) icon.textContent = open ? '+' : '−';
+        });
+      });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Cost tool, price table, questions and forms. Loaded only by pages that use them. */
+.fine { font-size: .9rem; color: var(--gray-600); line-height: 1.55; }
+/* What the payment estimate leaves out */
+.tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 32px; align-items: start; }
+#tc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.tc-chip { min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1px solid var(--gray-300); background: var(--white); color: var(--navy); font-weight: 500; transition: var(--transition); }
+.tc-chip:hover { border-color: var(--navy); }
+.tc-chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+.fields .wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #8494A5; border-radius: 12px; background: var(--white); font-size: 1rem; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-radius: 8px; }
+#tc-note { margin-top: 20px; }
+.receipt { background: var(--off-white); border-radius: var(--radius); padding: clamp(22px, 3vw, 40px); font-variant-numeric: tabular-nums; }
+.receipt-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 14px; font-weight: 550; color: var(--navy); }
+.tc-line { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-top: 1px solid var(--gray-200); }
+.tc-line small { display: block; font-size: .85rem; color: var(--gray-600); }
+.tc-line .v { font-weight: 500; color: var(--navy); }
+.tc-sum { font-weight: 550; color: var(--navy); border-top-color: var(--navy); }
+.tc-extra { margin-top: 14px; padding: 16px 20px 8px; border-radius: 12px; background: #D8E8EF; color: var(--navy); }
+.tc-extra h3 { font-size: 1.05rem; font-weight: 550; margin-bottom: 8px; }
+.tc-extra .tc-line { border-color: #B3CEDA; }
+.tc-extra .tc-line small { color: #2F4657; }
+.tc-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 16px; margin-top: 22px; color: var(--navy); font-weight: 550; }
+#tc-true { font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 450; letter-spacing: -.04em; line-height: 1.1; }
+.tc-bar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; margin: 12px 0 10px; }
+#tc-bar-adv { background: var(--navy); } #tc-bar-hidden { background: #3F9CC0; }
+.tc-legend { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; }
+#tc-power { margin: 16px 0 22px; font-size: .95rem; }
+.below-tool { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px 56px; margin-top: 32px; }
+
+/* Prices */
+.table-wrap { margin-top: 32px; }
+.prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prices caption { text-align: left; padding-bottom: 14px; }
+.prices th { text-align: left; font-weight: 500; color: var(--gray-600); padding: 10px 16px 10px 0; border-bottom: 1px solid var(--navy); vertical-align: bottom; }
+.prices td, .prices tbody th { padding: 15px 16px 15px 0; border-bottom: 1px solid var(--gray-200); color: var(--navy); font-size: 1.05rem; }
+.prices tbody th { font-weight: 550; font-size: 1.15rem; letter-spacing: -.02em; }
+.prices tbody th a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 2px 0; }
+.prices .bar { display: block; height: 4px; margin-top: 8px; background: var(--sand-deep); width: calc(var(--w) * 1%); }
+.prices th:nth-child(n+3), .prices td:nth-child(n+3) { text-align: right; }
+.updates { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 56px; align-items: end; margin-top: 40px; padding: 28px; border-radius: var(--radius); background: var(--off-white); }
+.updates form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 12px; align-items: end; }
+.updates [role="status"] { grid-column: 1 / -1; }
+
+/* Questions */
+.questions { margin-top: 24px; }
+.questions details { border-top: 1px solid var(--gray-200); }
+.questions summary { cursor: pointer; padding: 18px 0; font-weight: 550; font-size: 1.12rem; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; color: var(--navy); }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: '+'; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--gold-dark); }
+.questions details[open] summary::after { content: '−'; }
+.questions details p { padding: 0 0 20px; }
+
+/* Form replies */
+#request-hint { margin-top: 8px; font-size: .95rem; }
+.form-status { margin-top: 14px; font-weight: 550; }
+.form-status:empty { display: none; }
+.form-status.ok { color: var(--green-dark); }
+.form-status.error { color: var(--red); }
+.form-status a { text-decoration: underline; }
+
+@media (max-width: 960px) { .tc-grid, .below-tool, .updates { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) { .updates { padding: 20px; } .updates form { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .prices th, .prices td, .prices tbody th { padding-right: 8px; font-size: .95rem; } .fields { gap: 14px 12px; } }

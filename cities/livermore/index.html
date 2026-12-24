@@ -15,16 +15,15 @@
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manish Anand, East Bay real estate agent, Homes With Manish">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230F1B2D' width='32' height='32'/><path fill='%23C9A96E' d='M16 4l8 8v12H8V12l8-8z'/></svg>">
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
 
     <style>
       .page-hero { background: var(--navy); color: var(--white); padding: 140px 0 64px; }
       .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; color: var(--white); }
       .page-hero p.tagline { color: var(--gray-400); font-size: 1.15rem; max-width: 640px; }
-      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(201,169,110,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(156,203,221,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
       .content-section { padding: 56px 0; }
       .content-section.alt { background: var(--off-white); }
       .content-section h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.7rem; margin-bottom: 18px; }
@@ -35,7 +34,7 @@
       .info-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.65; }
       .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
       .check-list li { padding: 8px 0 8px 30px; position: relative; color: var(--gray-600); line-height: 1.6; }
-      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
       .cta-band { background: var(--navy); border-radius: 18px; padding: 44px 32px; text-align: center; color: var(--white); }
       .cta-band h2 { color: var(--white); font-family: var(--font-display); margin-bottom: 10px; }
       .cta-band p { color: var(--gray-400); margin-bottom: 22px; }
@@ -46,18 +45,17 @@
       .calc-result-row strong { color: var(--white); text-align: right; }
       .calc-result-row.calc-result-total { border-bottom: 0; padding-top: 14px; }
       .calc-result-row.calc-result-total strong { color: var(--gold); font-size: 1.15rem; }
-      .live-stat-note { font-size: .85rem; color: var(--gray-400); margin-top: 10px; }
+      .live-stat-note { font-size: .85rem; color: var(--gray-500); margin-top: 10px; }
       .breadcrumb-bar { padding: 96px 0 0; }
-      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-400); }
+      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-500); }
       .breadcrumb-bar a { color: var(--gray-600); text-decoration: none; }
-      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-400); }
+      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-500); }
       .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
       .hub-card { display: block; background: var(--white); border: 1px solid #eee; border-radius: 16px; padding: 28px; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
       .hub-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
       .hub-card h3 { color: var(--navy); font-family: var(--font-display); font-size: 1.25rem; margin: 8px 0; }
       .hub-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.6; }
-      .hub-card .hub-emoji { font-size: 1.8rem; }
-      .hub-card .hub-band { color: var(--gold); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
+      .hub-card .hub-band { color: var(--gold-dark); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
     <script>
@@ -103,7 +101,7 @@
           "name": "How much does a house cost in Livermore?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure."
+            "text": "Single-family values typically range $1.0M–$1.2M — check the price table on my Cities page for the latest monthly Zillow ZHVI figure."
           }
         },
         {
@@ -111,7 +109,7 @@
           "name": "Is Livermore a good place to invest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It offers some of the better gross yields in the Tri-Valley plus solid appreciation. Tracy yields more cash flow; San Ramon appreciates faster; Livermore sits usefully between."
+            "text": "It depends on your goals. Lower prices than most of the Tri-Valley can help rental yields, but future values can’t be predicted. I can run the numbers on a specific property."
           }
         },
         {
@@ -119,7 +117,7 @@
           "name": "How are Livermore schools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Livermore Valley Joint Unified performs solidly — not as high-ranked as SRVUSD or Pleasanton, but strong relative to the home-price discount, which is exactly the trade many families choose."
+            "text": "Livermore Valley Joint Unified serves the city. See the California School Dashboard for each school’s results, and confirm the assigned schools for an address with the district."
           }
         },
         {
@@ -141,7 +139,7 @@
       "url": "https://homeswithmanish.com/cities/livermore/",
       "name": "Livermore Real Estate Agent & Home Guide | Manish Anand",
       "description": "Livermore realtor Manish Anand's local guide: home prices, LVJUSD schools, neighborhoods, wine country living, ACE train commutes and rental yields.",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@id": "https://homeswithmanish.com/#website"
       },
@@ -185,41 +183,11 @@
       }
     }
     </script>
-</head>
+<script src="/js/site.js" defer></script></head>
 <body>
 
-    <header class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
-                </a>
-            </div>
-            <nav class="nav-links">
-                <a href="/about-manish-anand/">About</a>
-                <a href="/cities/">Cities</a>
-                <a href="/#market">Market Data</a>
-                <a href="/calculators/">Calculators</a>
-                <a href="/blog/">Blog</a>
-                <a href="/#faq">FAQ</a>
-                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
-            </nav>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
-    <div class="mobile-menu" id="mobileMenu">
-        <span class="mobile-close" id="mobileClose">✕</span>
-        <a href="/about-manish-anand/">About</a>
-        <a href="/cities/">Cities</a>
-        <a href="/#market">Market Data</a>
-        <a href="/calculators/">Calculators</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/#contact">Get Free Consultation</a>
-    </div>
-    <main>
+    <a href="#main-content" class="skip-link">Skip to content</a><!-- shell:header --><script>document.documentElement.classList.add("js")</script><header class="site-header" id="siteHeader"><div class="container"><a href="/" class="brand" aria-label="Homes With Manish home"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14 14 4l11 10M7 24h14"/></svg><span>Homes With Manish<small>Manish Anand DRE #02247006<br>MOSO Real Estate</small></span></a><a class="header-call" href="tel:+14087075324">Call</a><button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav">Menu</button><nav class="site-nav" id="siteNav" aria-label="Main"><a href="/services/home-buyers/">Buy</a><a href="/services/home-sellers/">Sell</a><a href="/cities/" aria-current="true">Cities</a><a href="/about-manish-anand/">About</a><a class="btn btn-primary btn-sm" href="/#contact">Let’s talk</a></nav></div></header><!-- /shell:header -->
+    <main id="main-content">
         <div class="breadcrumb-bar">
             <div class="container">
                 <nav aria-label="Breadcrumb"><ol>
@@ -232,21 +200,25 @@
 
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">🍷 CITY GUIDE</div>
                 <h1>Living in Livermore, California</h1>
-                <p class="tagline">Wine country value on the Tri-Valley's east edge</p>
                 <div class="price-band">Typical single-family value: $1,093,343 · October 2026</div>
-                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
-                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
-                <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/cities/#market" style="color:var(--gold);">full market table</a></p>
+                <p class="live-stat-note">By <a href="/about-manish-anand/" style="color:var(--gold);">Manish Anand</a>, REALTOR® (CA DRE #02247006) · Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+                <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Contact Manish</a>
             </div>
         </section>
 
         <section class="content-section">
             <div class="container">
                 <p class="lead"><a data-moso-area="livermore" href="https://moso.com/u/manish-manoharlal-anand/homes?areas=livermore" target="_blank" rel="noopener" style="text-decoration:underline">Search Livermore homes for sale on MOSO</a>. Open a listing to ask me a question or request a tour. Some listings may be unavailable in this search.</p>
-                <p class="lead">Livermore delivers the Tri-Valley lifestyle at a meaningful discount: single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.</p>
-                <p class="lead">It's also a two-sided market — families upgrading within the Tri-Valley on one side, and investors chasing the area's better rental yields on the other. South Livermore near the vineyards commands the premium.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>Livermore at a glance</h2>
+                <p class="lead">Livermore delivers the Tri-Valley lifestyle at a meaningful discount: single-family values typically run $1.0M–$1.2M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.</p>
+                <p class="lead">It's also a two-sided market — people moving within the Tri-Valley on one side, and investors looking at rents on the other. South Livermore near the vineyards commands the premium.</p>
                 <div class="card-grid">
                     <div class="info-card"><h3>Value</h3><p>Meaningfully more attainable than Pleasanton or San Ramon while staying inside the Tri-Valley.</p></div>
                     <div class="info-card"><h3>Wine country</h3><p>50+ wineries in the Livermore Valley AVA, plus a lively renovated downtown.</p></div>
@@ -258,7 +230,6 @@
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">EDUCATION</div>
                 <h2>Schools in Livermore</h2>
                 <p class="lead"><strong>Livermore Valley Joint Unified School District (LVJUSD).</strong> LVJUSD performs solidly, with Granada and Livermore High anchoring two feeder patterns. School quality is strong relative to the price discount versus neighboring districts.</p>
                 <ul class="check-list">
@@ -272,7 +243,6 @@
 
         <section class="content-section">
             <div class="container">
-                <div class="section-label">GETTING AROUND</div>
                 <h2>Commute &amp; Connectivity</h2>
                 <p class="lead">Livermore is the eastern end of the Tri-Valley commute: ACE train service, I-580 access, and a short drive to BART.</p>
                 <ul class="check-list">
@@ -286,7 +256,6 @@
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">NEIGHBORHOODS</div>
                 <h2>Where to Look in Livermore</h2>
                 <div class="card-grid">
                     <div class="info-card"><h3>South Livermore</h3><p>Vineyard-adjacent neighborhoods and newer homes — the city's premium tier.</p></div>
@@ -306,9 +275,8 @@
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">INVESTOR LENS</div>
                 <h2>Livermore for Investors</h2>
-                <p class="lead">Livermore pairs Tri-Valley appreciation with gross yields that often beat San Ramon and Pleasanton — a practical middle path between cash flow and growth.</p>
+                <p class="lead">Prices in Livermore are usually lower than in San Ramon and Pleasanton, which can help rental yields. Test the numbers for the exact property.</p>
                 <p class="lead">Run the numbers yourself: <a href="/calculators/affordability/">affordability</a>, <a href="/calculators/buy-vs-rent/">buy vs rent</a>, and <a href="/calculators/property-tax/">property tax</a> calculators — or ask me for a full analysis on any property.</p>
                 <p class="lead"><strong>Related reading:</strong> <a href="/blog/tri-valley-market-update-october-2026">Latest: October 2026 market update</a> · <a href="/blog/home-insurance-wildfire-zones-tri-valley">Wildfire Zones &amp; Home Insurance in Tri-Valley</a> · <a href="/blog/property-taxes-buying-tri-valley">Property Taxes When You Buy in the Tri-Valley</a> · <a href="/blog/tri-valley-east-bay-home-prices-by-city-2026">Home Prices by City (2026)</a> · <a href="/blog/ace-train-commute-tracy-livermore-silicon-valley">ACE Train Commute Guide to Silicon Valley</a> · <a href="/blog/how-to-buy-a-home-in-california">How to Buy a Home in California</a></p>
             </div>
@@ -316,20 +284,19 @@
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">FREQUENTLY ASKED</div>
                 <h2>Common Questions</h2>
                 <div class="faq-wrapper">
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>How much does a house cost in Livermore?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">Single-family values typically range $1.1M–$1.3M — check my homepage market table for the live Zillow ZHVI figure.</div>
+                        <div class="faq-content">Single-family values typically range $1.0M–$1.2M — check the price table on my Cities page for the latest monthly Zillow ZHVI figure.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>Is Livermore a good place to invest?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">It offers some of the better gross yields in the Tri-Valley plus solid appreciation. Tracy yields more cash flow; San Ramon appreciates faster; Livermore sits usefully between.</div>
+                        <div class="faq-content">It depends on your goals. Lower prices than most of the Tri-Valley can help rental yields, but future values can’t be predicted. I can run the numbers on a specific property.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>How are Livermore schools?</span><span class="faq-icon">+</span></button>
-                        <div class="faq-content">Livermore Valley Joint Unified performs solidly — not as high-ranked as SRVUSD or Pleasanton, but strong relative to the home-price discount, which is exactly the trade many families choose.</div>
+                        <div class="faq-content">Livermore Valley Joint Unified serves the city. See the California School Dashboard for each school’s results, and confirm the assigned schools for an address with the district.</div>
                     </div>
                     <div class="faq-item">
                         <button class="faq-toggle" aria-expanded="false"><span>What's the Livermore commute like?</span><span class="faq-icon">+</span></button>
@@ -357,81 +324,23 @@
         <section class="content-section">
             <div class="container">
                 <div class="cta-band">
-                    <h2>Let's Talk Strategy</h2>
-                    <p>Free consultation, zero pressure. Market analysis, financing guidance, and a plan built around your goals.</p>
-                    <a href="/#contact" class="btn btn-primary btn-lg">Get Your Free Consultation</a>
+                    <h2>Let’s talk.</h2>
+                    
+                    <a href="/#contact" class="btn btn-primary btn-lg">Contact Manish</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="44" width="150" style="height:44px;width:auto;margin-bottom:12px;">
-                    <p>Data-driven real estate expertise for buyers, sellers, and investors across the East Bay. Your trusted partner in finding home.</p>
-                </div>
-                <div>
-                    <h4>Explore</h4>
-                    <div class="footer-links">
-                        <a href="/about-manish-anand/">About</a>
-                        <a href="/tri-valley-realtor/">Tri-Valley Realtor</a>
-                        <a href="/cities/">City Guides</a><a href="/sold/">Sold Homes</a>
-                        <a href="/calculators/">Calculators</a>
-                        <a href="/blog/">Blog</a>
-                        <a href="/#contact">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Cities</h4>
-                    <div class="footer-links">
-                        <a href="/cities/san-ramon/">San Ramon</a>
-                        <a href="/cities/pleasanton/">Pleasanton</a>
-                        <a href="/cities/danville/">Danville</a>
-                        <a href="/cities/dublin/">Dublin</a>
-                        <a href="/cities/livermore/">Livermore</a>
-                        <a href="/cities/fremont/">Fremont</a>
-                        <a href="/cities/tracy/">Tracy</a>
-                        <a href="/cities/mountain-house/">Mountain House</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Calculators</h4>
-                    <div class="footer-links">
-                        <a href="/calculators/affordability/">How much house can I afford?</a>
-                        <a href="/calculators/buy-vs-rent/">Should I buy or keep renting?</a>
-                        <a href="/calculators/closing-costs/">What will I pay at closing?</a>
-                        <a href="/calculators/property-tax/">What will my property taxes be?</a>
-                        <a href="/calculators/down-payment/">How long until I can buy?</a>
-                        <a href="/calculators/sell-to-net/">What should I list to net my goal?</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
-                <div class="footer-legal">
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <a href="/terms.html">Terms of Service</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- shell:footer --><footer class="site-footer"><div class="container">
+<nav class="footer-links" aria-label="More"><a href="/calculators/">Calculators</a><a href="/blog/">Guides</a><a href="/sold/">Sold Homes</a><a href="/tri-valley-realtor/">Tri-Valley</a><a href="/services/real-estate-investors/">Investing</a><a href="/services/relocation/">Relocating</a></nav>
+<nav class="footer-links" aria-label="Cities"><a href="/cities/san-ramon/">San Ramon</a><a href="/cities/danville/">Danville</a><a href="/cities/dublin/">Dublin</a><a href="/cities/pleasanton/">Pleasanton</a><a href="/cities/livermore/">Livermore</a><a href="/cities/fremont/">Fremont</a><a href="/cities/tracy/">Tracy</a><a href="/cities/mountain-house/">Mountain House</a></nav>
+<nav class="footer-links" aria-label="Profiles"><a href="https://www.instagram.com/homeswithmanish/" class="social-link" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/homeswithmanish" class="social-link" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@HomesWithManish" class="social-link" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/manishanand-realtor/" class="social-link" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.zillow.com/profile/homeswithmanish" class="social-link" target="_blank" rel="noopener">Zillow</a><a href="https://www.realtor.com/realestateagents/678d0ba8952d380c787c3b0f" class="social-link" target="_blank" rel="noopener">Realtor.com</a></nav>
+<div class="footer-legal"><img class="ehl" src="/images/equal-housing-opportunity.webp" width="60" height="64" alt="Equal Housing Opportunity logo" loading="lazy"><div><p>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122. Equal Housing Opportunity.</p>
+<p>&copy; 2026 Homes With Manish <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Service</a></p></div></div></div></footer><!-- /shell:footer -->
 
     <script>
     (function() {
-      var navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', function() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-      });
-      var hamburger = document.getElementById('hamburger');
-      var mobileMenu = document.getElementById('mobileMenu');
-      var mobileClose = document.getElementById('mobileClose');
-      hamburger.addEventListener('click', function() { mobileMenu.classList.add('active'); });
-      mobileClose.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
-      mobileMenu.addEventListener('click', function(e) {
-        if (e.target.tagName === 'A' || e.target === mobileMenu) { mobileMenu.classList.remove('active'); }
-      });
       var faqs = document.querySelectorAll('.faq-toggle');
       faqs.forEach(function(btn) {
         btn.addEventListener('click', function() {

@@ -13,7 +13,7 @@ const COUNTY = {
 };
 
 // Date this page's content was last reviewed. Change it only when the copy changes.
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-24";
 
 export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote, latestUpdate }) {
   const cities = TRI_VALLEY.map((slug) => CITIES.find((c) => c.slug === slug));
@@ -28,7 +28,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
     },
     {
       q: "How much does a house cost in the Tri-Valley?",
-      a: `Typical single-family home values run from ${byName("livermore").priceBand} in Livermore and ${byName("dublin").priceBand} in Dublin to ${byName("san-ramon").priceBand} in San Ramon and Pleasanton and ${byName("danville").priceBand} in Danville. Current monthly figures from Zillow are on the homepage market table.`,
+      a: `Typical single-family home values run from ${byName("livermore").priceBand} in Livermore and ${byName("dublin").priceBand} in Dublin to ${byName("san-ramon").priceBand} in San Ramon and Pleasanton and ${byName("danville").priceBand} in Danville. Current monthly figures from Zillow are in the price table on the Cities page.`,
     },
     {
       q: "Which school districts serve the Tri-Valley?",
@@ -59,7 +59,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">TRI-VALLEY REAL ESTATE</div>
+                <div class="section-label" style="color:var(--gold);">Tri-Valley real estate</div>
                 <h1>Tri-Valley Realtor Manish Anand</h1>
                 <p class="tagline">A San Ramon-based REALTOR&reg; for buyers, sellers and investors in San Ramon, Danville, Dublin, Pleasanton and Livermore, with clear numbers on every home.</p>
                 ${updatedNote(UPDATED)}
@@ -78,7 +78,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                         </tbody>
                     </table>
                 </div>
-                <p class="live-stat-note">Ranges match the city guides. Live monthly Zillow values are in the <a href="/#market">market table</a>.</p>
+                <p class="live-stat-note">Ranges match the city guides. Live monthly Zillow values are in the <a href="/cities/#market">market table</a>.</p>
             </div>
         </section>
         <section class="content-section alt">
@@ -88,7 +88,7 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                 <div class="card-grid">
                     <div class="info-card"><h3>Buyers</h3><p>Compare cities and school boundaries side by side, then write offers priced from recent comparable sales. <a href="/services/home-buyers/">Buyer services</a></p></div>
                     <div class="info-card"><h3>Sellers</h3><p>Pricing from the comps, a net-proceeds estimate before listing, and preparation that fits the neighborhood. <a href="/services/home-sellers/">Seller services</a></p></div>
-                    <div class="info-card"><h3>Investors</h3><p>Single-family rental analysis with real yields, Mello-Roos and long-term appreciation in view. <a href="/services/real-estate-investors/">Investor services</a></p></div>
+                    <div class="info-card"><h3>Investors</h3><p>Single-family rental analysis with real yields, dues and Mello-Roos included. <a href="/services/real-estate-investors/">Investor services</a></p></div>
                     <div class="info-card"><h3>Relocating</h3><p>Moving for Bishop Ranch, Hacienda or Silicon Valley work? Commute and school trade-offs, city by city. <a href="/services/relocation/">Relocation help</a></p></div>
                 </div>
             </div>
@@ -98,7 +98,6 @@ export function triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSch
                 <h2>Tri-Valley city and neighborhood guides</h2>
                 <div class="hub-grid">
                     ${cities.map((c) => `<a class="hub-card" href="/cities/${c.slug}/">
-                        <span class="hub-emoji">${c.emoji}</span>
                         <h3>${esc(c.name)} Real Estate</h3>
                         <p>${esc(c.tagline)}</p>
                         <span class="hub-band">Single-family home range: ${esc(c.priceBand)}</span>

@@ -3,6 +3,9 @@
 // Output: cities/<slug>/index.html, cities/index.html,
 //         calculators/<slug>/index.html, calculators/index.html
 
+import { trueCostPage } from "./true-cost-page.mjs";
+import { applyShell } from "./site-shell.mjs";
+import { TOWNS, project, W, H } from "./map-points.mjs";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,96 +66,16 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 // Shared layout (mirrors the shell used by index.html / blog pages)
 // ---------------------------------------------------------------------------
 
+// Header and footer come from tools/site-shell.mjs; write() fills these markers.
 const NAV = `
-    <header class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
-                </a>
-            </div>
-            <nav class="nav-links">
-                <a href="/about-manish-anand/">About</a>
-                <a href="/cities/">Cities</a>
-                <a href="/#market">Market Data</a>
-                <a href="/calculators/">Calculators</a>
-                <a href="/blog/">Blog</a>
-                <a href="/#faq">FAQ</a>
-                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
-            </nav>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
-    <div class="mobile-menu" id="mobileMenu">
-        <span class="mobile-close" id="mobileClose">✕</span>
-        <a href="/about-manish-anand/">About</a>
-        <a href="/cities/">Cities</a>
-        <a href="/#market">Market Data</a>
-        <a href="/calculators/">Calculators</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/#contact">Get Free Consultation</a>
-    </div>`;
+    <!-- shell:header --><!-- /shell:header -->`;
 
 const FOOTER = `
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="/images/logo.svg" alt="Homes With Manish" height="44" width="150" style="height:44px;width:auto;margin-bottom:12px;">
-                    <p>Data-driven real estate expertise for buyers, sellers, and investors across the East Bay. Your trusted partner in finding home.</p>
-                </div>
-                <div>
-                    <h4>Explore</h4>
-                    <div class="footer-links">
-                        <a href="/about-manish-anand/">About</a>
-                        <a href="/tri-valley-realtor/">Tri-Valley Realtor</a>
-                        <a href="/cities/">City Guides</a><a href="/sold/">Sold Homes</a>
-                        <a href="/calculators/">Calculators</a>
-                        <a href="/blog/">Blog</a>
-                        <a href="/#contact">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Cities</h4>
-                    <div class="footer-links">
-                        ${CITIES.map((c) => `<a href="/cities/${c.slug}/">${c.name}</a>`).join("\n                        ")}
-                    </div>
-                </div>
-                <div>
-                    <h4>Calculators</h4>
-                    <div class="footer-links">
-                        ${CALCULATORS.map((c) => `<a href="/calculators/${c.slug}/">${c.short}</a>`).join("\n                        ")}
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
-                <div class="footer-legal">
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <a href="/terms.html">Terms of Service</a>
-                </div>
-            </div>
-        </div>
-    </footer>`;
+    <!-- shell:footer --><!-- /shell:footer -->`;
 
 const BASE_JS = `
     <script>
     (function() {
-      var navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', function() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-      });
-      var hamburger = document.getElementById('hamburger');
-      var mobileMenu = document.getElementById('mobileMenu');
-      var mobileClose = document.getElementById('mobileClose');
-      hamburger.addEventListener('click', function() { mobileMenu.classList.add('active'); });
-      mobileClose.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
-      mobileMenu.addEventListener('click', function(e) {
-        if (e.target.tagName === 'A' || e.target === mobileMenu) { mobileMenu.classList.remove('active'); }
-      });
       var faqs = document.querySelectorAll('.faq-toggle');
       faqs.forEach(function(btn) {
         btn.addEventListener('click', function() {
@@ -172,7 +95,7 @@ const PAGE_CSS = `
       .page-hero { background: var(--navy); color: var(--white); padding: 140px 0 64px; }
       .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; color: var(--white); }
       .page-hero p.tagline { color: var(--gray-400); font-size: 1.15rem; max-width: 640px; }
-      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(201,169,110,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+      .page-hero .price-band { display:inline-block; margin-top:18px; background: rgba(156,203,221,.15); border:1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
       .content-section { padding: 56px 0; }
       .content-section.alt { background: var(--off-white); }
       .content-section h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.7rem; margin-bottom: 18px; }
@@ -183,7 +106,7 @@ const PAGE_CSS = `
       .info-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.65; }
       .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
       .check-list li { padding: 8px 0 8px 30px; position: relative; color: var(--gray-600); line-height: 1.6; }
-      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+      .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
       .cta-band { background: var(--navy); border-radius: 18px; padding: 44px 32px; text-align: center; color: var(--white); }
       .cta-band h2 { color: var(--white); font-family: var(--font-display); margin-bottom: 10px; }
       .cta-band p { color: var(--gray-400); margin-bottom: 22px; }
@@ -194,18 +117,17 @@ const PAGE_CSS = `
       .calc-result-row strong { color: var(--white); text-align: right; }
       .calc-result-row.calc-result-total { border-bottom: 0; padding-top: 14px; }
       .calc-result-row.calc-result-total strong { color: var(--gold); font-size: 1.15rem; }
-      .live-stat-note { font-size: .85rem; color: var(--gray-400); margin-top: 10px; }
+      .live-stat-note { font-size: .85rem; color: var(--gray-500); margin-top: 10px; }
       .breadcrumb-bar { padding: 96px 0 0; }
-      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-400); }
+      .breadcrumb-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: .85rem; color: var(--gray-500); }
       .breadcrumb-bar a { color: var(--gray-600); text-decoration: none; }
-      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-400); }
+      .breadcrumb-bar li + li::before { content: "›"; margin-right: 6px; color: var(--gray-500); }
       .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 36px; }
       .hub-card { display: block; background: var(--white); border: 1px solid #eee; border-radius: 16px; padding: 28px; text-decoration: none; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
       .hub-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
       .hub-card h3 { color: var(--navy); font-family: var(--font-display); font-size: 1.25rem; margin: 8px 0; }
       .hub-card p { color: var(--gray-600); font-size: .95rem; line-height: 1.6; }
-      .hub-card .hub-emoji { font-size: 1.8rem; }
-      .hub-card .hub-band { color: var(--gold); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
+      .hub-card .hub-band { color: var(--gold-dark); font-weight: 700; font-size: .95rem; margin-top: 10px; display: block; }
     </style>`;
 
 function layout({ title, seoTitle: seoTitleIn, description, canonicalPath, breadcrumbs, schemas, body }) {
@@ -271,9 +193,9 @@ ${body}
         <section class="content-section">
             <div class="container">
                 <div class="cta-band">
-                    <h2>Let's Talk Strategy</h2>
-                    <p>Free consultation, zero pressure. Market analysis, financing guidance, and a plan built around your goals.</p>
-                    <a href="/#contact" class="btn btn-primary btn-lg">Get Your Free Consultation</a>
+                    <h2>Let’s talk.</h2>
+                    
+                    <a href="/#contact" class="btn btn-primary btn-lg">Contact Manish</a>
                 </div>
             </div>
         </section>
@@ -298,7 +220,6 @@ const faqSchema = (faq) => ({
 const faqHtml = (faq) => `
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">FREQUENTLY ASKED</div>
                 <h2>Common Questions</h2>
                 <div class="faq-wrapper">
                     ${faq.map((f) => `<div class="faq-item">
@@ -356,19 +277,23 @@ function cityPage(city) {
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">${city.emoji} CITY GUIDE</div>
                 <h1>Living in ${city.name}, California</h1>
-                <p class="tagline">${esc(city.tagline)}</p>
                 <div class="price-band">${typicalValue(city)}</div>
-                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/#market" style="color:var(--gold);">full market table</a></p>
+                <p class="live-stat-note">Zillow Home Value Index (ZHVI) · <span id="latest-zhvi"></span>See the <a href="/cities/#market" style="color:var(--gold);">full market table</a></p>
                 ${updatedNote(city.updated)}
-                <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Get Your Free Consultation</a>
+                <a href="/#contact" class="btn btn-primary" style="margin-top:20px;">Contact Manish</a>
             </div>
         </section>
 
         <section class="content-section">
             <div class="container">
                 <p class="lead"><a data-moso-area="${city.slug}" href="https://moso.com/u/manish-manoharlal-anand/homes?areas=${city.slug}" target="_blank" rel="noopener" style="text-decoration:underline">Search ${esc(city.name)} homes for sale on MOSO</a>. Open a listing to ask me a question or request a tour. Some listings may be unavailable in this search.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>${city.name} at a glance</h2>
                 ${city.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n                ")}
                 <div class="card-grid">
                     ${city.highlights.map((h) => `<div class="info-card"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("\n                    ")}
@@ -378,7 +303,6 @@ function cityPage(city) {
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">EDUCATION</div>
                 <h2>Schools in ${city.name}</h2>
                 <p class="lead"><strong>${esc(city.schools.district)}.</strong> ${esc(city.schools.blurb)}</p>
                 <ul class="check-list">
@@ -389,7 +313,6 @@ function cityPage(city) {
 
         <section class="content-section">
             <div class="container">
-                <div class="section-label">GETTING AROUND</div>
                 <h2>Commute &amp; Connectivity</h2>
                 <p class="lead">${esc(city.commute.blurb)}</p>
                 <ul class="check-list">
@@ -400,7 +323,6 @@ function cityPage(city) {
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">NEIGHBORHOODS</div>
                 <h2>Where to Look in ${city.name}</h2>
                 <div class="card-grid">
                     ${city.neighborhoods.map((n) => `<div class="info-card"><h3>${esc(n.name)}</h3><p>${esc(n.blurb)}</p></div>`).join("\n                    ")}
@@ -418,7 +340,6 @@ function cityPage(city) {
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">INVESTOR LENS</div>
                 <h2>${city.name} for Investors</h2>
                 <p class="lead">${esc(city.investor)}</p>
                 <p class="lead">Run the numbers yourself: <a href="/calculators/affordability/">affordability</a>, <a href="/calculators/buy-vs-rent/">buy vs rent</a>, and <a href="/calculators/property-tax/">property tax</a> calculators — or ask me for a full analysis on any property.</p>
@@ -498,7 +419,7 @@ function neighborhoodPage(n) {
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">NEIGHBORHOOD GUIDE · ${esc(n.cityName.toUpperCase())}</div>
+                <div class="section-label" style="color:var(--gold);">Neighborhood guide · ${esc(n.cityName)}</div>
                 <h1>${esc(n.name)}, ${esc(n.cityName)}: Neighborhood Guide</h1>
                 <p class="tagline">${esc(n.tagline)}</p>
                 ${updatedNote(n.updated)}
@@ -524,7 +445,6 @@ ${n.sections.map((sec, i) => `
 
         <section class="content-section${n.sections.length % 2 === 0 ? " alt" : ""}">
             <div class="container">
-                <div class="section-label">EDUCATION</div>
                 <h2>Schools Serving ${esc(n.name)}</h2>
                 <p class="lead"><strong>${esc(n.schools.district)}.</strong></p>
                 <ul class="check-list">
@@ -572,36 +492,39 @@ ${faqHtml(n.faq)}
   });
 }
 
+const MOSO = "https://moso.com/u/manish-manoharlal-anand/homes";
+const TABLE_SLOT = "<!-- market table -->"; // filled after the market snapshot is formatted
+const NEWSLETTER = `<div class="updates"><div><h3>Get this by email</h3><p>I’ll send the new figures when I publish them.</p></div>
+<form id="newsletter-form" data-lead="newsletter" data-endpoint="https://script.google.com/macros/s/AKfycby67NfkUwnxnZLnLmp5O0X278VRwPsgYHJOZrEA20SIEBEv1U8M-urD-1gOiG5yE6oebg/exec" data-success="Thanks. Your sign-up was saved.">
+<div><label for="nl-name">First name</label><input id="nl-name" name="firstName" autocomplete="given-name" required></div>
+<div><label for="nl-email">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" required></div>
+<input type="hidden" name="interest" value="Newsletter">
+<button type="submit" class="btn btn-primary">Sign up</button><p class="form-status" role="status"></p></form></div>`;
 function citiesIndex() {
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">CITY GUIDES</div>
                 <h1>East Bay City Guides</h1>
-                <p class="tagline">Deep local guides to the 8 cities I serve — prices, schools, neighborhoods, commutes, and honest trade-offs.</p>
-                <p class="tagline" style="margin-top:10px;"><a href="/tri-valley-realtor/" style="color:var(--gold);">Comparing the five Tri-Valley cities side by side &rarr;</a></p>
+                <p class="tagline">Pick one, or <a href="/tri-valley-realtor/">compare the Tri-Valley</a>.</p>
             </div>
         </section>
         <section class="content-section">
             <div class="container">
                 <div class="hub-grid">
                     ${CITIES.map((c) => `<a class="hub-card" href="/cities/${c.slug}/">
-                        <span class="hub-emoji">${c.emoji}</span>
                         <h3>${c.name}</h3>
-                        <p>${esc(c.tagline)}</p>
-                        <span class="hub-band">${typicalValue(c)}</span>
                     </a>`).join("\n                    ")}
                 </div>
+                ${TABLE_SLOT}
                 <h2 style="margin-top:56px;">Neighborhood Guides</h2>
                 <div class="hub-grid">
                     ${NEIGHBORHOODS.map((n) => `<a class="hub-card" href="/cities/${n.city}/${n.slug}/">
                         <h3>${esc(n.name)}</h3>
-                        <p>${esc(n.tagline)}</p>
                         <span class="hub-band">${esc(n.cityName)}</span>
                     </a>`).join("\n                    ")}
                 </div>
                 ${MARKET_UPDATES.length ? `<h2 style="margin-top:56px;">Monthly Market Updates</h2>
-                <p class="lead">Zillow home values and mortgage rates for every city above, updated each month: ${[...MARKET_UPDATES].reverse().map((u) => `<a href="${u.path}">${esc(u.label)}</a>`).join(" · ")}</p>` : ""}
+                <p class="lead">Zillow home values for every city above, updated each month: ${[...MARKET_UPDATES].reverse().map((u) => `<a href="${u.path}">${esc(u.label)}</a>`).join(" · ")}</p>` : ""}
             </div>
         </section>`;
   return layout({
@@ -637,7 +560,7 @@ function calculatorPage(calc) {
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">FREE TOOL</div>
+                <div class="section-label" style="color:var(--gold);">Calculator</div>
                 <h1>${esc(calc.title)}</h1>
                 <p class="tagline">${esc(calc.short)}</p>
             </div>
@@ -657,14 +580,13 @@ ${calc.formHtml}
                     <div class="calc-results" id="calc-results">
 ${calc.resultsHtml}
                     </div>
-                    <p style="text-align:center;font-size:.75rem;color:var(--gray-400);margin-top:14px;">Estimates only — not financial, tax, or lending advice. See methodology below.</p>
+                    <p style="text-align:center;font-size:.85rem;color:var(--gray-500);margin-top:14px;">Estimates only — not financial, tax, or lending advice. See methodology below.${/Interest Rate/.test(calc.formHtml) ? " The starting example uses a 7.25% interest rate and 7.25% APR, which assumes no lender fees or mortgage insurance. It is not a loan offer." : ""}</p>
                 </div>
             </div>
         </section>
 
         <section class="content-section alt">
             <div class="container">
-                <div class="section-label">HOW IT WORKS</div>
                 <h2>Methodology &amp; Assumptions</h2>
                 <p class="lead">${esc(calc.methodology)}</p>
                 <p class="lead"><strong>More tools:</strong> ${CALCULATORS.filter((c) => c.slug !== calc.slug).map((c) => `<a href="/calculators/${c.slug}/">${esc(c.short)}</a>`).join(" · ")}</p>
@@ -721,18 +643,16 @@ function calculatorsIndex() {
   const body = `
         <section class="page-hero" style="padding-top:24px;">
             <div class="container">
-                <div class="section-label" style="color:var(--gold);">FREE TOOLS</div>
-                <h1>Real Estate Calculators</h1>
-                <p class="tagline">Free, no-signup tools tuned for East Bay prices, California taxes, and Bay Area buying decisions.</p>
+                <h1>Real estate calculators</h1>
+                <p class="tagline">Free. No sign-up.</p>
             </div>
         </section>
         <section class="content-section">
             <div class="container">
                 <div class="hub-grid">
+                    <a class="hub-card" href="/calculators/true-cost/"><h3>What will it really cost?</h3></a>
                     ${CALCULATORS.map((c) => `<a class="hub-card" href="/calculators/${c.slug}/">
-                        <span class="hub-emoji">🧮</span>
                         <h3>${esc(c.short)}</h3>
-                        <p>${esc(c.metaDescription)}</p>
                     </a>`).join("\n                    ")}
                 </div>
             </div>
@@ -766,7 +686,7 @@ function llmsTxt() {
 > Manish Anand (CA DRE #02247006, MOSO Real Estate) is a data-driven real estate
 > agent serving 8 East Bay / Tri-Valley cities in California: San Ramon,
 > Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, and Mountain House.
-> The site publishes live market data (Zillow ZHVI/ZORI, Freddie Mac PMMS),
+> The site publishes live market data (Zillow ZHVI/ZORI),
 > hyperlocal city guides, and free calculators. Contact: (408) 707-5324,
 > manish@homeswithmanish.com.
 
@@ -785,11 +705,12 @@ ${NEIGHBORHOODS.map((n) => `- [${n.name}, ${n.cityName}](${SITE}/cities/${n.city
 ${BLOG_POSTS.map((p) => `- [${p.title}](${p.url}): ${p.description}`).join("\n")}
 
 ## Calculators (free, no signup)
+- [True monthly cost calculator](${SITE}/calculators/true-cost/): Adds Mello-Roos special taxes and HOA dues to the monthly cost of a Dublin or San Ramon home.
 ${CALCULATORS.map((c) => `- [${c.title}](${SITE}/calculators/${c.slug}/): ${c.metaDescription}`).join("\n")}
 
 ## Data & Resources
 - [Machine-readable city dataset (JSON)](${SITE}/cities/data.json): prices, schools, commutes, FAQs for all 8 cities
-- [Live market data](${SITE}/#market): Typical single-family home values from Zillow ZHVI, updated monthly
+- [Live market data](${SITE}/cities/#market): Typical single-family home values from Zillow ZHVI, updated monthly
 - [Blog](${SITE}/blog/): hyperlocal guides (schools, neighborhoods, buying process)
 - [Full content for LLMs](${SITE}/llms-full.txt)
 
@@ -890,7 +811,7 @@ function citiesJson() {
 function write(relPath, html) {
   const full = join(ROOT, relPath);
   mkdirSync(dirname(full), { recursive: true });
-  writeFileSync(full, html);
+  writeFileSync(full, relPath.endsWith(".html") ? applyShell(html, "/" + relPath.replace(/index\.html$/, "")) : html);
   console.log("wrote", relPath);
 }
 
@@ -899,25 +820,55 @@ write("cities/index.html", citiesIndex());
 write("tri-valley-realtor/index.html", triValleyPage({ CITIES, NEIGHBORHOODS, SITE, esc, layout, faqSchema, faqHtml, updatedNote, latestUpdate: LATEST_UPDATE }));
 for (const n of NEIGHBORHOODS) write(`cities/${n.city}/${n.slug}/index.html`, neighborhoodPage(n));
 for (const calc of CALCULATORS) write(`calculators/${calc.slug}/index.html`, calculatorPage(calc));
+write("calculators/true-cost/index.html", trueCostPage({ layout, SITE }));
 write("calculators/index.html", calculatorsIndex());
 if (LATEST_UPDATE) {
-  // Home page is hand-written; only the "Just looking?" market link between these markers is generated.
+  // Home page is hand-written; only the city picker between its snapshot markers is generated.
   const home = readFileSync(join(ROOT, "index.html"), "utf8");
-  const re = /(<!-- latest-market-update:start \(generated by tools\/generate-pages\.mjs\) -->)[\s\S]*?(<!-- latest-market-update:end -->)/;
-  if (!re.test(home)) throw new Error("index.html: latest-market-update markers not found");
-  let next = home.replace(re, (_, a, b) => `${a}<a href="${LATEST_UPDATE.path}">${esc(monthName(LATEST_UPDATE.month))} home prices</a>${b}`);
+  let next = home;
   // Keep guides and dated values available even if the live feed fails.
   const snapshot = marketSnapshot;
-  const rows = snapshot.places.map(({ name, value, valueYearAgo }) => {
-    const yoy = valueYearAgo > 0 && value > 0 ? ((value / valueYearAgo - 1) * 100).toFixed(1) + "%" : "N/A";
-    const price = value > 0 ? "$" + Math.round(value).toLocaleString("en-US") : "N/A";
-    return `<tr><td>${esc(name)}</td><td>${price}</td><td>N/A</td><td>${yoy}</td></tr>`;
-  }).join("\n                            ");
-  const note = `Home values from Zillow ZHVI, <a href="${LATEST_UPDATE.path}">${esc(monthName(snapshot.month))} market report</a>. Days on market require the live feed.`;
-  const guides = CITIES.map(({ name, slug }) =>
-    `<a class="area-card" href="/cities/${slug}/" style="display:block;text-decoration:none;color:inherit;"><h3>${esc(name)}</h3><span>View city guide →</span></a>`
-  ).join("\n                    ");
-  for (const [key, content] of Object.entries({ rows, note, guides })) {
+  const usd = (n) => (n > 0 ? "$" + Math.round(n).toLocaleString("en-US") : "N/A");
+  const short = (n) => (n >= 1e6 ? "$" + (n / 1e6).toFixed(2) + "M" : "$" + Math.round(n / 1e3) + "K");
+  const change = (p) => {
+    if (!(p.value > 0 && p.valueYearAgo > 0)) return "N/A";
+    const pct = (p.value / p.valueYearAgo - 1) * 100;
+    return (pct > 0 ? "+" : pct < 0 ? "−" : "") + Math.abs(pct).toFixed(1) + "%";
+  };
+  const top = Math.max(...snapshot.places.map((p) => p.value || 0));
+  const area = (p) => (p.geography === "city" ? "" : ` (${esc(p.geography)})`);
+  const month = esc(monthName(snapshot.month));
+  const rows = snapshot.places.map((p) =>
+    `<tr><th scope="row"><a href="/cities/${p.slug}/">${esc(p.name)}</a>${area(p)}</th><td>${usd(p.value)}<span class="bar" style="--w:${Math.round((p.value / top) * 100)}"></span></td><td>${change(p)}</td><td>${usd(p.rent)}</td></tr>`
+  ).join("\n");
+  const note = `Home values from Zillow ZHVI, <a href="${LATEST_UPDATE.path}">${month} market report</a>. Values cover single-family homes. Rents are Zillow ZORI and cover all home types.`;
+  const first = snapshot.places[0];
+  const towns = snapshot.places.map((p, i) => {
+    const t = TOWNS[p.slug], [x, y] = project(...t.at);
+    return `<button type="button" class="town ${t.side}" style="--x:${((x / W) * 100).toFixed(1)}%;--y:${((y / H) * 100).toFixed(1)}%" aria-pressed="${i === 0}" data-slug="${p.slug}" data-name="${esc(p.name)}" data-value="${usd(p.value)}" data-short="${short(p.value)}" data-change="${change(p)} in a year"><i></i><b>${esc(p.name)}</b></button>`;
+  }).join("\n");
+  const map = `<div class="cost-copy" id="cityCard"><div aria-live="polite"><h2>Typical <span data-name>${esc(first.name)}</span> house value</h2><span class="value" data-value>${short(first.value)}</span><p><span data-change>${change(first)} in a year</span>. Zillow, <a href="${LATEST_UPDATE.path}">${month}</a>.</p></div>
+<div class="links"><a class="btn btn-primary" data-link href="/cities/${first.slug}/"><span>${esc(first.name)}</span> guide</a><a class="btn btn-outline" data-homes data-moso-area="all" href="${MOSO}" target="_blank" rel="noopener">Homes for sale</a></div></div>
+<div class="map" id="cityMap" role="group" aria-label="Choose a city"><img src="/images/east-bay-map.svg" alt="" width="${W}" height="${H}" loading="lazy">
+${towns}</div>`;
+  // Answers are computed from the same snapshot as the table, so they cannot drift from it.
+  const priced = snapshot.places.filter((p) => p.value > 0).sort((a, b) => b.value - a.value);
+  const rented = priced.filter((p) => p.rent > 0).map((p) => ({ ...p, yield: (p.rent * 12) / p.value * 100, years: p.value / (p.rent * 12) })).sort((a, b) => b.yield - a.yield);
+  const [bestYield, nextYield] = rented, lowYield = rented.at(-1), when = monthName(snapshot.month);
+  const marketFaq = [
+    { q: "How much does a house cost in the East Bay?", a: `It depends on the city. Zillow’s typical single-family home values for ${when} are ${priced.map((p) => `${short(p.value)} in ${p.name}`).join(", ")}. Individual homes can sell for much more or less.` },
+    { q: "Should I buy or rent in the East Bay?", a: `It depends on how long you’ll stay, your cash and your monthly budget. In ${when}, a typical house cost about ${Math.round(bestYield.years)} times a year’s rent in ${bestYield.name} and about ${Math.round(lowYield.years)} times in ${lowYield.name}. The higher that number, the longer buying usually takes to pay off. The rent figures cover all home types, so compare specific homes before deciding.` },
+    { q: "Which East Bay city has the highest rent compared with home prices?", a: `Of the eight cities I cover, ${bestYield.name} at about ${bestYield.yield.toFixed(1)}% a year and ${nextYield.name} at about ${nextYield.yield.toFixed(1)}%, using Zillow rents and home values for ${when}. That is before taxes, insurance, dues, repairs and vacancies, so it is not a profit estimate.` },
+  ];
+  const table = `<link rel="stylesheet" href="/css/tools.css"><script src="/js/lead-form.js" defer></script><section id="market"><h2>Prices at a glance</h2><div class="table-wrap"><table class="prices"><caption class="fine" id="market-data-attribution">${note}</caption>
+<thead><tr><th scope="col">City</th><th scope="col">Typical SFH value (ZHVI)</th><th scope="col">Change in a year</th><th scope="col">Typical rent</th></tr></thead>
+<tbody id="market-data-body">${rows}</tbody></table></div>${NEWSLETTER}</section>
+<section id="faq"><h2>Common questions</h2><div class="questions">${marketFaq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}</div></section>
+<script type="application/ld+json">${JSON.stringify(faqSchema(marketFaq))}</script>`;
+  const cities = readFileSync(join(ROOT, "cities/index.html"), "utf8");
+  if (!cities.includes(TABLE_SLOT)) throw new Error("cities/index.html: market table slot not found");
+  write("cities/index.html", cities.replace(TABLE_SLOT, () => table));
+  for (const [key, content] of Object.entries({ map })) {
     const start = `<!-- snapshot ${key}:start -->`;
     const end = `<!-- snapshot ${key}:end -->`;
     const from = next.indexOf(start);

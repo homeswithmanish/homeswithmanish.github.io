@@ -1,0 +1,72 @@
+/* Home page only. Three screens: who, what it costs, let's talk. */
+.home { padding: var(--header) 16px 0; display: grid; gap: 16px; }
+.home section { padding: 0; border-radius: 32px; overflow: hidden; position: relative; }
+.home h1 { font-size: clamp(2.9rem, 6.6vw, 6.2rem); line-height: 1; letter-spacing: -.032em; }
+.home h1 .name { white-space: nowrap; }
+.home h2 { font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.035em; }
+
+.hero { background: var(--sky) url('/images/contours.svg') center / cover no-repeat; color: var(--navy); min-height: min(720px, calc(100svh - var(--header) - 16px)); display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+.hero-copy { padding: 48px 0 56px max(24px, calc(50vw - 592px)); position: relative; z-index: 1; }
+.hero p { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; margin: 24px 0 32px; max-width: 24em; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.home .btn-lg { min-height: 58px; padding: 14px 32px; font-size: 1.1rem; }
+.hero img { width: min(100%, 660px); align-self: end; justify-self: end; }
+
+.cost { background: var(--navy); color: #C9D8E4; min-height: 620px; display: grid; }
+.cost > * { grid-area: 1 / 1; }
+.cost-copy { align-self: center; padding: 48px 24px 48px max(24px, calc(50vw - 592px)); position: relative; z-index: 2; pointer-events: none; max-width: 660px; }
+.cost-copy > * { pointer-events: auto; }
+.home .cost h2 { color: inherit; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 450; letter-spacing: -.015em; line-height: 1.35; }
+.value { display: block; color: var(--white); font-size: clamp(5rem, 11.5vw, 10.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1; margin: 6px 0 14px -.04em; font-variant-numeric: tabular-nums; }
+.cost p { font-size: 1rem; } .cost p a { color: var(--white); }
+.cost .links .btn { gap: .28em; }
+.cost .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cost .btn-primary { background: var(--white); color: var(--navy); } .cost .btn-primary:hover { background: var(--sky); }
+.cost .btn-outline { color: var(--white); border-color: #6F879B; } .cost .btn-outline:hover { background: var(--navy-light); }
+.cost :focus-visible { outline-color: var(--gold); }
+.map { position: relative; width: 66%; justify-self: end; }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.town { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 4px; height: 36px; margin-top: -18px; white-space: nowrap; font-weight: 500; font-size: 1.05rem; color: var(--white); }
+.town i { width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--navy); border: 2px solid var(--white); transition: var(--transition); }
+.town b { font-weight: 500; padding: 3px 11px; border-radius: 99px; text-shadow: 0 0 6px var(--navy), 0 0 2px var(--navy); transition: var(--transition); }
+.town.right { transform: translateX(-9px); }
+.town.left { transform: translateX(calc(-100% + 9px)); flex-direction: row-reverse; }
+.town.below { flex-direction: column; height: 54px; margin-top: -9px; gap: 2px; transform: translateX(-50%); }
+.town.above { flex-direction: column-reverse; height: 54px; margin-top: -45px; gap: 2px; transform: translateX(-50%); }
+.town:hover i { background: var(--sky); }
+.town[aria-pressed="true"] i { background: var(--sky); box-shadow: 0 0 0 9px rgba(191,220,255,.25); }
+.town[aria-pressed="true"] b { background: var(--white); color: var(--navy); text-shadow: none; }
+
+.talk { background: var(--sky); text-align: center; }
+.home .talk { padding: clamp(72px, 10vw, 136px) 24px; }
+.talk-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.talk details[open] summary { display: none; }
+.talk summary { list-style: none; cursor: pointer; } .talk summary::-webkit-details-marker { display: none; }
+.talk details[open] { flex: 1 1 100%; margin-top: 12px; }
+.talk form { text-align: left; max-width: 560px; margin: 0 auto; background: var(--white); color: var(--gray-700); padding: clamp(22px, 3vw, 36px); border-radius: 28px; }
+.talk form .btn { margin-top: 20px; width: 100%; }
+.talk address { font-style: normal; margin-top: 28px; }
+.talk address a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+
+.lending { max-width: var(--max-width); margin: 24px auto 0; padding: 0 24px; font-size: .9rem; line-height: 1.55; color: var(--gray-600); }
+.lending a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.lending > a { display: inline-block; font-size: 1.1rem; font-weight: 550; }
+.lending p { max-width: 60em; margin: 6px 0 0; font-size: inherit; }
+@media (max-width: 768px) { .lending { padding: 0 20px; } }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; text-align: center; min-height: 0; gap: 36px; }
+  .hero-copy { padding: 40px 20px 0; align-self: start; }
+  .hero p { margin: 16px auto 22px; } .hero-buttons { justify-content: center; }
+  .hero img { justify-self: center; width: min(128%, 560px); max-width: none; }
+  .home .cost { min-height: 0; text-align: center; padding: 56px 16px; display: flex; flex-direction: column; align-items: center; }
+  .cost-copy { display: contents; } .cost .map { order: 1; } .cost .links { order: 2; justify-content: center; }
+  .map { width: auto; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 28px 0 0; max-width: 560px; }
+  .map img, .town i { display: none; }
+  .home .town { position: static; transform: none; margin: 0; height: 44px; display: block; font-size: 1rem; }
+  .town b { display: grid; place-items: center; height: 44px; padding: 0 18px; background: #22384E; text-shadow: none; }
+}
+@media (max-width: 600px) {
+  .home { padding-inline: 10px; gap: 10px; } .home section { border-radius: 28px; }
+  .home .btn-lg { min-height: 52px; padding: 12px 24px; font-size: 1.05rem; }
+}
