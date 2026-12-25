@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Bay rental property analysis and cash flow calculator</title>
+    <meta name="description" content="Test rent, vacancy, ownership expenses and debt payments for an East Bay rental. Estimate net operating income, cap rate and monthly cash flow.">
+    <meta name="author" content="Manish Anand">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="East Bay rental property analysis and cash flow calculator">
+    <meta property="og:description" content="Test rent, vacancy, ownership expenses and debt payments for an East Bay rental. Estimate net operating income, cap rate and monthly cash flow.">
+    <meta property="og:type" content="article"><meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://homeswithmanish.com/blog/east-bay-rental-property-analysis">
+    <meta property="og:image" content="https://homeswithmanish.com/og-image.jpg">
+    <meta property="og:site_name" content="Homes with Manish">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="East Bay rental property analysis and cash flow calculator">
+    <meta name="twitter:description" content="Test rent, vacancy, ownership expenses and debt payments for an East Bay rental. Estimate net operating income, cap rate and monthly cash flow.">
+    <meta name="twitter:image" content="https://homeswithmanish.com/og-image.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://homeswithmanish.com/blog/east-bay-rental-property-analysis">
+
+    <!-- Fonts -->
+
+    <!-- Stylesheets -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <style>
+        .table-wrap { overflow-x: auto; margin: 24px 0; }
+        .table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .table-wrap th, .table-wrap td { padding: 10px 12px; border: 1px solid #d9dde3; text-align: left; vertical-align: top; }
+        .table-wrap th { background: #0F1B2D; color: #fff; font-weight: 600; }
+        .table-wrap caption { caption-side: bottom; text-align: left; font-size: 0.85rem; padding-top: 8px; color: #555; }
+        .post-sources li { margin-bottom: 8px; }
+    </style>
+<style>
+.rental-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.rental-fields label{display:flex;flex-direction:column;justify-content:space-between;font-weight:600;gap:6px;min-width:0}
+.rental-fields input,#rental-reset{font:inherit;padding:12px;border:1px solid #677586;border-radius:6px;min-width:0;box-sizing:border-box}
+#rental-reset{background:#10233b;color:#fff;cursor:pointer;margin-bottom:1rem}
+#rental-result{overflow-wrap:anywhere}
+</style><script defer src="/js/rental-analysis.js"></script>
+<script type="application/ld+json">{"@type": "BlogPosting", "headline": "East Bay rental property analysis and cash flow calculator", "description": "Test rent, vacancy, ownership expenses and debt payments for an East Bay rental. Estimate net operating income, cap rate and monthly cash flow.", "url": "https://homeswithmanish.com/blog/east-bay-rental-property-analysis", "dateModified": "2026-12-18", "author": {"@id": "https://homeswithmanish.com/#manish-anand", "@type": "Person", "name": "Manish Anand", "url": "https://homeswithmanish.com/about-manish-anand/"}, "image": "https://homeswithmanish.com/og-image.jpg", "@context": "https://schema.org", "@id": "https://homeswithmanish.com/blog/east-bay-rental-property-analysis#article", "mainEntityOfPage": "https://homeswithmanish.com/blog/east-bay-rental-property-analysis", "publisher": {"@id": "https://homeswithmanish.com/#business", "@type": "RealEstateAgent", "name": "Homes With Manish"}, "inLanguage": "en-US", "articleSection": "Investor worksheet", "citation": ["https://mf.freddiemac.com/docs/guide_chapter_redlines_07.15.25.pdf#page=70"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://homeswithmanish.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://homeswithmanish.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "East Bay rental property analysis and cash flow calculator", "item": "https://homeswithmanish.com/blog/east-bay-rental-property-analysis"}]}</script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CK983XLXCC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-CK983XLXCC');
+    </script>
+        <script src="/js/analytics.js" defer></script>
+
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/" class="nav-logo" aria-label="Homes With Manish - Home">
+                    <img src="../images/logo.svg" alt="Homes With Manish" height="48" width="160" style="height:48px;width:auto;">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="/#about">About</a>
+                <a href="/#services">Services</a>
+                <a href="/#why-east-bay">East Bay</a>
+                <a href="/#market">Market Data</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact">Contact</a>
+                <a href="/#contact" class="nav-cta">Get Free Consultation</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="mobile-close" id="mobileClose">✕</span>
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#why-east-bay">Why East Bay</a>
+        <a href="/#market">Market Data</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#contact">Get Free Consultation</a>
+    </div>
+    <main>
+        <div class="breadcrumb-section">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/blog/">Blog</a></li>
+                        <li><span aria-current="page">Investor worksheet</span></li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <section class="post-header">
+            <div class="container">
+                <div class="post-category">INVESTOR WORKSHEET</div>
+                <h1 class="post-title">East Bay rental property analysis and cash flow calculator</h1>
+
+                <div class="post-meta">
+                    <div class="post-author">
+                        <img src="../images/manish-anand-avatar.webp" alt="Manish Anand" class="author-avatar" width="44" height="44">
+                        <div class="author-info">
+                            <div class="author-name"><a href="/about-manish-anand/" rel="author">Manish Anand</a>, REALTOR® · CA DRE #02247006</div>
+                            <div class="author-details">
+                                <span class="publish-date">Updated <time datetime="2026-12-18">December 18, 2026</time></span>
+                                <span class="read-time">2 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <article class="post-content">
+            <div class="container">
+
+<p>Start with the rent a comparable home can earn today. Deduct vacancy and operating expenses, then set aside money for major replacements and subtract the loan payment. An East Bay rental can generate positive operating income and still need cash from you every month.</p>
+<h2>How much cash would this rental generate?</h2>
+<p>In this hypothetical example, an $800,000 home rents for $4,000 per month. A 5% vacancy allowance leaves $3,800. Subtract $1,600 for operations and the home produces $2,200 a month in net operating income, or $26,400 a year. That gives a 3.30% capitalization rate. After $200 in reserves and $2,400 in loan payments, the monthly shortfall is $400.</p>
+<div id="rental-analysis" hidden>
+<p>Replace the sample numbers with your estimates. Include management, routine repairs and owner-paid utilities in other operating costs. If your mortgage payment includes escrow, enter only principal and interest on the last line.</p>
+<div class="rental-fields"><label>Purchase price ($)<input id="r-price" type="number" min="1" max="100000000" value="800000" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly rent ($)<input id="r-rent" type="number" min="0" max="100000000" value="4000" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Vacancy allowance (%)<input id="r-vacancy" type="number" min="0" max="100" value="5" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly property tax and assessments ($)<input id="r-tax" type="number" min="0" max="100000000" value="850" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly insurance ($)<input id="r-insurance" type="number" min="0" max="100000000" value="150" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly HOA dues ($)<input id="r-hoa" type="number" min="0" max="100000000" value="200" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Other monthly operating costs ($)<input id="r-other" type="number" min="0" max="100000000" value="400" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly capital reserve ($)<input id="r-reserve" type="number" min="0" max="100000000" value="200" step="0.01" inputmode="decimal" required autocomplete="off"></label><label>Monthly principal and interest ($)<input id="r-debt" type="number" min="0" max="100000000" value="2400" step="0.01" inputmode="decimal" required autocomplete="off"></label></div>
+<p class="post-tip" id="rental-result" role="status"></p>
+<button type="button" id="rental-reset">Restore example</button>
+<p>Calculations stay on your device. The contact form does not receive these figures.</p>
+</div>
+<h2>What should I check before trusting the rent?</h2>
+<p>For a <a href="/cities/dublin/">Dublin</a> townhouse, check leasing restrictions, parking, utility coverage and dues. For a detached <a href="/cities/pleasanton/">Pleasanton</a> home, price out landscaping and ask about the age of the roof and heating system. Match the property type, bedroom count, condition and lease date of at least three nearby rentals. Label asking rents separately from signed leases.</p>
+<h2>How does the calculator handle risk?</h2>
+<ul><li><strong>Net operating income (NOI)</strong> equals rent after vacancy less recurring operating expenses. This worksheet deducts capital reserves separately after NOI. See <a href="https://mf.freddiemac.com/docs/guide_chapter_redlines_07.15.25.pdf#page=70">Freddie Mac’s discussion of operating income</a> for background.</li>
+<li><strong>Cap rate</strong> divides annual NOI by the purchase price. It excludes financing.</li>
+<li><strong>Monthly cash flow</strong> subtracts reserves and principal and interest from monthly NOI. This excludes income taxes, acquisition costs, appreciation and unexpected projects beyond the reserve.</li></ul>
+<p>Try raising vacancy from 5% to 10% in the example. That adds $200 to the monthly shortfall. If a unit needs work before leasing, add those upfront expenses to your separate cash budget. Verify <a href="/calculators/property-tax/">property taxes</a>, insurance and renovation estimates before making an offer.</p>
+<p>Learn about <a href="/services/real-estate-investors/">Manish Anand’s investment property services</a>.</p>
+<div class="post-cta"><h2>Have a specific property in mind?</h2>
+<a class="btn-gold" data-guide-contact="invest" href="/?request=invest#contact">Review an investment listing</a></div>
+</div></article></main>    <!-- Disclaimer -->
+    <section class="blog-disclaimer">
+        <div class="container">
+            <p><strong>Disclaimer:</strong> The information provided in this article is for general informational purposes only and should not be construed as legal, financial, tax, or investment advice. While every effort has been made to ensure accuracy, market data, home prices, mortgage rates, school ratings, and program details are subject to change and may vary from the figures presented here. All statistics are approximate and sourced from publicly available data at the time of publication.</p>
+            <p><strong>Real Estate Advice:</strong> This content does not constitute a guarantee of any specific outcome. Real estate transactions involve significant financial decisions, and readers are strongly encouraged to consult with qualified professionals including a licensed real estate agent, mortgage lender, financial advisor, and attorney before making any purchasing or selling decisions.</p>
+            <p><strong>Fair Housing:</strong> Manish Anand and MOSO Real Estate are committed to compliance with all federal, state, and local fair housing laws. We do not discriminate on the basis of race, color, religion, sex, handicap, familial status, national origin, sexual orientation, or any other protected class.</p>
+            <p><strong>Licensing:</strong> Manish Anand, California DRE License #02247006, brokered by MOSO Real Estate, California DRE License #01771313. All information deemed reliable but not guaranteed.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../images/logo.svg" alt="Homes With Manish" height="44" width="150" style="height:44px;width:auto;margin-bottom:12px;">
+                    <p>Data-driven real estate expertise for buyers, sellers, and investors across the East Bay. Your trusted partner in finding home.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/homeswithmanish/" class="social-link" aria-label="Instagram" target="_blank">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/homeswithmanish" class="social-link" aria-label="Facebook" target="_blank">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="/#about">About</a>
+                        <a href="/#services">Services</a>
+                        <a href="/#why-east-bay">Why East Bay</a>
+                        <a href="/#market">Market Data</a>
+                        <a href="/blog/">Blog</a>
+                        <a href="/sold/">Sold Homes</a>
+                        <a href="/#faq">FAQ</a>
+                        <a href="/#contact">Contact</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="/services/home-buyers/">Buyer Guidance</a>
+                        <a href="/services/real-estate-investors/">Investment Analysis</a>
+                        <a href="/services/home-sellers/">Seller Representation</a>
+                        <a href="/#market">Market Intelligence</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Markets</h4>
+                    <div class="footer-links">
+                        <a href="/cities/san-ramon/">San Ramon</a>
+                        <a href="/cities/pleasanton/">Pleasanton</a>
+                        <a href="/#areas">Danville & Dublin</a>
+                        <a href="/#areas">Livermore & Fremont</a>
+                        <a href="/cities/tracy/">Tracy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
+                <div class="footer-legal">
+                    <a href="/privacy.html">Privacy Policy</a>
+                    <a href="/terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll behavior
+        var navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        var hamburger = document.getElementById('hamburger');
+        var mobileMenu = document.getElementById('mobileMenu');
+        var mobileClose = document.getElementById('mobileClose');
+
+        hamburger.addEventListener('click', function() { mobileMenu.classList.add('active'); });
+        mobileClose.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
+        mobileMenu.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target === mobileMenu) { mobileMenu.classList.remove('active'); }
+        });
+
+        // Back to top button
+        var backToTopButton = document.getElementById('backToTop');
+        if (backToTopButton) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
