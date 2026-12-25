@@ -503,7 +503,7 @@ A: Ruby Hill offers luxury and gated security for premium budgets, while Birdlan
 Q: How are Pleasanton schools rated?
 A: Pleasanton Unified School District (PUSD) is consistently among the higher-performing districts in California, with test results well above state averages on the California School Dashboard. Both Amador Valley High School and Foothill High School are top-tier schools in the district. Many neighborhoods feed into these schools based on their location within PUSD boundaries.
 Q: What is the median home price in Pleasanton in 2026?
-A: Zillow's Home Value Index put the typical Pleasanton home value at about $1.53M in April 2026, and I update the current figure monthly on my Pleasanton city page. Ruby Hill estates sit well above the citywide figure, while older neighborhoods such as Pleasanton Meadows are typically among the more accessible.
+A: Zillow's Home Value Index put the typical Pleasanton single-family value at about $1.56M in October 2026, and I update the current figure monthly on my Pleasanton city page. Ruby Hill estates sit well above the citywide figure, while older neighborhoods such as Pleasanton Meadows are typically among the more accessible.
 Q: What makes Pleasanton special for families?
 A: Pleasanton is widely regarded as one of the Bay Area's most family-friendly cities, with highly regarded schools, a vibrant downtown, the Iron Horse Trail for recreation, local wineries, and strong community events like the Alameda County Fair. The downtown is walkable with restaurants, shops, and a popular farmers market on weekends.
 
@@ -527,7 +527,7 @@ FAQ:
 Q: Is Dublin or San Ramon better for families?
 A: Both are excellent for families - it depends on your priorities. Choose Dublin if you want newer development, more affordable entry prices, and BART access. Choose San Ramon if you prefer established neighborhoods, the highest-rated schools, and a more suburban feel. Both offer strong schools, safety, and quality of life.
 Q: What's the price difference between Dublin and San Ramon?
-A: In April 2026, Zillow's Home Value Index put typical values at about $1.26M in Dublin and about $1.48M in San Ramon, so San Ramon ran roughly 17% higher. Both vary significantly by neighborhood: Dublin Ranch and Dougherty Valley sit at the upper end, while older west Dublin and established San Ramon neighborhoods offer better entry points.
+A: In October 2026, Zillow's Home Value Index put typical single-family values at about $1.30M in Dublin and about $1.57M in San Ramon, so San Ramon ran roughly 21% higher. Both vary significantly by neighborhood: Dublin Ranch and Dougherty Valley sit at the upper end, while older west Dublin and established San Ramon neighborhoods offer better entry points.
 Q: Which city has better schools  -  Dublin or San Ramon?
 A: Both districts are highly regarded. SRVUSD (San Ramon Valley Unified) has a longer track record of top results, while DUSD (Dublin Unified) has grown quickly and opened new schools, including Emerald High. Compare specific schools on the California School Dashboard and verify the assigned schools for any address.
 Q: Does Dublin have BART? What about San Ramon?
