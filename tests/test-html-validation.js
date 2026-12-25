@@ -444,7 +444,7 @@ test('llms-full.txt has no inflated experience claims', !experienceClaim.test(ll
 console.log('\n\x1b[36mIndexNow & entity profiles:\x1b[0m');
 const indexNowKey = (readFile('tools/indexnow.mjs').match(/const KEY = "([0-9a-f]{32})"/) || [])[1];
 test('IndexNow key file deployed at site root and matches script', !!indexNowKey && fs.existsSync(path.join(ROOT, `${indexNowKey}.txt`)) && readFile(`${indexNowKey}.txt`).trim() === indexNowKey);
-test('Visible hours match schema hours (10am-4pm daily)', indexHtml.includes('Available daily, 10am-4pm PT') && indexHtml.includes('"opens": "10:00", "closes": "16:00"') && !/M-F, 8am|"closes": "20:00"/.test(indexHtml));
+test('Visible hours match schema hours (8am-8pm daily)', indexHtml.includes('Available daily, 8am-8pm PT') && indexHtml.includes('"opens": "08:00", "closes": "20:00"') && !/M-F, 8am|10am-4pm|"closes": "16:00"/.test(indexHtml));
 test('Person sameAs includes SCCAOR directory listing', /"sameAs": \[[^\]]*"https:\/\/go\.sccaor\.com\/realtordirectory\/Details\/manish-anand-4887209"/.test(indexHtml) && readFile('about-manish-anand/index.html').includes('href="https://go.sccaor.com/realtordirectory/Details/manish-anand-4887209"'));
 test('About page states tech background (Netflix/Microsoft) in text and schema', /senior software engineer at Netflix and Microsoft/.test(readFile('about-manish-anand/index.html')) && /"alumniOf": \[[^\]]*Indiana University/.test(readFile('about-manish-anand/index.html')));
 test('Person schema lists SCCAOR membership (backs REALTOR® usage)', /"memberOf": \{[^}]*SCCAOR/.test(indexHtml) && /"memberOf": \{[^}]*SCCAOR/.test(readFile('about-manish-anand/index.html')));
