@@ -470,6 +470,43 @@ test('Tri-Valley hub linked from homepage and generated footers', indexHtml.incl
 test('llms.txt lists the Tri-Valley hub with an absolute URL', llms.includes('(https://homeswithmanish.com/tri-valley-realtor/)'));
 test('Person sameAs includes LinkedIn', /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(indexHtml) && /"sameAs": \[[^\]]*"https:\/\/www\.linkedin\.com\/in\/manishanand-realtor\/"/.test(readFile('about-manish-anand/index.html')));
 
+console.log('\n\x1b[36mSite-wide consistency (name, links, licenses):\x1b[0m');
+const publicPages = allPages.filter((f) => path.basename(f) !== 'DEPLOYMENT_GUIDE.html');
+const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
+const businessNodes = [];
+const personNodes = [];
+const collectNodes = (node, file) => {
+  if (Array.isArray(node)) return node.forEach((n) => collectNodes(n, file));
+  if (!node || typeof node !== 'object') return;
+  if (node['@id'] === 'https://homeswithmanish.com/#business' && node.name) businessNodes.push({ file, node });
+  if (node['@id'] === 'https://homeswithmanish.com/#manish-anand' && node.jobTitle) personNodes.push({ file, node });
+  Object.values(node).forEach((n) => collectNodes(n, file));
+};
+publicPages.forEach((f) => {
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) collectNodes(JSON.parse(m[1]), rel(f));
+});
+const pagesWith = (re) => publicPages.filter((f) => re.test(fs.readFileSync(f, 'utf8'))).map(rel).join(', ');
+const badNames = businessNodes.filter(({ node }) => node.name !== 'Homes With Manish').map(({ file }) => file).join(', ');
+test('Business name in schema is "Homes With Manish" on every page (matches Google)', businessNodes.length > 20 && !badNames, badNames);
+const badUrls = businessNodes.filter(({ node }) => node.url && node.url !== 'https://homeswithmanish.com/').map(({ file }) => file).join(', ');
+test('Business URL in schema is the canonical homepage', !badUrls, badUrls);
+const personFacts = new Set(personNodes.map(({ node }) => JSON.stringify([node.jobTitle, node.identifier, node.telephone, node.email])));
+test('Homepage and About page describe Manish identically', personNodes.length === 2 && personFacts.size === 1, [...personFacts].join(' | '));
+const badSiteName = pagesWith(/property="og:site_name" content="(?!Homes With Manish")/);
+test('og:site_name is "Homes With Manish" on every page', !badSiteName, badSiteName);
+const badDre = pagesWith(/DRE License #\d/);
+test('License numbers are written as "CA DRE #"', !badDre, badDre);
+const vagueCityLinks = pagesWith(/<a href="\/#areas">/);
+test('City links in footers go to the city guides', !vagueCityLinks, vagueCityLinks);
+const streetPages = pagesWith(/2195 Tully/);
+test('Brokerage street address appears only on the homepage (schema) and About page', streetPages.split(', ').sort().join() === 'about-manish-anand/index.html,index.html', streetPages);
+const streetInHomeBody = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').includes('2195 Tully');
+test('Homepage does not show the San Jose office to visitors', !streetInHomeBody);
+const addressedBusiness = businessNodes.filter(({ node }) => node.address).map(({ file }) => file).join(', ');
+test('Office address belongs to the brokerage, not to Homes With Manish', !addressedBusiness, addressedBusiness);
+const missingFromLlms = [...sitemapLocs].filter((u) => u !== 'https://homeswithmanish.com/' && !llms.includes(`(${u})`));
+test('llms.txt links every page in the sitemap', missingFromLlms.length === 0, missingFromLlms.join(', '));
+
 console.log('\n\x1b[36mLast-updated dates:\x1b[0m');
 const lastmodOf = new Map([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const datedPages = ['tri-valley-realtor/index.html', ...allPages.map((f) => path.relative(ROOT, f).split(path.sep).join('/')).filter((f) => /^cities\/[a-z-]+\/([a-z-]+\/)?index\.html$/.test(f))];

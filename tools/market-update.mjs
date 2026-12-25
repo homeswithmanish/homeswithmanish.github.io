@@ -349,7 +349,7 @@ export function renderPost(s, { prev, next } = {}) {
     <meta property="og:type" content="article"><meta property="og:locale" content="en_US">
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="${SITE}/og-image.jpg">
-    <meta property="og:site_name" content="Homes with Manish">
+    <meta property="og:site_name" content="Homes With Manish">
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
