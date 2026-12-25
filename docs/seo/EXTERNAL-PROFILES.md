@@ -23,7 +23,7 @@ Once a profile is live, send me its URL: it gets added to the `sameAs` arrays in
 | Phone | (408) 707-5324 |
 | Email | homeswithmanish@gmail.com |
 | Website | https://homeswithmanish.com |
-| Hours | Every day, 10:00 am - 4:00 pm Pacific; other times by appointment (on Google, add "By appointment" in the business description, not the hours) |
+| Hours | Every day, 8:00 am - 8:00 pm Pacific; replies within 24 hours (changed 2026-12-24) |
 | Service area | San Ramon, Pleasanton, Danville, Dublin, Livermore, Fremont, Tracy, Mountain House |
 | Primary category | Real estate agent |
 
