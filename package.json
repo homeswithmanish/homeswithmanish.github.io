@@ -6,5 +6,6 @@
     "test": "node tests/test-html-validation.js"
   },
   "author": "Manish Anand",
-  "license": "MIT"
+  "private": true,
+  "license": "UNLICENSED"
 }
