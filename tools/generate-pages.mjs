@@ -129,7 +129,7 @@ const FOOTER = `
                 </div>
             </div>
             <div class="footer-bottom">
-                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | 2195 Tully Road, San Jose, CA 95122</div>
+                <div>&copy; 2026 Homes With Manish. All rights reserved.<br>Manish Anand, CA DRE #02247006 | MOSO Real Estate, CA DRE #01771313 | Based in San Ramon, serving the Tri-Valley and East Bay</div>
                 <div class="footer-legal">
                     <a href="/privacy.html">Privacy Policy</a>
                     <a href="/terms.html">Terms of Service</a>
@@ -345,8 +345,8 @@ function cityPage(city) {
       "@context": "https://schema.org",
       "@type": "RealEstateAgent",
       "@id": `${SITE}/#business`,
-      name: "Homes With Manish — Manish Anand",
-      url: SITE,
+      name: "Homes With Manish",
+      url: `${SITE}/`,
       telephone: "+1-408-707-5324",
       areaServed: { "@type": "City", name: city.name, addressRegion: "CA" },
       employee: { "@id": `${SITE}/#manish-anand` },
@@ -772,10 +772,19 @@ function llmsTxt() {
 
 ${ENTITY_FACTS}
 
+## About & Services
+- [About Manish Anand](${SITE}/about-manish-anand/): background, licenses, brokerage and official profiles.
+- [Home buyers](${SITE}/services/home-buyers/): how Manish helps buyers in the East Bay and Tri-Valley.
+- [Home sellers](${SITE}/services/home-sellers/): pricing, preparation, timeline and selling costs.
+- [Real estate investors](${SITE}/services/real-estate-investors/): rental yield and investment property analysis.
+- [Relocation](${SITE}/services/relocation/): moving to the East Bay and Tri-Valley.
+- [Sold homes](${SITE}/sold/): closed transactions with recorded details.
+
 ## Tri-Valley
 - [Tri-Valley Realtor Manish Anand](${SITE}/tri-valley-realtor/): the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton, Livermore) compared by price, county and school district.
 
 ## City Guides
+- [All city guides](${SITE}/cities/): the 8 cities compared side by side.
 ${CITIES.map((c) => `- [Living in ${c.name}, CA](${SITE}/cities/${c.slug}/): ${c.tagline}. ${typicalValue(c)}.`).join("\n")}
 
 ## Neighborhood Guides
@@ -785,6 +794,7 @@ ${NEIGHBORHOODS.map((n) => `- [${n.name}, ${n.cityName}](${SITE}/cities/${n.city
 ${BLOG_POSTS.map((p) => `- [${p.title}](${p.url}): ${p.description}`).join("\n")}
 
 ## Calculators (free, no signup)
+- [All calculators](${SITE}/calculators/): the full set in one place.
 ${CALCULATORS.map((c) => `- [${c.title}](${SITE}/calculators/${c.slug}/): ${c.metaDescription}`).join("\n")}
 
 ## Data & Resources
