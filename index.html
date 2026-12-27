@@ -1654,6 +1654,7 @@
 
       // --- Dynamic Market Data ---
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby67NfkUwnxnZLnLmp5O0X278VRwPsgYHJOZrEA20SIEBEv1U8M-urD-1gOiG5yE6oebg/exec';
+      var FEED_URL = 'https://script.google.com/macros/s/AKfycbxu2Tzgv5AiDYT-IS4VHvUkJl38StQsuFUTKZs-vu1DYjVlWW3vls-r5vEwkaDRxOYy/exec';
 
       // City emoji mapping for area cards
       var cityEmojis = {
@@ -1681,7 +1682,7 @@
         var attribution = document.getElementById('market-data-attribution');
         var areasGrid = document.getElementById('areas-grid');
 
-        fetch(SCRIPT_URL + '?action=marketdata')
+        fetch(FEED_URL + '?action=marketdata')
           .then(function(r) { return r.json(); })
           .then(function(res) {
             if (res.success && res.data && res.data.length > 0) {
@@ -1745,7 +1746,7 @@
 
       // --- Mortgage Rate Tracker ---
       (function loadMortgageRates() {
-        fetch(SCRIPT_URL + '?action=mortgagerates')
+        fetch(FEED_URL + '?action=mortgagerates')
           .then(function(r) { return r.json(); })
           .then(function(res) {
             if (res.success && res.data) {
@@ -1864,7 +1865,7 @@
 
       // --- Rental Yield Estimator ---
       (function loadRentalYield() {
-        fetch(SCRIPT_URL + '?action=rentaldata')
+        fetch(FEED_URL + '?action=rentaldata')
           .then(function(r) { return r.json(); })
           .then(function(res) {
             if (res.success && res.data && res.data.length > 0) {
