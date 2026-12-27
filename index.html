@@ -1899,6 +1899,26 @@
 
       // --- Form Submission ---
 
+
+      // Keep a receipt ID across retries of the same unchanged form in this tab.
+      var pendingLeads = new WeakMap();
+      async function saveInquiry(form, data) {
+        var fingerprint = JSON.stringify(data);
+        var entry = pendingLeads.get(form);
+        if (!entry || entry.fingerprint !== fingerprint) {
+          entry = {fingerprint: fingerprint, id: crypto.randomUUID()};
+          pendingLeads.set(form, entry);
+        }
+        var response = await fetch('/api/lead', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify(Object.assign({}, data, {requestId:entry.id}))
+        });
+        if (!response.ok) throw new Error('Receipt unavailable');
+        var receipt = await response.json();
+        if (receipt.success !== true || receipt.stored !== true || receipt.requestId !== entry.id)
+          throw new Error('Unconfirmed submission');
+        pendingLeads.delete(form);
+      }
       function handleForm(formId, source) {
         var form = document.getElementById(formId);
         if (!form) return;
@@ -1938,12 +1958,7 @@
           new FormData(form).forEach(function(val, key) { data[key] = val; });
           data.source = source;
 
-          fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          }).then(function() {
+          saveInquiry(form, data).then(function() {
             if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lead_capture', event_label: source });
             var success = form.querySelector('.form-success');
             if (success) {
@@ -2012,13 +2027,8 @@
           var txt = btn.innerHTML;
           btn.innerHTML = '<span class="spinner"></span>';
           btn.disabled = true;
-          fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, source: 'newsletter', interest: 'Newsletter' })
-          }).then(function() {
-            showToast('Subscribed! Check your inbox for a welcome email.', 'success');
+          saveInquiry(nlForm, {email:email, source:'newsletter', interest:'Newsletter'}).then(function() {
+            showToast('Your subscription is confirmed.', 'success');
             if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'newsletter', event_label: 'newsletter_signup' });
             nlForm.reset();
           }).catch(function() {
