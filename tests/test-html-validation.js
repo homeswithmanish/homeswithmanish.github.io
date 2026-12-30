@@ -727,7 +727,7 @@ test('Sitemap lists each canonical page with its own modified date', allPages.ev
 test('Shared footer carries no loan-officer content', !/#\d{7}.*NMLS|NMLS #/.test(shellFile.replace(/^\/\/.*$/gm, '')));
 test('Lead forms never use no-cors', !allPages.some((f) => /no-cors['"]/.test(fs.readFileSync(f, 'utf8'))) && !/mode:/.test(readFile('js/lead-form.js')));
 
-// Lead forms, run against the real backend validation with fake data.
+// Lead forms, browser receipt contract.
 async function leadFormTests() {
   const vm = require('node:vm');
   async function submit(fields, source, respond) {
@@ -737,29 +737,30 @@ async function leadFormTests() {
     const form = { getAttribute: (k) => ({ 'data-lead': source, 'data-endpoint': 'https://example.invalid/x', 'data-success': 'Saved.' })[k],
       querySelector: (q) => (q.includes('status') ? out.status : button), addEventListener: (_, f) => { handler = f; }, reset() { out.reset++; } };
     vm.runInNewContext(readFile('js/lead-form.js'), { document: { querySelectorAll: () => [form], createElement: () => ({}) },
+      crypto: require('node:crypto').webcrypto, TextEncoder, AbortController, setTimeout, clearTimeout,
       FormData: class { constructor() { return new Map(Object.entries(fields)); } }, Promise, JSON, Error, encodeURIComponent,
       gtag: () => out.gtag++, fetch: async (u, o) => { out.request = o; return respond(o); } });
-    handler({ preventDefault() {} });
+    await handler({ preventDefault() {} });
     await new Promise((r) => setTimeout(r, 20));
     out.button = button;
     return out;
   }
+  // The integrated Worker and SQLite tests exercise persistence in lead.test.mjs.
   const saved = [];
-  const backend = { ContentService: { MimeType: { JSON: 1 }, createTextOutput: (t) => ({ t, setMimeType() { return this; } }) }, Logger: { log() {} }, console };
-  vm.createContext(backend);
-  vm.runInContext(backendJs, backend);
-  Object.assign(backend, { rateLimitCheck: () => ({ limited: false }), appendLeadToSheet: (row) => saved.push(row), addNewsletterSubscriber() {}, sendNotificationEmail() {}, sendGuideEmail() {} });
-  const live = (o) => ({ ok: true, json: async () => JSON.parse(backend.doPost({ postData: { contents: o.body } }).t) });
-
+  const live = o => {
+    const data = JSON.parse(o.body);
+    saved.push(data);
+    return { ok: true, json: async () => ({ success: true, stored: true, id: data.id, source: data.source }) };
+  };
   const contact = await submit({ fullName: 'Test Person', email: 't@example.com', phone: '', subject: 'Selling', message: 'Hello' }, 'contact', live);
-  test('Contact form is accepted by the backend and saved', saved.length === 1 && saved[0][1] === 'Test' && saved[0][2] === 'Person' && saved[0][6] === 'Selling');
+  test('Contact retains full name and subject', saved[0].fullName === 'Test Person' && saved[0].subject === 'Selling');
   test('Confirmation, reset and generate_lead follow a saved lead', contact.status.textContent === 'Saved.' && contact.gtag === 1 && contact.reset === 1);
-  await submit({ firstName: 'Test', email: 't@example.com', interest: 'Newsletter' }, 'newsletter', live);
-  test('Newsletter form is accepted by the backend and saved', saved.length === 2 && saved[1][7] === 'newsletter');
+  await submit({ firstName: 'Test', email: 't@example.com', consent: 'on' }, 'newsletter', live);
+  test('Newsletter carries explicit consent', saved[1].source === 'newsletter' && saved[1].consent === true);
   for (const [name, respond] of [['a rejection', () => ({ ok: true, json: async () => ({ success: false }) })], ['a server error', () => ({ ok: false, status: 500 })],
     ['an unreadable reply', () => ({ ok: true, json: async () => { throw new Error('html'); } })], ['a network failure', () => { throw new Error('offline'); }]]) {
     const r = await submit({ fullName: 'Test Person', email: 't@example.com', subject: 'Buying', message: 'Hi' }, 'contact', respond);
-    test('No success message after ' + name, r.gtag === 0 && r.reset === 0 && /didn’t send/.test(r.status.textContent) && r.status.links.length === 4 && !r.button.disabled);
+    test('No success message after ' + name, r.gtag === 0 && r.reset === 0 && /confirm receipt/.test(r.status.textContent) && r.status.links.length === 4 && !r.button.disabled);
   }
 }
 

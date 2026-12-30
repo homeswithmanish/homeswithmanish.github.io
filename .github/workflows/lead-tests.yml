@@ -1,0 +1,19 @@
+name: Offline lead regression tests
+on:
+  push:
+    branches: ['fix/lead-receipts-newsletter']
+  pull_request:
+    branches: [main, redesign-2026-12]
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/lead.test.mjs
