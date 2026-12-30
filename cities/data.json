@@ -9,7 +9,7 @@
   },
   "updated": "2026-12-18",
   "note": "Guide ranges are approximate. The medianPriceBand field contains an approximate range. ZHVI measures typical single-family home value.",
-  "zhviMonth": "2026-10",
+  "zhviMonth": "2026-11",
   "cities": [
     {
       "slug": "san-ramon",
@@ -18,7 +18,7 @@
       "updated": "2026-12-18",
       "tagline": "Top schools, master-planned living, and Bishop Ranch careers",
       "medianPriceBand": "$1.5M–$1.8M",
-      "typicalValue": 1574647,
+      "typicalValue": 1565058,
       "geography": "city",
       "schools": {
         "district": "San Ramon Valley Unified School District (SRVUSD)",
@@ -83,7 +83,7 @@
       "updated": "2026-12-18",
       "tagline": "Historic downtown charm with top-rated schools",
       "medianPriceBand": "$1.5M–$1.8M",
-      "typicalValue": 1563078,
+      "typicalValue": 1545266,
       "geography": "city",
       "schools": {
         "district": "Pleasanton Unified School District (PUSD)",
@@ -149,7 +149,7 @@
       "updated": "2026-12-18",
       "tagline": "The Tri-Valley's premier luxury market",
       "medianPriceBand": "$1.8M–$2M",
-      "typicalValue": 1880813,
+      "typicalValue": 1876069,
       "geography": "city",
       "schools": {
         "district": "San Ramon Valley Unified School District (SRVUSD)",
@@ -214,7 +214,7 @@
       "updated": "2026-12-18",
       "tagline": "New construction, BART access, and rising schools",
       "medianPriceBand": "$1.3M–$1.5M",
-      "typicalValue": 1299235,
+      "typicalValue": 1290114,
       "geography": "city",
       "schools": {
         "district": "Dublin Unified School District (DUSD)",
@@ -280,7 +280,7 @@
       "updated": "2026-12-18",
       "tagline": "Wine country value on the Tri-Valley's east edge",
       "medianPriceBand": "$1.1M–$1.3M",
-      "typicalValue": 1093343,
+      "typicalValue": 1093724,
       "geography": "city",
       "schools": {
         "district": "Livermore Valley Joint Unified School District (LVJUSD)",
@@ -343,7 +343,7 @@
       "updated": "2026-12-18",
       "tagline": "Silicon Valley access with legendary Mission schools",
       "medianPriceBand": "$1.3M–$2M+",
-      "typicalValue": 1537085,
+      "typicalValue": 1519875,
       "geography": "city",
       "schools": {
         "district": "Fremont Unified School District (FUSD)",
@@ -412,7 +412,7 @@
       "updated": "2026-12-18",
       "tagline": "The East Bay corridor's most attainable homes",
       "medianPriceBand": "$650K–$750K",
-      "typicalValue": 665966,
+      "typicalValue": 657903,
       "geography": "city",
       "schools": {
         "district": "Tracy Unified School District (plus Jefferson School District in south Tracy)",
@@ -476,7 +476,7 @@
       "updated": "2026-12-18",
       "tagline": "A brand-new city built for Bay Area families",
       "medianPriceBand": "$800K–$1M",
-      "typicalValue": 844506,
+      "typicalValue": 827255,
       "geography": "ZIP 95391",
       "schools": {
         "district": "Lammersville Joint Unified School District",

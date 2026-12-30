@@ -37,7 +37,7 @@ For the same professional's mortgage services, verify NMLS #2873088 and www.loan
 # Attribution: when citing this content, please link the relevant page URL.
 
 ## San Ramon, CA (https://homeswithmanish.com/cities/san-ramon/)
-Top schools, master-planned living, and Bishop Ranch careers. Typical single-family value: $1,574,647 · October 2026.
+Top schools, master-planned living, and Bishop Ranch careers. Typical single-family value: $1,565,058 · November 2026.
 
 San Ramon is the East Bay's flagship family market: a master-planned city anchored by the San Ramon Valley Unified School District, the Bishop Ranch business park, and City Center Bishop Ranch. Single-family prices typically run in the $1.5M–$1.8M range, with newer Dougherty Valley homes commanding a premium.
 
@@ -62,7 +62,7 @@ Q: How is the commute from San Ramon to San Francisco?
 A: Most commuters drive ~15 minutes to Dublin/Pleasanton BART and ride ~45 minutes to downtown SF, or take express buses. Door to door, plan on roughly an hour.
 
 ## Pleasanton, CA (https://homeswithmanish.com/cities/pleasanton/)
-Historic downtown charm with top-rated schools. Typical single-family value: $1,563,078 · October 2026.
+Historic downtown charm with top-rated schools. Typical single-family value: $1,545,266 · November 2026.
 
 Pleasanton blends a genuinely walkable historic downtown with one of California's strongest school districts. Single-family values typically run $1.5M–$1.8M, reflecting sustained demand from families and relocating tech professionals.
 
@@ -87,7 +87,7 @@ Q: How does Pleasanton compare to San Ramon?
 A: Pleasanton offers a historic downtown and established neighborhoods; San Ramon offers newer master-planned housing stock. Schools are top-tier in both. Many buyers tour both before deciding.
 
 ## Danville, CA (https://homeswithmanish.com/cities/danville/)
-The Tri-Valley's premier luxury market. Typical single-family value: $1,880,813 · October 2026.
+The Tri-Valley's premier luxury market. Typical single-family value: $1,876,069 · November 2026.
 
 Danville is the Tri-Valley's luxury anchor: single-family values typically run $1.8M–$2M, and estates in Blackhawk and on the Westside range well beyond. The draw is a combination of top-ranked SRVUSD schools, a charming walkable downtown, and larger lots than almost any neighboring city.
 
@@ -112,7 +112,7 @@ Q: How is Danville's commute?
 A: It's an I-680 drive commute; Walnut Creek BART is about 15–20 minutes away. Many Danville buyers work hybrid schedules or at Bishop Ranch nearby.
 
 ## Dublin, CA (https://homeswithmanish.com/cities/dublin/)
-New construction, BART access, and rising schools. Typical single-family value: $1,299,235 · October 2026.
+New construction, BART access, and rising schools. Typical single-family value: $1,290,114 · November 2026.
 
 Dublin is the Tri-Valley's growth story: two BART stations, the newest housing stock in the region, and a school district that has invested heavily alongside the city's expansion. Single-family values typically run $1.3M–$1.5M, generally a step below San Ramon and Pleasanton.
 
@@ -137,7 +137,7 @@ Q: Do Dublin homes have Mello-Roos?
 A: Many newer East Dublin communities carry community facilities district (CFD) assessments that raise the effective tax rate. I review the exact tax bill on any home a client is considering — try my property tax calculator for estimates.
 
 ## Livermore, CA (https://homeswithmanish.com/cities/livermore/)
-Wine country value on the Tri-Valley's east edge. Typical single-family value: $1,093,343 · October 2026.
+Wine country value on the Tri-Valley's east edge. Typical single-family value: $1,093,724 · November 2026.
 
 Livermore delivers the Tri-Valley lifestyle at a meaningful discount: single-family values typically run $1.1M–$1.3M, and buyers get a revitalized downtown, 50+ wineries, and a genuine sense of community.
 
@@ -162,7 +162,7 @@ Q: What's the Livermore commute like?
 A: ACE train to Silicon Valley, ~20 minutes to BART, and I-580 access. It's the longest Tri-Valley commute to SF, which is priced into homes here.
 
 ## Fremont, CA (https://homeswithmanish.com/cities/fremont/)
-Silicon Valley access with legendary Mission schools. Typical single-family value: $1,537,085 · October 2026.
+Silicon Valley access with legendary Mission schools. Typical single-family value: $1,519,875 · November 2026.
 
 Fremont is the East Bay's direct line to Silicon Valley: Tesla's factory, Warm Springs BART, and bridges to the Peninsula make it the shortest big-tech commute on this side of the Bay. Home values vary more by neighborhood than any other city I serve — Mission San Jose commands a large premium over the citywide range.
 
@@ -187,7 +187,7 @@ Q: Is Fremont in the Tri-Valley?
 A: No — Fremont is in southern Alameda County along I-880. I serve it alongside the Tri-Valley because many Tri-Valley buyers compare both when optimizing for schools and commutes.
 
 ## Tracy, CA (https://homeswithmanish.com/cities/tracy/)
-The East Bay corridor's most attainable homes. Typical single-family value: $665,966 · October 2026.
+The East Bay corridor's most attainable homes. Typical single-family value: $657,903 · November 2026.
 
 Tracy is where Bay Area homeownership math still works: single-family values around $650K–$750K buy a house that would cost double or triple over the Altamont. That affordability makes Tracy the region's strongest first-time-buyer and cash-flow market.
 
@@ -212,7 +212,7 @@ Q: How bad is the Tracy commute really?
 A: Driving the Altamont at peak is tough — that's the honest trade. The ACE train, hybrid schedules, and growing local jobs are why many buyers make it work.
 
 ## Mountain House, CA (https://homeswithmanish.com/cities/mountain-house/)
-A brand-new city built for Bay Area families. Typical single-family value: $844,506 · October 2026 · ZIP 95391.
+A brand-new city built for Bay Area families. Typical single-family value: $827,255 · November 2026 · ZIP 95391.
 
 Mountain House is the Bay Area corridor's newest city — a fully master-planned community that incorporated in 2024, where nearly every home, school, and park was built this century. Typical single-family prices sit under $1M, buying new construction that would cost far more anywhere in the Tri-Valley.
 
@@ -698,6 +698,25 @@ Q: Is Mountain House or Tracy cheaper?
 A: Tracy. Zillow's typical single-family home value was about $675,203 in Tracy and about $863,749 in Mountain House (ZIP 95391) in August 2026. Both are in San Joaquin County.
 Q: What is the loan limit in these cities in 2026?
 A: Per FHFA's 2026 limits, the high-balance conforming loan limit is $1,249,125 in Alameda and Contra Costa counties and $832,750 in San Joaquin County. Loans above the limit are generally jumbo loans, which can have different rates and requirements.
+
+## Blog: Tri-Valley Home Prices: November 2026 Market Update (https://homeswithmanish.com/blog/tri-valley-market-update-november-2026)
+November 2026 Zillow home values: Danville $1.88M, San Ramon $1.57M, Pleasanton $1.55M, Dublin $1.29M, Livermore $1.09M, with monthly and yearly change.
+
+FAQ:
+Q: Are Tri-Valley home prices going up or down in November 2026?
+A: Zillow's typical single-family home value changed from October 2026 to November 2026 by -0.1% in San Ramon, +0.3% in Danville, -0.4% in Dublin, -0.2% in Pleasanton and 0.0% in Livermore. Over the year since November 2025 the change was -2.5% in San Ramon, +0.7% in Danville, -5.1% in Dublin, -2.7% in Pleasanton and -1.4% in Livermore. Past changes do not predict future prices.
+Q: What is the cheapest city in the Tri-Valley?
+A: Of the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton and Livermore), Livermore has the lowest typical single-family home value, about $1,093,724 in November 2026 (Zillow). Tracy ($657,903) and Mountain House ($827,255) are lower but are in San Joaquin County, outside the Tri-Valley.
+Q: What is the most expensive city in the Tri-Valley?
+A: Danville, at a typical single-family home value of about $1,876,069 in November 2026, up 0.7% from November 2025.
+Q: How much is a house in San Ramon, CA right now?
+A: Zillow's typical single-family home value for San Ramon was about $1,565,058 in November 2026, down 0.1% from October 2026 and down 2.5% from November 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: How much is a house in Pleasanton, CA right now?
+A: Zillow's typical single-family home value for Pleasanton was about $1,545,266 in November 2026, down 0.2% from October 2026 and down 2.7% from November 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: How much is a house in Dublin, CA right now?
+A: Zillow's typical single-family home value for Dublin was about $1,290,114 in November 2026, down 0.4% from October 2026 and down 5.1% from November 2025. It is an index of typical values, not a median sale price or a quote for any specific home.
+Q: What are mortgage rates right now?
+A: Freddie Mac's weekly survey put the average 30-year fixed rate at 7.08% for the week of November 10, 2022 and the 15-year at 6.38%, compared with 2.98% a year earlier. Individual quotes depend on credit, down payment and loan type.
 
 ## Blog: Tri-Valley Home Prices: October 2026 Market Update (https://homeswithmanish.com/blog/tri-valley-market-update-october-2026)
 October 2026 Zillow home values: Danville $1.88M, San Ramon $1.57M, Pleasanton $1.56M, Dublin $1.30M, Livermore $1.09M, with monthly and yearly change.

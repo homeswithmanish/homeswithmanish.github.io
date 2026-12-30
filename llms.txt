@@ -42,14 +42,14 @@ For the same professional's mortgage services, verify NMLS #2873088 and www.loan
 - [Tri-Valley Realtor Manish Anand](https://homeswithmanish.com/tri-valley-realtor/): the five Tri-Valley cities (San Ramon, Danville, Dublin, Pleasanton, Livermore) compared by price, county and school district.
 
 ## City Guides
-- [Living in San Ramon, CA](https://homeswithmanish.com/cities/san-ramon/): Top schools, master-planned living, and Bishop Ranch careers. Typical single-family value: $1,574,647 · October 2026.
-- [Living in Pleasanton, CA](https://homeswithmanish.com/cities/pleasanton/): Historic downtown charm with top-rated schools. Typical single-family value: $1,563,078 · October 2026.
-- [Living in Danville, CA](https://homeswithmanish.com/cities/danville/): The Tri-Valley's premier luxury market. Typical single-family value: $1,880,813 · October 2026.
-- [Living in Dublin, CA](https://homeswithmanish.com/cities/dublin/): New construction, BART access, and rising schools. Typical single-family value: $1,299,235 · October 2026.
-- [Living in Livermore, CA](https://homeswithmanish.com/cities/livermore/): Wine country value on the Tri-Valley's east edge. Typical single-family value: $1,093,343 · October 2026.
-- [Living in Fremont, CA](https://homeswithmanish.com/cities/fremont/): Silicon Valley access with legendary Mission schools. Typical single-family value: $1,537,085 · October 2026.
-- [Living in Tracy, CA](https://homeswithmanish.com/cities/tracy/): The East Bay corridor's most attainable homes. Typical single-family value: $665,966 · October 2026.
-- [Living in Mountain House, CA](https://homeswithmanish.com/cities/mountain-house/): A brand-new city built for Bay Area families. Typical single-family value: $844,506 · October 2026 · ZIP 95391.
+- [Living in San Ramon, CA](https://homeswithmanish.com/cities/san-ramon/): Top schools, master-planned living, and Bishop Ranch careers. Typical single-family value: $1,565,058 · November 2026.
+- [Living in Pleasanton, CA](https://homeswithmanish.com/cities/pleasanton/): Historic downtown charm with top-rated schools. Typical single-family value: $1,545,266 · November 2026.
+- [Living in Danville, CA](https://homeswithmanish.com/cities/danville/): The Tri-Valley's premier luxury market. Typical single-family value: $1,876,069 · November 2026.
+- [Living in Dublin, CA](https://homeswithmanish.com/cities/dublin/): New construction, BART access, and rising schools. Typical single-family value: $1,290,114 · November 2026.
+- [Living in Livermore, CA](https://homeswithmanish.com/cities/livermore/): Wine country value on the Tri-Valley's east edge. Typical single-family value: $1,093,724 · November 2026.
+- [Living in Fremont, CA](https://homeswithmanish.com/cities/fremont/): Silicon Valley access with legendary Mission schools. Typical single-family value: $1,519,875 · November 2026.
+- [Living in Tracy, CA](https://homeswithmanish.com/cities/tracy/): The East Bay corridor's most attainable homes. Typical single-family value: $657,903 · November 2026.
+- [Living in Mountain House, CA](https://homeswithmanish.com/cities/mountain-house/): A brand-new city built for Bay Area families. Typical single-family value: $827,255 · November 2026 · ZIP 95391.
 
 ## Neighborhood Guides
 - [Dougherty Valley, San Ramon](https://homeswithmanish.com/cities/san-ramon/dougherty-valley/): A local realtor's guide to Dougherty Valley in San Ramon: Windemere and Gale Ranch, SRVUSD schools, HOA and Mello-Roos costs, and commute trade-offs.
@@ -77,6 +77,7 @@ For the same professional's mortgage services, verify NMLS #2873088 and www.loan
 - [Rent vs Buy in San Ramon: The 2026 Math](https://homeswithmanish.com/blog/rent-vs-buy-san-ramon-2026): Renting vs buying in San Ramon in 2026: typical home value $1.45M vs typical rent $3,246. Worked monthly cost at 7.28%, price-to-rent ratio, and what it omits.
 - [San Ramon Home Prices in 2026: What Buyers Need to Know](https://homeswithmanish.com/blog/san-ramon-home-prices-2026): Explore 2026 San Ramon home prices, neighborhood differences and market trends to plan your next home purchase.
 - [Tri-Valley & East Bay Home Prices by City (2026)](https://homeswithmanish.com/blog/tri-valley-east-bay-home-prices-by-city-2026): Typical single-family home values, Aug 2026: Danville $1.88M, San Ramon $1.59M, Dublin $1.32M, Livermore $1.11M, Tracy $675K.
+- [Tri-Valley Home Prices: November 2026 Market Update](https://homeswithmanish.com/blog/tri-valley-market-update-november-2026): November 2026 Zillow home values: Danville $1.88M, San Ramon $1.57M, Pleasanton $1.55M, Dublin $1.29M, Livermore $1.09M, with monthly and yearly change.
 - [Tri-Valley Home Prices: October 2026 Market Update](https://homeswithmanish.com/blog/tri-valley-market-update-october-2026): October 2026 Zillow home values: Danville $1.88M, San Ramon $1.57M, Pleasanton $1.56M, Dublin $1.30M, Livermore $1.09M, with monthly and yearly change.
 
 ## Calculators (free, no signup)
