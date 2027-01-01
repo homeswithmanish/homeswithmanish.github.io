@@ -18,12 +18,24 @@
   var METHODS = { tel: 'call', sms: 'text', mailto: 'email' };
   var calculatorSent = false;
 
+  // Record only the first edit, never the amounts entered.
+  document.addEventListener('input', function (e) {
+    if (!calculatorSent && e.target.closest && e.target.closest('#rental-analysis input')) {
+      calculatorSent = true;
+      send('calculator_use', {calculator: 'east-bay-rental-property-analysis'});
+    }
+  });
+
   document.addEventListener('click', function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
 
     var link = target.closest('a[href]');
     if (link) {
+      // Count a request click separately from a submitted form.
+      if (link.hasAttribute('data-guide-contact')) {
+        send('guide_contact_click', {topic: link.getAttribute('data-guide-contact'), source_page: location.pathname});
+      }
       // An outbound visit is not a submitted inquiry.
       if (link.hasAttribute('data-mortgage-options')) {
         send('mortgage_options_click', { link_location: 'payment_calculator' });

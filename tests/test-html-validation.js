@@ -601,6 +601,128 @@ for (const page of ['index.html', 'about-manish-anand/index.html']) {
     contactHtml.includes('mailto:manish.anand@loanfactory.com'));
 }
 
+// Local real estate services, contact paths and offer comparison.
+{
+  const run = require('node:vm').runInNewContext;
+  const seller = readFile('services/home-sellers/index.html');
+  const buyer = readFile('services/home-buyers/index.html');
+  for (const page of [seller,buyer]) {
+    const nodes = ldNodes(page);
+    const service = nodes.find(n => n['@type'] === 'Service');
+    const web = nodes.find(n => n['@type'] === 'WebPage');
+    test(service.serviceType + ' links page and service', web?.mainEntity?.['@id'] === service['@id'] &&
+      service.mainEntityOfPage?.['@id'] === web['@id'] && page.includes('rel="canonical" href="'+web.url+'"'));
+  }
+  for (const file of ['llms.txt','llms-full.txt']) {
+    test(file+' contains current service references',readFile(file).includes(readFile('tools/entity-facts.md').trim()));
+  }
+  test('Contact helper and comparison script are linked', indexHtml.includes('src="/js/contact-intent.js"') &&
+    seller.includes('src="/js/compare-offers.js"'));
+  function contact(key, draft='') {
+    const fields = {subject:{value:'',addEventListener(){}},message:{value:draft,setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'), {URLSearchParams,location:{hash:'#contact',search:'?request='+key},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    return fields;
+  }
+  for (const key of ['pricing','offers','compare','buy']) {
+    const selling = ['pricing','offers'].includes(key);
+    const fields = contact(key);
+    test('Contact path for '+key, (selling?seller:buyer).includes('/?request='+key+'#contact') &&
+      fields.subject.value === (selling?'Selling':'Buying') && !!fields.hint && !fields.message.value);
+  }
+  const draft = contact('pricing','Keep this message');
+  test('Preserve drafts and ignore unknown requests', draft.message.value==='Keep this message' &&
+    !draft.subject.value && !contact('unknown').hint);
+  const inputs = Array.from(seller.matchAll(/<input type="number"[^>]* value="([\d.]+)"/g), m=>({
+    defaultValue:m[1], valueAsNumber:Number(m[1]), validity:{valid:true}, set value(n){this.valueAsNumber=Number(n);}
+  }));
+  const result = {}, reset = {};
+  let update;
+  const panel = {hidden:true,querySelectorAll:()=>inputs,addEventListener:(_,f)=>{update=f;}};
+  const ids = {'offer-comparison':panel,'offer-result':result,'reset-offers':reset};
+  run(readFile('js/compare-offers.js'),{document:{getElementById:id=>ids[id]}});
+  const example = result.textContent;
+  test('Sample credits change which offer pays more',inputs.length===8 && !panel.hidden && example.includes('Offer B leaves $10,000.00 more'));
+  inputs[1].value=20000;
+  update();
+  test('Equal adjusted prices',result.textContent.includes('same amount'));
+  inputs[6].value=25.10;
+  inputs[7].value=0.20;
+  update();
+  test('Repairs and carrying costs include cents',result.textContent.includes('Offer A leaves $25.30 more'));
+  inputs[0].value=NaN;
+  update();
+  test('Empty amount clears stale estimate',result.textContent.startsWith('Enter'));
+  inputs[0].value=1;
+  update();
+  test('Warn about excess deductions',result.textContent.startsWith('Use a positive'));
+  reset.onclick();
+  test('Reset restores example',result.textContent===example);
+}
+
+// Keep local guides discoverable and their contact paths usable.
+{
+  const run = require('node:vm').runInNewContext;
+  const guides = [
+    ['choosing-a-listing-agent-san-ramon','san-ramon','home-sellers','pricing','Selling'],
+    ['selling-a-townhouse-in-dublin-ca','dublin','home-sellers','townhouse','Selling'],
+    ['san-ramon-vs-pleasanton-home-buyers','pleasanton','home-buyers','compare','Buying'],
+    ['east-bay-rental-property-analysis','dublin','real-estate-investors','invest','Investing'],
+    ['san-ramon-neighborhood-market-report-november-2026','san-ramon','home-sellers','neighborhood','Selling']
+  ];
+  for (const [slug,city,service,key,topic] of guides) {
+    const article = readFile('blog/'+slug+'.html');
+    const url = '/blog/'+slug;
+    const paths = ['blog/index.html','cities/'+city+'/index.html','services/'+service+'/index.html'];
+    test(slug+' has blog, city and service links',paths.every(p=>readFile(p).includes('href="'+url+'"')));
+    const post = ldNodes(article).find(n=>n['@type']==='BlogPosting');
+    test(slug+' matches headline and canonical',post?.url==='https://homeswithmanish.com'+url &&
+      article.includes('>'+post.headline+'</h1>') && readFile('llms-full.txt').includes(post.url));
+    const fields={subject:{value:'',addEventListener(){}},message:{value:'',setAttribute(){},
+      insertAdjacentElement(_,hint){fields.hint=hint.textContent;}}};
+    run(readFile('js/contact-intent.js'),{URLSearchParams,location:{search:'?request='+key,hash:'#contact'},
+      document:{getElementById:id=>fields[id],createElement:()=>({})}});
+    test(slug+' has a matching inquiry prompt',article.includes('href="/?request='+key+'#contact"') &&
+      fields.subject.value===topic && !!fields.hint && !fields.message.value);
+  }
+
+  const html=readFile('blog/east-bay-rental-property-analysis.html');
+  const events={}, fields={};
+  const inputs=Array.from(html.matchAll(/<input id="(r-[a-z]+)"[^>]*value="([\d.]+)"/g),m=>
+    fields[m[1]]={valueAsNumber:Number(m[2]),defaultValue:m[2],validity:{valid:true},set value(n){this.valueAsNumber=Number(n);}});
+  const panel={hidden:true,querySelectorAll:()=>inputs,addEventListener:(key,fn)=>{events[key]=fn;}};
+  const result=fields['rental-result']={};
+  fields['rental-analysis']=fields['rental-reset']=panel;
+  run(readFile('js/rental-analysis.js'),{document:{getElementById:id=>fields[id]}});
+  const initial=result.textContent;
+  test('Rental example matches visible math',!panel.hidden && inputs.length===9 &&
+    initial.includes('-$400.00') && initial.includes('$26,400.00') && initial.includes('3.30%'));
+  fields['r-vacancy'].value=10;
+  events.input();
+  test('Vacancy stress case',result.textContent.includes('-$600.00'));
+  fields['r-debt'].value=0;
+  events.input();
+  test('Debt only changes cash flow',result.textContent.includes('$1,800.00') && result.textContent.includes('3.00%'));
+  fields['r-price'].validity.valid=false;
+  events.input();
+  test('Invalid inputs clear returns',!result.textContent.includes('Cap rate'));
+  fields['r-price'].validity.valid=true;
+  events.click();
+  test('Rental reset restores assumptions',result.textContent===initial);
+  const sent=[];
+  run(readFile('js/analytics.js'),{gtag:(...args)=>sent.push(args),location:{pathname:'/blog/example'},
+    document:{addEventListener:(key,fn)=>{events[key]=fn;}}});
+  const edit={target:{value:'54321',closest:()=>true}};
+  events.input(edit);
+  events.input(edit);
+  test('Rental usage is counted once without amounts',sent.length===1 && sent[0][1]==='calculator_use' &&
+    !JSON.stringify(sent).includes('54321'));
+  const link={hasAttribute:n=>n==='data-guide-contact',getAttribute:n=>n==='data-guide-contact'?'invest':''};
+  events.click({target:{closest:()=>link}});
+  test('An inquiry click is separate from a submitted lead',sent.length===2 && sent[1][1]==='guide_contact_click');
+}
+
 // ==================== SUMMARY ====================
 console.log('\n' + '='.repeat(50));
 console.log(`\x1b[1mResults: ${passed} passed, ${failed} failed, ${passed + failed} total\x1b[0m`);
